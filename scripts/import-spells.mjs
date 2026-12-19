@@ -31,7 +31,7 @@ const opt = (name, def) => {
   const i = argv.indexOf(name);
   return i !== -1 && argv[i + 1] ? argv[i + 1] : def;
 };
-const GAME = opt('--game', 'D:/EverQuest Legends');
+const GAME = opt('--game', 'C:/EverQuest Legends');
 const WRITE = flag('--write');
 const ONLY = opt('--class', null);
 

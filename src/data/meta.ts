@@ -1,7 +1,10 @@
-export const DATA_VERSION = '0.6.0 — launch data (client build 2026-07-27, patches through 2026-07-29)';
+export const DATA_VERSION = '0.7.0 — Rulers of Kunark (client build 2026-12-15, patches through 2026-12-10)';
+
+/** Level cap. 50 at launch (2026-07-28); 55 since Rulers of Kunark (2026-12-08). */
+export const MAX_LEVEL = 55;
 
 export const DISCLAIMER =
-  'EverQuest Legends went live on July 28, 2026 and is patching weekly — zone levels, class rules, and loot tables still move. ' +
+  'EverQuest Legends went live on July 28, 2026 and added the Rulers of Kunark expansion on December 8, 2026. It patches weekly, so zone levels, class rules, and loot tables still move. ' +
   'This is an unofficial fan-made companion; it is not affiliated with Daybreak Game Company or Game Jawn. ' +
   'Game data files live in src/data and are easy to edit as the game evolves.';
 

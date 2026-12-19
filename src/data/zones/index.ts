@@ -19,7 +19,8 @@ export const CONTINENT_LABELS: Record<Continent, string> = {
   antonica: 'Antonica',
   faydwer: 'Faydwer',
   odus: 'Odus',
+  kunark: 'Kunark',
   planes: 'The Planes'
 };
 
-export const CONTINENTS: Continent[] = ['antonica', 'faydwer', 'odus', 'planes'];
+export const CONTINENTS: Continent[] = ['antonica', 'faydwer', 'odus', 'kunark', 'planes'];

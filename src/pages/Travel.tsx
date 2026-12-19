@@ -5,6 +5,7 @@ import { ZONE_BY_ID, CONTINENT_LABELS } from '../data/zones';
 import { castability, portsByDestination, UTILITY_SPELLS } from '../lib/travel';
 import { useCharacters } from '../context/CharacterContext';
 import type { TravelSpell } from '../data/types';
+import { MAX_LEVEL } from '../data/meta';
 
 const KIND_LABELS: Record<TravelSpell['kind'], string> = {
   gate: 'Gate',
@@ -39,7 +40,7 @@ function SpellBadge({
 export default function Travel() {
   const { active } = useCharacters();
   const [selected, setSelected] = useState<string[]>(active?.classIds ?? []);
-  const level = active?.level ?? 50;
+  const level = active?.level ?? MAX_LEVEL;
 
   function toggleClass(id: string) {
     setSelected((prev) =>

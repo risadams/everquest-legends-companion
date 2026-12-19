@@ -7,6 +7,7 @@ import MapLegend from '../components/MapLegend';
 import ZoneCard from '../components/ZoneCard';
 import { useCharacters } from '../context/CharacterContext';
 import { levelFit, recommendZones } from '../lib/advisor';
+import { MAX_LEVEL } from '../data/meta';
 
 const TYPE_FILTERS: Array<{ id: ZoneType | 'all'; label: string }> = [
   { id: 'all', label: 'All types' },
@@ -65,7 +66,7 @@ export default function Atlas() {
         <input
           type="number"
           min={1}
-          max={50}
+          max={MAX_LEVEL}
           placeholder="Level…"
           value={levelFilter}
           onChange={(e) => setLevelFilter(e.target.value)}

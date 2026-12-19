@@ -20,6 +20,7 @@ import { useCharacters } from '../context/CharacterContext';
 import { SpellIcon } from '../components/SpellIcon';
 import { ClassPortrait } from '../components/ClassPortrait';
 import { RITUAL_SPELL_NAMES } from '../lib/travel';
+import { MAX_LEVEL } from '../data/meta';
 
 type Tab = 'spells' | 'skills' | 'aas';
 
@@ -119,7 +120,7 @@ export default function ClassDetail() {
   const [shared, setShared] = useState<SharedAa | null>(null);
   const [tab, setTab] = useState<Tab>('spells');
   const [search, setSearch] = useState('');
-  const [maxLevel, setMaxLevel] = useState<number>(50);
+  const [maxLevel, setMaxLevel] = useState<number>(MAX_LEVEL);
 
   const mine = active?.classIds.includes(classId ?? '') ?? false;
   const charLevel = active?.level ?? 0;
@@ -145,7 +146,7 @@ export default function ClassDetail() {
   }, [classId]);
 
   useEffect(() => {
-    if (mine && active) setMaxLevel(Math.min(50, active.level + 4));
+    if (mine && active) setMaxLevel(Math.min(MAX_LEVEL, active.level + 4));
   }, [mine, active]);
 
   useEffect(() => {
@@ -233,9 +234,9 @@ export default function ClassDetail() {
               <input
                 type="number"
                 min={1}
-                max={50}
+                max={MAX_LEVEL}
                 value={maxLevel}
-                onChange={(e) => setMaxLevel(Number(e.target.value) || 50)}
+                onChange={(e) => setMaxLevel(Number(e.target.value) || MAX_LEVEL)}
                 style={{ width: '4rem' }}
               />
             </label>

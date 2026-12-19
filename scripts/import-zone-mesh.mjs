@@ -15,7 +15,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MAPPING } from './zone-mapping.mjs';
 
-const GAME = process.argv[2] || 'D:/EverQuest Legends';
+const GAME = process.argv[2] || 'C:/EverQuest Legends';
 if (!existsSync(GAME)) {
   console.error(`Game dir not found: ${GAME}`);
   process.exit(1);

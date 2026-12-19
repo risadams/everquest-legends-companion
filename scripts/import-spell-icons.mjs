@@ -25,7 +25,7 @@ const opt = (name, def) => {
   const i = process.argv.indexOf(name);
   return i !== -1 && process.argv[i + 1] ? process.argv[i + 1] : def;
 };
-const GAME = opt('--game', 'D:/EverQuest Legends');
+const GAME = opt('--game', 'C:/EverQuest Legends');
 const SHEETS = join(GAME, 'uifiles', 'default');
 
 const ICON = 40;      // source icon size

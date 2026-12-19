@@ -1,5 +1,5 @@
 export type Alignment = 'good' | 'neutral' | 'evil';
-export type Continent = 'antonica' | 'faydwer' | 'odus' | 'planes';
+export type Continent = 'antonica' | 'faydwer' | 'odus' | 'kunark' | 'planes';
 export type ZoneType = 'city' | 'outdoor' | 'dungeon' | 'plane';
 export type Archetype = 'caster' | 'priest' | 'melee' | 'hybrid';
 

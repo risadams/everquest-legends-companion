@@ -30,7 +30,7 @@ import { fileURLToPath } from 'node:url';
 import { MAPPING } from './zone-mapping.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const DEFAULT_SRC = 'D:\\EverQuest Legends\\maps';
+const DEFAULT_SRC = 'C:\\EverQuest Legends\\maps';
 
 const argv = process.argv.slice(2);
 let EPSILON = 1.5;
