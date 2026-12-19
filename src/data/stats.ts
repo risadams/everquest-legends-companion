@@ -35,7 +35,10 @@ const block = (
   wis: number, int: number, cha: number
 ): StatBlock => ({ str, sta, agi, dex, wis, int, cha });
 
-/** Racial creation bases. Kerran has no classic analogue — curated from the Vah Shir. */
+/**
+ * Racial creation bases. Kerran and Half Dark Elf have no classic analogue;
+ * every row matches eqlwiki's Character Races table (checked 2026-12-19).
+ */
 export const RACE_BASE_STATS: Record<string, StatBlock> = {
   barbarian: block(103, 95, 82, 70, 70, 60, 55),
   'dark-elf': block(60, 65, 90, 75, 83, 99, 60),
@@ -43,12 +46,13 @@ export const RACE_BASE_STATS: Record<string, StatBlock> = {
   erudite: block(60, 70, 70, 70, 83, 107, 70),
   froglok: block(70, 80, 100, 100, 75, 75, 50),
   gnome: block(60, 70, 85, 85, 67, 98, 60),
+  'half-dark-elf': block(75, 75, 80, 80, 55, 95, 70), // EQL-original (eqlwiki Half Dark Elf)
   'half-elf': block(70, 70, 90, 85, 60, 75, 75),
   halfling: block(70, 75, 95, 90, 80, 67, 50),
   'high-elf': block(55, 65, 85, 70, 95, 92, 80),
   human: block(75, 75, 75, 75, 75, 75, 75),
   iksar: block(70, 70, 90, 85, 80, 75, 55),
-  kerran: block(90, 75, 90, 70, 70, 65, 65), // curated (Vah Shir-derived)
+  kerran: block(90, 75, 90, 70, 70, 65, 65), // EQL-original (Vah Shir-like)
   ogre: block(130, 122, 70, 70, 67, 60, 37),
   troll: block(108, 109, 83, 75, 60, 52, 40),
   'wood-elf': block(65, 65, 95, 80, 80, 75, 75)

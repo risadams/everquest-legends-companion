@@ -30,7 +30,7 @@ const SETS = {
     outDir: join(ROOT, 'public', 'races'),
     ids: [
       'barbarian', 'dark-elf', 'dwarf', 'erudite', 'froglok', 'gnome',
-      'half-elf', 'halfling', 'high-elf', 'human', 'iksar', 'kerran',
+      'half-dark-elf', 'half-elf', 'halfling', 'high-elf', 'human', 'iksar', 'kerran',
       'ogre', 'troll', 'wood-elf'
     ]
   }
