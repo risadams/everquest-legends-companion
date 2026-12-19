@@ -1,4 +1,71 @@
 {
+  "fishbone-earring": {
+    "id": "fishbone-earring",
+    "name": "Fishbone Earring",
+    "wikiTitle": "Fishbone Earring",
+    "era": [
+      "Classic"
+    ],
+    "lucyId": 522,
+    "merchantValue": "3p 4g 2s 9c",
+    "stats": {
+      "DEX": 3
+    },
+    "slot": "EAR",
+    "effect": {
+      "name": "Enduring Breath",
+      "type": "Worn"
+    },
+    "wt": 0.1,
+    "size": "TINY",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Qeynos Hills"
+      ],
+      "mobs": [
+        "Hadden"
+      ],
+      "noLonger": false,
+      "raw": "Qeynos Hills * Hadden"
+    },
+    "farmableNow": true
+  },
+  "gorilla-hide-leggings": {
+    "id": "gorilla-hide-leggings",
+    "name": "Gorilla Hide Leggings",
+    "wikiTitle": "Gorilla Hide Leggings",
+    "era": [
+      "Classic"
+    ],
+    "lucyId": 635,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "STR": 3,
+      "DEX": 4,
+      "CHA": -8
+    },
+    "slot": "LEGS",
+    "ac": 6,
+    "wt": 4.5,
+    "size": "MEDIUM",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Kerra Isle"
+      ],
+      "mobs": [
+        "Lord Gongo"
+      ],
+      "noLonger": false,
+      "raw": "Kerra Isle * Lord Gongo"
+    },
+    "farmableNow": true
+  },
   "screaming-mace": {
     "id": "screaming-mace",
     "name": "Screaming Mace",
@@ -18,7 +85,7 @@
     },
     "wt": 8,
     "size": "MEDIUM",
-    "classesRaw": "ALL except NEC WIZ MAG ENC",
+    "classesRaw": "WAR CLR PAL RNG SHD DRU MNK BRD ROG SHM",
     "racesRaw": "ALL",
     "quests": [
       "Screaming Mace Quest"
@@ -33,10 +100,6 @@
       "Classic"
     ],
     "lucyId": 771,
-    "flags": [
-      "MAGIC ITEM",
-      "NO DROP"
-    ],
     "stats": {
       "CHA": 13
     },
@@ -47,12 +110,23 @@
     "ac": 4,
     "effect": {
       "name": "Illusion: Dark Elf",
-      "type": "Any Slot"
+      "type": "Clicky"
     },
     "wt": 0.4,
     "size": "SMALL",
     "classesRaw": "BRD ROG",
-    "racesRaw": "ALL"
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Lower Guk"
+      ],
+      "mobs": [
+        "A ghoul assassin"
+      ],
+      "noLonger": false,
+      "raw": "Lower Guk * A ghoul assassin"
+    },
+    "farmableNow": true
   },
   "granite-tomahawk": {
     "id": "granite-tomahawk",
@@ -60,8 +134,7 @@
     "wikiTitle": "Polished Granite Tomahawk",
     "lucyId": 902,
     "flags": [
-      "MAGIC ITEM",
-      "LORE ITEM"
+      "MAGIC ITEM"
     ],
     "slot": "PRIMARY SECONDARY",
     "skill": "1H Slashing",
@@ -88,6 +161,114 @@
     },
     "farmableNow": true
   },
+  "collar-undead-protection": {
+    "id": "collar-undead-protection",
+    "name": "Collar of Undead Protection",
+    "wikiTitle": "Collar of Undead Protection",
+    "era": [
+      "Classic"
+    ],
+    "lucyId": 502,
+    "merchantValue": "<p><b>VALUE TO VENDOR with CHA : 80 and faction at Indifferently</b></p>\n<ul>\n<li> 1 <span style=\"color:#e5e4e2\"><b>Platinums</b></span></li>\n<li> 4 <span style=\"color:gold\"><b>Golds</b></span></li>\n<li> 3 <span style=\"color:silver\"><b>Silvers</b></span></li>\n<li> 9 <span style=\"color:#CD7F32\"><b>Coppers</b></span></li>\n</ul>",
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "resists": {
+      "DISEASE": 7,
+      "POISON": 7
+    },
+    "slot": "NECK",
+    "ac": 5,
+    "wt": 0.2,
+    "size": "TINY",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Upper Guk"
+      ],
+      "mobs": [
+        "a froglok gaz squire"
+      ],
+      "noLonger": false,
+      "raw": "Upper Guk * a froglok gaz squire"
+    },
+    "farmableNow": true
+  },
+  "bracer-of-the-forlorn": {
+    "id": "bracer-of-the-forlorn",
+    "name": "Bracer of the Forlorn",
+    "wikiTitle": "Bracer of the Forlorn",
+    "era": [
+      "Classic"
+    ],
+    "lucyId": 516,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "WIS": 3,
+      "INT": -1,
+      "MANA": 5
+    },
+    "slot": "WRIST",
+    "ac": 6,
+    "wt": 5,
+    "size": "SMALL",
+    "classesRaw": "WAR CLR PAL SHD BRD",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "The Warrens"
+      ],
+      "mobs": [
+        "Prince Bragnar"
+      ],
+      "noLonger": false,
+      "raw": "The Warrens * Prince Bragnar"
+    },
+    "farmableNow": true
+  },
+  "etched-chitin-shield": {
+    "id": "etched-chitin-shield",
+    "name": "Etched Chitin Shield",
+    "wikiTitle": "Etched Chitin Shield",
+    "era": [
+      "Classic"
+    ],
+    "lucyId": 1246,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "HP": 10
+    },
+    "resists": {
+      "FIRE": 7,
+      "POISON": 2
+    },
+    "slot": "SECONDARY",
+    "ac": 11,
+    "effect": {
+      "name": "Rune I",
+      "type": "Any Slot"
+    },
+    "wt": 9.8,
+    "size": "LARGE",
+    "classesRaw": "WAR CLR PAL RNG SHD DRU SHM",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "The Warrens"
+      ],
+      "mobs": [
+        "The Muglwump"
+      ],
+      "noLonger": false,
+      "raw": "The Warrens * The Muglwump"
+    },
+    "farmableNow": true
+  },
   "flowing-black-silk-sash": {
     "id": "flowing-black-silk-sash",
     "name": "Flowing Black Silk Sash",
@@ -97,8 +278,7 @@
     ],
     "lucyId": 938,
     "flags": [
-      "MAGIC ITEM",
-      "LORE ITEM"
+      "MAGIC ITEM"
     ],
     "slot": "WAIST",
     "haste": 21,
@@ -126,10 +306,7 @@
       "Classic"
     ],
     "lucyId": 1170,
-    "merchantValue": "235p",
-    "flags": [
-      "MAGIC ITEM"
-    ],
+    "merchantValue": "238p 9s 5c",
     "slot": "PRIMARY SECONDARY",
     "skill": "1H Slashing",
     "atkDelay": 24,
@@ -155,158 +332,184 @@
     },
     "farmableNow": true
   },
-  "fungus-great-staff": {
-    "id": "fungus-great-staff",
-    "name": "Fungus Covered Great Staff",
-    "wikiTitle": "Fungus Covered Great Staff",
+  "dark-mail-gauntlets": {
+    "id": "dark-mail-gauntlets",
+    "name": "Dark Mail Gauntlets",
+    "wikiTitle": "Dark Mail Gauntlets",
     "era": [
-      "Kunark"
+      "Classic"
     ],
-    "lucyId": 601,
-    "flags": [
-      "MAGIC ITEM",
-      "LORE ITEM"
-    ],
-    "stats": {
-      "WIS": 8,
-      "INT": 8,
-      "CHA": -10
-    },
-    "resists": {
-      "FIRE": 5,
-      "DISEASE": 5
-    },
-    "slot": "PRIMARY",
-    "skill": "2H Blunt",
-    "atkDelay": 35,
-    "dmg": 18,
-    "effect": {
-      "name": "Fungal Regrowth",
-      "type": "Any Slot"
-    },
-    "wt": 1.1,
-    "size": "MEDIUM",
-    "classesRaw": "ALL",
-    "racesRaw": "ALL",
-    "drops": {
-      "zones": [
-        "Used to drop in Old Sebilis off myconid spore king."
-      ],
-      "mobs": [],
-      "noLonger": true,
-      "raw": "No Longer Drops Used to drop in Old Sebilis off myconid spore king."
-    },
-    "farmableNow": false
-  },
-  "deepwater-helm": {
-    "id": "deepwater-helm",
-    "name": "Deepwater Helm",
-    "wikiTitle": "Deepwater Helm",
-    "era": [
-      "Kunark"
-    ],
-    "lucyId": 746,
-    "flags": [
-      "MAGIC ITEM",
-      "LORE ITEM"
-    ],
-    "slot": "HEAD",
-    "ac": 21,
-    "effect": {
-      "name": "Daring",
-      "type": "Must Equip",
-      "level": 45
-    },
-    "wt": 6,
-    "size": "SMALL",
-    "classesRaw": "PAL",
-    "racesRaw": "ALL",
-    "drops": {
-      "zones": [
-        "Old Sebilis"
-      ],
-      "mobs": [
-        "crypt caretaker"
-      ],
-      "noLonger": false,
-      "raw": "Old Sebilis * crypt caretaker"
-    },
-    "farmableNow": false
-  },
-  "lamentation": {
-    "id": "lamentation",
-    "name": "Lamentation",
-    "wikiTitle": "Lamentation",
-    "era": [
-      "Kunark"
-    ],
-    "lucyId": 1165,
+    "lucyId": 530,
+    "merchantValue": "10p 4g 7s 6c",
     "flags": [
       "MAGIC ITEM"
     ],
     "stats": {
-      "STR": 6,
-      "STA": 6,
-      "HP": 20
+      "DEX": 5,
+      "MANA": 50
     },
-    "slot": "PRIMARY SECONDARY",
-    "skill": "1H Slashing",
-    "atkDelay": 19,
-    "dmg": 9,
-    "wt": 0.6,
-    "size": "MEDIUM",
-    "classesRaw": "WAR RNG SHD",
+    "slot": "HANDS",
+    "ac": 10,
+    "wt": 4.5,
+    "size": "SMALL",
+    "classesRaw": "WAR PAL RNG SHD BRD ROG",
     "racesRaw": "ALL",
     "drops": {
       "zones": [
-        "Old Sebilis"
+        "Lower Guk"
       ],
       "mobs": [
-        "sebilite guardian"
+        "a ghoul sentinel"
       ],
       "noLonger": false,
-      "raw": "Old Sebilis * sebilite guardian"
+      "raw": "Lower Guk * a ghoul sentinel"
     },
-    "farmableNow": false
+    "farmableNow": true
   },
-  "fungi-tunic": {
-    "id": "fungi-tunic",
-    "name": "Fungus Covered Scale Tunic",
-    "wikiTitle": "Fungus Covered Scale Tunic",
+  "adamantite-band": {
+    "id": "adamantite-band",
+    "name": "Adamantite Band",
+    "wikiTitle": "Adamantite Band",
     "era": [
-      "Kunark"
+      "Classic"
     ],
-    "lucyId": 678,
+    "lucyId": 878,
+    "stats": {
+      "HP": 75
+    },
+    "resists": {
+      "MAGIC": -10
+    },
+    "slot": "FINGER",
+    "wt": 0.1,
+    "size": "TINY",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL",
+    "quests": [
+      "Call of Flame Quest"
+    ],
+    "drops": {
+      "zones": [
+        "Lower Guk"
+      ],
+      "mobs": [
+        "a reanimated hand (Lower Guk)"
+      ],
+      "noLonger": false,
+      "raw": "Lower Guk * a reanimated hand (Lower Guk)"
+    },
+    "farmableNow": true
+  },
+  "imbued-shield-paineel": {
+    "id": "imbued-shield-paineel",
+    "name": "Imbued Shield of Paineel",
+    "wikiTitle": "Imbued Shield of Paineel",
+    "era": [
+      "Classic"
+    ],
+    "lucyId": 974,
     "flags": [
-      "LORE ITEM"
+      "MAGIC ITEM"
     ],
     "stats": {
-      "STR": 2,
-      "AGI": -10,
-      "DEX": -10,
-      "INT": 2
+      "STR": 4
     },
-    "slot": "CHEST",
-    "ac": 21,
+    "resists": {
+      "COLD": 4,
+      "DISEASE": 4
+    },
+    "slot": "SECONDARY",
+    "ac": 22,
     "effect": {
-      "name": "Fungal Regrowth",
+      "name": "Enduring Breath",
       "type": "Worn"
     },
-    "wt": 2,
-    "size": "SMALL",
-    "classesRaw": "WAR CLR PAL RNG SHD DRU MNK BRD ROG SHM",
+    "wt": 6.5,
+    "size": "MEDIUM",
+    "classesRaw": "WAR CLR PAL SHD BRD",
     "racesRaw": "ALL",
     "drops": {
       "zones": [
-        "Old Sebilis"
+        "The Hole"
       ],
       "mobs": [
-        "Myconid Spore King"
+        "Dartain the Lost"
       ],
       "noLonger": false,
-      "raw": "Old Sebilis * Myconid Spore King"
+      "raw": "The Hole * Dartain the Lost"
     },
-    "farmableNow": false
+    "farmableNow": true
+  },
+  "loam-encrusted-choker": {
+    "id": "loam-encrusted-choker",
+    "name": "Loam Encrusted Choker",
+    "wikiTitle": "Loam Encrusted Choker",
+    "era": [
+      "Classic"
+    ],
+    "lucyId": 643,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "STR": 4,
+      "CHA": 3,
+      "MANA": 10
+    },
+    "resists": {
+      "COLD": 5
+    },
+    "slot": "NECK",
+    "ac": 3,
+    "wt": 0.2,
+    "size": "SMALL",
+    "classesRaw": "NEC WIZ MAG ENC",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "The Hole"
+      ],
+      "mobs": [
+        "Rocksoul"
+      ],
+      "noLonger": false,
+      "raw": "The Hole * Rocksoul"
+    },
+    "farmableNow": true
+  },
+  "loam-encrusted-sleeves": {
+    "id": "loam-encrusted-sleeves",
+    "name": "Loam Encrusted Sleeves",
+    "wikiTitle": "Loam Encrusted Sleeves",
+    "era": [
+      "Classic"
+    ],
+    "lucyId": 634,
+    "merchantValue": "15p 2g 3s 8c",
+    "stats": {
+      "INT": 5,
+      "MANA": 5
+    },
+    "resists": {
+      "FIRE": 10
+    },
+    "slot": "ARMS",
+    "ac": 4,
+    "wt": 0.4,
+    "size": "SMALL",
+    "classesRaw": "NEC WIZ MAG ENC",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "The Hole"
+      ],
+      "mobs": [
+        "Bejeweled Elemental"
+      ],
+      "noLonger": false,
+      "raw": "The Hole * Bejeweled Elemental"
+    },
+    "farmableNow": true
   },
   "cloak-of-flames": {
     "id": "cloak-of-flames",
@@ -316,9 +519,7 @@
       "Classic"
     ],
     "lucyId": 658,
-    "flags": [
-      "MAGIC ITEM"
-    ],
+    "merchantValue": "51p 4g 2s 9c",
     "stats": {
       "AGI": 9,
       "DEX": 9,
@@ -391,8 +592,7 @@
     ],
     "lucyId": 624,
     "flags": [
-      "MAGIC ITEM",
-      "LORE ITEM"
+      "MAGIC ITEM"
     ],
     "slot": "CHEST",
     "ac": 19,
@@ -405,10 +605,960 @@
         "Cazic Thule"
       ],
       "mobs": [
-        "Avatar of Fear Classic Phase 1"
+        "Avatar of Fear"
       ],
       "noLonger": false,
-      "raw": "Cazic Thule * Avatar of Fear Classic Phase 1"
+      "raw": "Cazic Thule * Avatar of Fear"
+    },
+    "farmableNow": true
+  },
+  "iksar-berserker-club": {
+    "id": "iksar-berserker-club",
+    "name": "Iksar Berserker Club",
+    "wikiTitle": "Iksar Berserker Club",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 737,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "STR": 4,
+      "WIS": 4,
+      "INT": -2
+    },
+    "slot": "PRIMARY SECONDARY",
+    "skill": "1H Blunt",
+    "atkDelay": 18,
+    "dmg": 9,
+    "haste": 35,
+    "effect": {
+      "name": "Fleeting Fury",
+      "type": "Combat",
+      "level": 10
+    },
+    "wt": 8,
+    "size": "MEDIUM",
+    "classesRaw": "WAR CLR PAL RNG SHD DRU MNK BRD ROG SHM",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Karnor's Castle",
+        "Kurn's Tower"
+      ],
+      "mobs": [
+        "Skeletal Caretaker",
+        "an undead jester"
+      ],
+      "noLonger": false,
+      "raw": "Karnor's Castle * Skeletal Caretaker Kurn's Tower * an undead jester"
+    },
+    "farmableNow": true
+  },
+  "carrion-beetle-leggings": {
+    "id": "carrion-beetle-leggings",
+    "name": "Carrion Beetle Leggings",
+    "wikiTitle": "Carrion Beetle Leggings",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 635,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "AGI": 5
+    },
+    "resists": {
+      "DISEASE": 5,
+      "POISON": 5
+    },
+    "slot": "LEGS",
+    "ac": 7,
+    "wt": 3,
+    "size": "MEDIUM",
+    "classesRaw": "WAR CLR PAL RNG SHD DRU MNK BRD ROG SHM",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Field of Bone"
+      ],
+      "mobs": [
+        "carrion queen"
+      ],
+      "noLonger": false,
+      "raw": "Field of Bone * carrion queen"
+    },
+    "farmableNow": true
+  },
+  "shrunken-goblin-skull-earring": {
+    "id": "shrunken-goblin-skull-earring",
+    "name": "Shrunken Goblin Skull Earring",
+    "wikiTitle": "Shrunken Goblin Skull Earring",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 619,
+    "merchantValue": "4.9p",
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "slot": "EAR",
+    "ac": 3,
+    "effect": {
+      "name": "Grim Aura",
+      "type": "Must Equip",
+      "level": 15
+    },
+    "wt": 0.1,
+    "size": "TINY",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Warsliks Woods"
+      ],
+      "mobs": [
+        "Grachnist the Destroyer"
+      ],
+      "noLonger": false,
+      "raw": "Warsliks Woods * Grachnist the Destroyer"
+    },
+    "farmableNow": true
+  },
+  "targishins-bone-mask": {
+    "id": "targishins-bone-mask",
+    "name": "Targishin's Bone Mask",
+    "wikiTitle": "Targishin's Bone Mask",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 528,
+    "slot": "FACE",
+    "ac": 12,
+    "wt": 0,
+    "size": "SMALL",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Field of Bone"
+      ],
+      "mobs": [
+        "Targishin"
+      ],
+      "noLonger": false,
+      "raw": "Field of Bone * Targishin"
+    },
+    "farmableNow": true
+  },
+  "sarnak-headguard": {
+    "id": "sarnak-headguard",
+    "name": "Sarnak Headguard",
+    "wikiTitle": "Sarnak Headguard",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 746,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "WIS": 2,
+      "HP": 11
+    },
+    "resists": {
+      "MAGIC": 10
+    },
+    "slot": "HEAD",
+    "ac": 15,
+    "wt": 5,
+    "size": "SMALL",
+    "classesRaw": "WAR CLR PAL SHD BRD",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Crypt of Dalnir"
+      ],
+      "mobs": [
+        "The Kly"
+      ],
+      "noLonger": false,
+      "raw": "Crypt of Dalnir * The Kly"
+    },
+    "farmableNow": true
+  },
+  "staff-of-the-dreaded-gaze": {
+    "id": "staff-of-the-dreaded-gaze",
+    "name": "Staff of the Dreaded Gaze",
+    "wikiTitle": "Staff of the Dreaded Gaze",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 602,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "INT": 6,
+      "MANA": 40
+    },
+    "slot": "PRIMARY",
+    "skill": "2H Blunt",
+    "atkDelay": 36,
+    "dmg": 13,
+    "effect": {
+      "name": "Invoke Fear",
+      "type": "Must Equip",
+      "level": 40
+    },
+    "wt": 5.5,
+    "size": "LARGE",
+    "classesRaw": "NEC",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Kaesora"
+      ],
+      "mobs": [
+        "Xalgoz"
+      ],
+      "noLonger": false,
+      "raw": "Kaesora * Xalgoz"
+    },
+    "farmableNow": true
+  },
+  "kunzar-cloak": {
+    "id": "kunzar-cloak",
+    "name": "Kunzar Cloak",
+    "wikiTitle": "Kunzar Cloak",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 840,
+    "merchantValue": "90pp",
+    "stats": {
+      "STA": 2,
+      "WIS": 2,
+      "INT": 2
+    },
+    "resists": {
+      "FIRE": 10
+    },
+    "slot": "BACK",
+    "ac": 7,
+    "wt": 0.1,
+    "size": "SMALL",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Kaesora",
+        "Karnor's Castle"
+      ],
+      "mobs": [
+        "spectral librarian",
+        "caller of Sathir"
+      ],
+      "noLonger": false,
+      "raw": "Kaesora * spectral librarian Karnor's Castle * caller of Sathir"
+    },
+    "farmableNow": true
+  },
+  "fungus-great-staff": {
+    "id": "fungus-great-staff",
+    "name": "Fungus Covered Great Staff",
+    "wikiTitle": "Fungus Covered Great Staff",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 601,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "WIS": 8,
+      "INT": 8,
+      "CHA": -10
+    },
+    "resists": {
+      "FIRE": 5,
+      "DISEASE": 5
+    },
+    "slot": "PRIMARY",
+    "skill": "2H Blunt",
+    "atkDelay": 35,
+    "dmg": 18,
+    "effect": {
+      "name": "Fungal Regrowth",
+      "type": "Any Slot"
+    },
+    "wt": 1.1,
+    "size": "MEDIUM",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Old Sebilis"
+      ],
+      "mobs": [
+        "myconid spore king — Drop confirmed on December 12, 2026."
+      ],
+      "noLonger": false,
+      "raw": "Old Sebilis * myconid spore king — Drop confirmed on December 12, 2026."
+    },
+    "farmableNow": true
+  },
+  "fungi-tunic": {
+    "id": "fungi-tunic",
+    "name": "Fungus Covered Scale Tunic",
+    "wikiTitle": "Fungus Covered Scale Tunic",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 678,
+    "stats": {
+      "STR": 2,
+      "AGI": -10,
+      "DEX": -10,
+      "INT": 2
+    },
+    "slot": "CHEST",
+    "ac": 21,
+    "effect": {
+      "name": "Fungal Regrowth",
+      "type": "Worn"
+    },
+    "wt": 2,
+    "size": "SMALL",
+    "classesRaw": "WAR CLR PAL RNG SHD DRU MNK BRD ROG SHM",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Old Sebilis"
+      ],
+      "mobs": [
+        "Myconid Spore King"
+      ],
+      "noLonger": false,
+      "raw": "Old Sebilis * Myconid Spore King"
+    },
+    "farmableNow": true
+  },
+  "robe-of-living-fungus": {
+    "id": "robe-of-living-fungus",
+    "name": "Robe of Living Fungus",
+    "wikiTitle": "Robe of Living Fungus",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 940,
+    "stats": {
+      "STA": 12,
+      "DEX": 4,
+      "WIS": 8
+    },
+    "resists": {
+      "FIRE": 10
+    },
+    "slot": "CHEST",
+    "ac": 10,
+    "wt": 0.2,
+    "size": "MEDIUM",
+    "classesRaw": "CLR DRU MNK",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Old Sebilis"
+      ],
+      "mobs": [
+        "myconid spore king"
+      ],
+      "noLonger": false,
+      "raw": "Old Sebilis * myconid spore king"
+    },
+    "farmableNow": true
+  },
+  "deepwater-helm": {
+    "id": "deepwater-helm",
+    "name": "Deepwater Helm",
+    "wikiTitle": "Deepwater Helm",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 746,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "slot": "HEAD",
+    "ac": 21,
+    "effect": {
+      "name": "Daring",
+      "type": "Must Equip",
+      "level": 45
+    },
+    "wt": 6,
+    "size": "SMALL",
+    "classesRaw": "PAL",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Old Sebilis"
+      ],
+      "mobs": [
+        "crypt caretaker"
+      ],
+      "noLonger": false,
+      "raw": "Old Sebilis * crypt caretaker"
+    },
+    "farmableNow": true
+  },
+  "lamentation": {
+    "id": "lamentation",
+    "name": "Lamentation",
+    "wikiTitle": "Lamentation",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 1165,
+    "stats": {
+      "STR": 6,
+      "STA": 6,
+      "HP": 100
+    },
+    "slot": "PRIMARY SECONDARY",
+    "skill": "1H Slashing",
+    "atkDelay": 19,
+    "dmg": 10,
+    "wt": 0.6,
+    "size": "MEDIUM",
+    "classesRaw": "WAR RNG SHD",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Old Sebilis"
+      ],
+      "mobs": [
+        "sebilite guardian"
+      ],
+      "noLonger": false,
+      "raw": "Old Sebilis * sebilite guardian"
+    },
+    "farmableNow": true
+  },
+  "larrikans-mask": {
+    "id": "larrikans-mask",
+    "name": "Larrikan's Mask",
+    "wikiTitle": "Larrikan's Mask",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 771,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "slot": "FACE",
+    "ac": 6,
+    "effect": {
+      "name": "Superior Camouflage",
+      "type": "Must Equip",
+      "level": 45
+    },
+    "wt": 0.4,
+    "size": "SMALL",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Old Sebilis"
+      ],
+      "mobs": [
+        "sebilite guardian"
+      ],
+      "noLonger": false,
+      "raw": "Old Sebilis * sebilite guardian"
+    },
+    "farmableNow": true
+  },
+  "tree-weave": {
+    "id": "tree-weave",
+    "name": "Tree Weave",
+    "wikiTitle": "Tree Weave",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 632,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "STR": 10
+    },
+    "slot": "CHEST",
+    "ac": 25,
+    "wt": 12,
+    "size": "LARGE",
+    "classesRaw": "WAR CLR PAL RNG SHD DRU MNK BRD ROG SHM",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Burning Woods",
+        "Dreadlands"
+      ],
+      "mobs": [
+        "a forest giant ancient",
+        "Gorgul Paclock",
+        "a mountain giant patriarch"
+      ],
+      "noLonger": false,
+      "raw": "Burning Woods * a forest giant ancient * Gorgul Paclock Dreadlands * a mountain giant patriarch"
+    },
+    "farmableNow": true
+  },
+  "throneblade-of-the-ykesha": {
+    "id": "throneblade-of-the-ykesha",
+    "name": "Throneblade of the Ykesha",
+    "wikiTitle": "Throneblade of the Ykesha",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 1171,
+    "stats": {
+      "STR": 6,
+      "INT": 6
+    },
+    "slot": "PRIMARY",
+    "skill": "2H Slashing",
+    "atkDelay": 51,
+    "dmg": 33,
+    "effect": {
+      "name": "Ykesha",
+      "type": "Combat",
+      "level": 46
+    },
+    "wt": 10,
+    "size": "LARGE",
+    "classesRaw": "WAR PAL RNG SHD BER",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "City of Mist",
+        "Chardok"
+      ],
+      "mobs": [
+        "Lord Ghiosk",
+        "a Chokidai Fleshripper"
+      ],
+      "noLonger": false,
+      "raw": "City of Mist * Lord Ghiosk Chardok * a Chokidai Fleshripper"
+    },
+    "farmableNow": true
+  },
+  "helm-of-rile": {
+    "id": "helm-of-rile",
+    "name": "Helm of Rile",
+    "wikiTitle": "Helm of Rile",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 746,
+    "stats": {
+      "STR": 9,
+      "AGI": 5
+    },
+    "resists": {
+      "MAGIC": 7
+    },
+    "slot": "HEAD",
+    "ac": 9,
+    "wt": 4,
+    "size": "SMALL",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Karnor's Castle"
+      ],
+      "mobs": [
+        "Construct of Sathir"
+      ],
+      "noLonger": false,
+      "raw": "Karnor's Castle * Construct of Sathir"
+    },
+    "farmableNow": true
+  },
+  "signet-ring-of-lord-everling": {
+    "id": "signet-ring-of-lord-everling",
+    "name": "Signet Ring of Lord Everling",
+    "wikiTitle": "Signet Ring of Lord Everling",
+    "era": [
+      "Classic"
+    ],
+    "lucyId": 1148,
+    "stats": {
+      "STR": 7,
+      "DEX": 5,
+      "INT": 7,
+      "HP": 15,
+      "MANA": 15
+    },
+    "resists": {
+      "MAGIC": 5
+    },
+    "slot": "FINGER",
+    "ac": 10,
+    "wt": 0.1,
+    "size": "TINY",
+    "classesRaw": "SHD NEC WIZ MAG ENC",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Nektropos Castle"
+      ],
+      "mobs": [
+        "Lord Rikantus Everling"
+      ],
+      "noLonger": false,
+      "raw": "Nektropos Castle * Lord Rikantus Everling"
+    },
+    "farmableNow": true
+  },
+  "unstoppable-girdle": {
+    "id": "unstoppable-girdle",
+    "name": "Unstoppable Girdle",
+    "wikiTitle": "Unstoppable Girdle",
+    "era": [
+      "Classic"
+    ],
+    "stats": {
+      "STR": 25,
+      "HP": 35
+    },
+    "slot": "WAIST",
+    "ac": 15,
+    "wt": 3,
+    "size": "MEDIUM",
+    "classesRaw": "BER, WAR",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Nektropos Castle"
+      ],
+      "mobs": [
+        "The Juggernaught"
+      ],
+      "noLonger": false,
+      "raw": "Nektropos Castle * The Juggernaught"
+    },
+    "farmableNow": true
+  },
+  "necklace-of-superiority": {
+    "id": "necklace-of-superiority",
+    "name": "Necklace of Superiority",
+    "wikiTitle": "Necklace of Superiority",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 1053,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "STR": 5,
+      "STA": 5,
+      "AGI": 5,
+      "DEX": 5,
+      "WIS": 5,
+      "INT": 5,
+      "CHA": 5,
+      "HP": 10,
+      "MANA": 10
+    },
+    "resists": {
+      "MAGIC": 5,
+      "FIRE": 5,
+      "COLD": 5,
+      "DISEASE": 5,
+      "POISON": 5
+    },
+    "slot": "NECK",
+    "ac": 5,
+    "wt": 0.1,
+    "size": "TINY",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Charasis"
+      ],
+      "mobs": [
+        "Drusella Sathir"
+      ],
+      "noLonger": false,
+      "raw": "Charasis * Drusella Sathir"
+    },
+    "farmableNow": false
+  },
+  "cloak-of-piety": {
+    "id": "cloak-of-piety",
+    "name": "Cloak of Piety",
+    "wikiTitle": "Cloak of Piety",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 658,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "STR": 12,
+      "WIS": 12,
+      "INT": 12
+    },
+    "resists": {
+      "MAGIC": 10,
+      "FIRE": 10
+    },
+    "slot": "BACK",
+    "ac": 12,
+    "haste": 34,
+    "wt": 1.5,
+    "size": "MEDIUM",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Old Sebilis"
+      ],
+      "mobs": [
+        "Trakanon"
+      ],
+      "noLonger": false,
+      "raw": "Old Sebilis * Trakanon"
+    },
+    "farmableNow": true
+  },
+  "mana-robe": {
+    "id": "mana-robe",
+    "name": "Mana Robe",
+    "wikiTitle": "Mana Robe",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 838,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "INT": 8,
+      "MANA": 500
+    },
+    "slot": "CHEST",
+    "ac": 14,
+    "effect": {
+      "name": "Mana Conversion",
+      "type": "Must Equip",
+      "level": 50
+    },
+    "wt": 3.5,
+    "size": "MEDIUM",
+    "classesRaw": "NEC WIZ MAG ENC",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Old Sebilis"
+      ],
+      "mobs": [
+        "Trakanon"
+      ],
+      "noLonger": false,
+      "raw": "Old Sebilis * Trakanon"
+    },
+    "farmableNow": true
+  },
+  "dragon-hero-bracer": {
+    "id": "dragon-hero-bracer",
+    "name": "Dragon Hero Bracer",
+    "wikiTitle": "Dragon Hero Bracer",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 516,
+    "stats": {
+      "STR": 10,
+      "AGI": 5
+    },
+    "resists": {
+      "MAGIC": 10,
+      "DISEASE": 5,
+      "POISON": 5
+    },
+    "slot": "WRIST",
+    "ac": 11,
+    "wt": 3.5,
+    "size": "SMALL",
+    "classesRaw": "WAR CLR PAL RNG SHD MNK BRD ROG SHM BST BER",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Dreadlands",
+        "Emerald Jungle",
+        "Skyfire Mountains",
+        "Timorous Deep"
+      ],
+      "mobs": [
+        "Gorenaire",
+        "Severilous",
+        "Talendor",
+        "Faydedar"
+      ],
+      "noLonger": false,
+      "raw": "Dreadlands * Gorenaire Emerald Jungle * Severilous Skyfire Mountains * Talendor Timorous Deep * Faydedar"
+    },
+    "farmableNow": true
+  },
+  "shield-of-the-red-dragon": {
+    "id": "shield-of-the-red-dragon",
+    "name": "Shield of the Red Dragon",
+    "wikiTitle": "Shield of the Red Dragon",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 1244,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "STR": 10,
+      "AGI": -5,
+      "CHA": 10
+    },
+    "resists": {
+      "MAGIC": 5,
+      "FIRE": 40,
+      "COLD": 5,
+      "DISEASE": 5,
+      "POISON": 5
+    },
+    "slot": "SECONDARY",
+    "ac": 25,
+    "wt": 5,
+    "size": "MEDIUM",
+    "classesRaw": "WAR CLR PAL RNG SHD DRU BRD ROG SHM",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Skyfire Mountains"
+      ],
+      "mobs": [
+        "Talendor"
+      ],
+      "noLonger": false,
+      "raw": "Skyfire Mountains * Talendor"
+    },
+    "farmableNow": true
+  },
+  "incarnadine-breastplate": {
+    "id": "incarnadine-breastplate",
+    "name": "Incarnadine Breastplate",
+    "wikiTitle": "Incarnadine Breastplate",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 624,
+    "flags": [
+      "MAGIC ITEM"
+    ],
+    "stats": {
+      "STR": 15,
+      "DEX": 15,
+      "INT": 5,
+      "HP": 25
+    },
+    "slot": "CHEST",
+    "ac": 35,
+    "effect": {
+      "name": "Gather Shadows",
+      "type": "Must Equip",
+      "level": 50
+    },
+    "wt": 7,
+    "size": "MEDIUM",
+    "classesRaw": "WAR SHD",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Chardok"
+      ],
+      "mobs": [
+        "Overking Bathezid"
+      ],
+      "noLonger": false,
+      "raw": "Chardok * Overking Bathezid"
+    },
+    "farmableNow": true
+  },
+  "ring-of-unholy-conquest": {
+    "id": "ring-of-unholy-conquest",
+    "name": "Ring of Unholy Conquest",
+    "wikiTitle": "Ring of Unholy Conquest",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 614,
+    "flags": [
+      "NO TRADE"
+    ],
+    "stats": {
+      "STR": 10,
+      "STA": 10,
+      "INT": 7
+    },
+    "slot": "FINGERS",
+    "ac": 15,
+    "wt": 0.2,
+    "size": "TINY",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL"
+  },
+  "shroud-of-veeshan": {
+    "id": "shroud-of-veeshan",
+    "name": "Shroud of Veeshan",
+    "wikiTitle": "Shroud of Veeshan",
+    "era": [
+      "Kunark"
+    ],
+    "lucyId": 657,
+    "flags": [
+      "NO TRADE"
+    ],
+    "stats": {
+      "STR": 8,
+      "STA": 8,
+      "AGI": 8,
+      "DEX": 8,
+      "WIS": 12,
+      "INT": 12,
+      "CHA": 8,
+      "HP": 55,
+      "MANA": 110
+    },
+    "slot": "BACK",
+    "ac": 15,
+    "wt": 1,
+    "size": "MEDIUM",
+    "classesRaw": "ALL",
+    "racesRaw": "ALL",
+    "drops": {
+      "zones": [
+        "Veeshan's Peak"
+      ],
+      "mobs": [
+        "Phara Dar"
+      ],
+      "noLonger": false,
+      "raw": "Veeshan's Peak * Phara Dar"
     },
     "farmableNow": true
   }

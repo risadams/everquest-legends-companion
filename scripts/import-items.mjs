@@ -39,8 +39,17 @@ const RESISTS = ['MAGIC', 'FIRE', 'COLD', 'DISEASE', 'POISON', 'CORRUPTION'];
 
 // ── fetch ────────────────────────────────────────────────────
 
+// Be a polite API client: ~1 request per second (EQL Wiki is a small community host).
+let lastRequest = 0;
+async function politeDelay() {
+  const wait = lastRequest + 1100 - Date.now();
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  lastRequest = Date.now();
+}
+
 async function fetchWikitext(page) {
   const url = `${API}?action=parse&page=${encodeURIComponent(page)}&format=json&prop=wikitext|categories&redirects=1`;
+  await politeDelay();
   const res = await fetch(url, { headers: { 'user-agent': 'eql-companion-importer' } });
   const json = await res.json();
   if (json.error) return { error: `${json.error.code}: ${json.error.info}` };
@@ -227,7 +236,8 @@ const harvested = {};
 const rows = [];
 
 for (const g of curated) {
-  const page = g.name.replace(/ /g, '_');
+  // curated names use the typographic apostrophe (’); wiki titles use the ASCII one
+  const page = g.name.replace(/’/g, "'").replace(/ /g, '_');
   const { wikitext, error, title, era } = await fetchWikitext(page);
   if (error || !wikitext) {
     rows.push({ g, missing: error ?? 'no wikitext' });
