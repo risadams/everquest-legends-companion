@@ -19,8 +19,8 @@ export default defineConfig({
         short_name: 'EQL Companion',
         description:
           'Zone atlas, race & class guide, and leveling advisor for EverQuest Legends',
-        theme_color: '#14100b',
-        background_color: '#14100b',
+        theme_color: '#f4eee2',
+        background_color: '#f4eee2',
         display: 'standalone',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },

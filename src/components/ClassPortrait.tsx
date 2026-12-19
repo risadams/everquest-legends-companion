@@ -3,7 +3,7 @@ import { CLASS_BY_ID, ARCHETYPE_LABELS } from '../data/classes';
 import { RACE_BY_ID } from '../data/races';
 
 /**
- * Pencil-sketch portrait in the shared art-plate frame, with a Cinzel
+ * Pencil-sketch portrait in the shared art-plate frame, with a display-serif
  * monogram fallback when the image is missing — so plates work before
  * any art has been generated and self-heal as files land.
  */

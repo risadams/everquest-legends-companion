@@ -29,7 +29,7 @@ export function SpellIcon({
     flex: 'none'
   };
   if (pos == null) {
-    return <span style={{ ...base, background: 'rgba(255,255,255,0.05)' }} title={title} />;
+    return <span style={{ ...base, background: 'rgba(60,40,15,0.08)' }} title={title} />;
   }
   const scale = size / SRC;
   const x = (pos % COLS) * SRC;
