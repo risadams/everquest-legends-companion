@@ -45,90 +45,94 @@ const GROUPS: NavGroup[] = [
   }
 ];
 
-function NavGroupMenu({ group }: { group: NavGroup }) {
-  const [open, setOpen] = useState(false);
-  const location = useLocation();
-
-  useEffect(() => setOpen(false), [location]);
-
-  const active = group.items.some(
-    (i) => location.pathname === i.to || location.pathname.startsWith(`${i.to}/`)
-  );
-
-  return (
-    <div className="nav-group" onMouseLeave={() => setOpen(false)}>
-      <button
-        className={active ? 'active' : ''}
-        aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-        onMouseEnter={() => setOpen(true)}
-      >
-        {group.label} <span aria-hidden="true">▾</span>
-      </button>
-      {open && (
-        <div className="nav-menu" role="menu">
-          {group.items.map((i) => (
-            <NavLink key={i.to} to={i.to} role="menuitem">
-              {i.label}
-            </NavLink>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
 export default function Layout() {
   const { characters, active, setActiveId } = useCharacters();
   const location = useLocation();
+  const [navOpen, setNavOpen] = useState(false);
+
+  // the phone drawer closes whenever a link is followed
+  useEffect(() => setNavOpen(false), [location.pathname]);
+
   return (
-    <div className="app-shell">
-      <header className="site-header">
-        <Link to="/" className="brand">
-          <BrandMark /> EQL Companion
-        </Link>
-        <nav>
+    <div className={`app-shell${navOpen ? ' nav-open' : ''}`}>
+      <aside className="site-rail">
+        <div className="rail-top">
+          <Link to="/" className="brand">
+            <BrandMark size={30} /> EQL Companion
+          </Link>
+          <button
+            className="rail-toggle"
+            aria-expanded={navOpen}
+            aria-controls="site-nav"
+            onClick={() => setNavOpen((o) => !o)}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {navOpen ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+            Menu
+          </button>
+        </div>
+        <nav id="site-nav" className="rail-nav" aria-label="Site">
           <NavLink to="/" end>Home</NavLink>
           <NavLink to="/atlas">Atlas</NavLink>
-          {GROUPS.map((g) => (
-            <NavGroupMenu key={g.label} group={g} />
-          ))}
           <NavLink to="/character">My Character</NavLink>
-        </nav>
-        <span className="header-spacer" />
-        {characters.length > 0 && (
-          <select
-            aria-label="Active character"
-            value={active?.id ?? ''}
-            onChange={(e) => setActiveId(e.target.value || null)}
-          >
-            <option value="">— no character —</option>
-            {characters.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name} · {RACE_BY_ID[c.raceId]?.name ?? '?'} · L{c.level}
-              </option>
-            ))}
-          </select>
-        )}
-      </header>
-      <main className="page" key={location.pathname}>
-        <Outlet />
-      </main>
-      <footer className="site-footer">
-        <BrandMark size={22} />
-        <p>{DISCLAIMER}</p>
-        <p>
-          Data version: {DATA_VERSION} ·{' '}
-          {SOURCES.map((s, i) => (
-            <span key={s.url}>
-              {i > 0 && ' · '}
-              <a href={s.url} target="_blank" rel="noreferrer">
-                {s.label}
-              </a>
-            </span>
+          {GROUPS.map((g) => (
+            <div key={g.label} className="rail-group">
+              <p className="rail-label">{g.label}</p>
+              {g.items.map((i) => (
+                <NavLink key={i.to} to={i.to}>
+                  {i.label}
+                </NavLink>
+              ))}
+            </div>
           ))}
-        </p>
-      </footer>
+        </nav>
+      </aside>
+      <div className="app-main">
+        {characters.length > 0 && (
+          <div className="topbar">
+            <label className="char-switch">
+              {active && (
+                <img
+                  src={`${import.meta.env.BASE_URL}races/${active.raceId}.webp`}
+                  alt=""
+                  onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
+                />
+              )}
+              <select
+                aria-label="Active character"
+                value={active?.id ?? ''}
+                onChange={(e) => setActiveId(e.target.value || null)}
+              >
+                <option value="">No character</option>
+                {characters.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name} · {RACE_BY_ID[c.raceId]?.name ?? '?'} · L{c.level}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        )}
+        <main className="page" key={location.pathname}>
+          <Outlet />
+        </main>
+        <footer className="site-footer">
+          <BrandMark size={22} />
+          <p>{DISCLAIMER}</p>
+          <p>
+            Data version: {DATA_VERSION} ·{' '}
+            {SOURCES.map((s, i) => (
+              <span key={s.url}>
+                {i > 0 && ' · '}
+                <a href={s.url} target="_blank" rel="noreferrer">
+                  {s.label}
+                </a>
+              </span>
+            ))}
+          </p>
+        </footer>
+      </div>
     </div>
   );
 }
