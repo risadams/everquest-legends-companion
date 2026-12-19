@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CLASSES, CLASS_BY_ID } from '../data/classes';
 import { ZONE_BY_ID, CONTINENT_LABELS } from '../data/zones';
 import { castability, portsByDestination, UTILITY_SPELLS } from '../lib/travel';
+import { TRANSLOCATORS } from '../data/travel';
 import { useCharacters } from '../context/CharacterContext';
 import type { TravelSpell } from '../data/types';
 import { MAX_LEVEL } from '../data/meta';
@@ -13,6 +14,12 @@ const KIND_LABELS: Record<TravelSpell['kind'], string> = {
   evac: 'Evac',
   utility: 'Utility'
 };
+
+/** atlas link by zone id; falls back to plain text if the zone is not in the atlas */
+function ZoneLink({ id }: { id: string }) {
+  const zone = ZONE_BY_ID[id];
+  return zone ? <Link to={`/atlas/${id}`}>{zone.name}</Link> : <span>{id}</span>;
+}
 
 function SpellBadge({
   spell,
@@ -71,8 +78,10 @@ export default function Travel() {
       <h1>Travel Guide</h1>
       <p className="muted">
         Norrath has no maps app, but it does have a port network: druid rings and circles, wizard
-        gates and portals, evacuation spells, and EQL&rsquo;s new <strong>Rituals</strong> system
-        that lets <em>any</em> loadout tap ports you have earned on other classes.
+        gates and portals, evacuation spells, dockside translocators, and EQL&rsquo;s{' '}
+        <strong>Rituals</strong> system that lets <em>any</em> loadout tap ports you have earned
+        on other classes. Rulers of Kunark adds the Dreadlands, Emerald Jungle, and Skyfire
+        Mountains to the network.
       </p>
 
       <div className="advice-callout small">
@@ -166,6 +175,71 @@ export default function Travel() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section>
+        <h3 style={{ color: 'var(--gold-dim)' }}>Translocators: boats without the wait</h3>
+        <p className="small">
+          Every boat route has a Translocator gnome at the dock who sends you to the far end
+          instantly. Hail one and pick a destination. They are free if you have never passed
+          level 20, and otherwise charge 1 platinum per level of the highest level you have
+          reached.
+        </p>
+        <table className="data">
+          <thead>
+            <tr>
+              <th>From</th>
+              <th>To</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TRANSLOCATORS.map((t) => (
+              <tr key={t.id}>
+                <td>
+                  <ZoneLink id={t.fromZoneId} />
+                  {t.npc && <div className="small muted">{t.npc}</div>}
+                </td>
+                <td>
+                  {t.toZoneIds.map((z, i) => (
+                    <span key={z}>
+                      {i > 0 && ', '}
+                      <ZoneLink id={z} />
+                    </span>
+                  ))}
+                </td>
+                <td className="small muted">{t.note ?? ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h3 style={{ color: 'var(--gold-dim)' }}>Getting to Kunark and Nektropos</h3>
+        <ul className="small" style={{ paddingLeft: '1.1rem' }}>
+          <li>
+            <strong>Kunark</strong> (Rulers of Kunark required): take the translocator from{' '}
+            <ZoneLink id="butcherblock" /> or the <ZoneLink id="oasis" /> to{' '}
+            <ZoneLink id="timorous-deep" />, then on to the <ZoneLink id="field-of-bone" /> outside
+            Cabilis. From level 24, druids and wizards can port straight to the Combine spires in
+            the <ZoneLink id="dreadlands" />, the only Combine ring on the continent. The Emerald
+            Jungle and Skyfire group ports open in the late 30s.
+          </li>
+          <li>
+            <strong>Nektropos Castle</strong>: walk west out of <ZoneLink id="nektulos" /> into{' '}
+            <ZoneLink id="lake-nerius" />. The castle gates open only after the quest{' '}
+            <em>Hate, Betrayal, and Trust</em> (Retainer Ozval at the central huts, with errands to
+            Felwithe, Ak&rsquo;Anon, and the Plane of Hate). No port lands in either zone, so a
+            Nektulos Gate or Portal is the closest spell.
+          </li>
+          <li>
+            <strong>Above level 50</strong>: the self-only evacuations <em>Egress I</em> (druid
+            52) and <em>Abscond</em> (wizard 52), and the wizard&rsquo;s{' '}
+            <em>Translocate: Group</em> (52, sends everyone to their binds). The classic group
+            Succor and Evacuate arrive at 57, above the level-{MAX_LEVEL} cap.
+          </li>
+        </ul>
       </section>
 
       <section>

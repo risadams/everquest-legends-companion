@@ -2,6 +2,9 @@ import type { TravelSpell } from './types';
 
 // Port network and travel utilities as documented on eqlwiki.com/Rituals
 // (June 2026 beta). Levels are the class level required to scribe the spell.
+// Kunark ports (Rulers of Kunark, 2026-12-08) come from the wiki's Kunark-era
+// druid and wizard spell lists; the Legends client's spell file agrees on the
+// levels. Spells above the level cap (Succor/Evacuate at 57) are left out.
 
 const c = (classId: string, level: number) => ({ classId, level });
 
@@ -46,6 +49,30 @@ export const TRAVEL_SPELLS: TravelSpell[] = [
     targets: 'ally',
     classes: [c('shaman', 15), c('beastlord', 23)],
     note: 'Shrinks the target for mobility in tight dungeon quarters.'
+  },
+  {
+    id: 'egress',
+    name: 'Egress I',
+    kind: 'evac',
+    targets: 'self',
+    classes: [c('druid', 52)],
+    note: 'Kunark era. Self-only evacuation to the current zone’s safe spot (see each zone’s Succor/Evacuate point).'
+  },
+  {
+    id: 'abscond',
+    name: 'Abscond',
+    kind: 'evac',
+    targets: 'self',
+    classes: [c('wizard', 52)],
+    note: 'Kunark era. The wizard’s self-only evacuation to the current zone’s safe spot.'
+  },
+  {
+    id: 'translocate-group',
+    name: 'Translocate: Group',
+    kind: 'utility',
+    targets: 'group',
+    classes: [c('wizard', 52)],
+    note: 'Kunark era. Sends the whole group to their own bind points.'
   },
 
   // ── Druid rings (self) ─────────────────────────────────────
@@ -110,6 +137,19 @@ export const TRAVEL_SPELLS: TravelSpell[] = [
   { id: 'evac-nektulos', name: 'Evacuate: Nektulos', kind: 'evac', targets: 'group', classes: [c('wizard', 42)], destZoneId: 'nektulos' },
   { id: 'evac-west-karana', name: 'Evacuate: West Karana', kind: 'evac', targets: 'group', classes: [c('wizard', 47)], destZoneId: 'west-karana' },
 
+  // ── Kunark (Rulers of Kunark) ──────────────────────────────
+  // The only Combine spires on Kunark stand in the Dreadlands; the Emerald
+  // Jungle and Skyfire lines were Kunark-dungeon evacs in classic EverQuest
+  // and are listed by the wiki as castable from anywhere.
+  { id: 'ring-combines', name: 'Ring of the Combines', kind: 'port', targets: 'self', classes: [c('druid', 24)], destZoneId: 'dreadlands' },
+  { id: 'circle-combines', name: 'Circle of the Combines', kind: 'port', targets: 'group', classes: [c('druid', 33)], destZoneId: 'dreadlands' },
+  { id: 'wgate-combine', name: 'Combine Gate', kind: 'port', targets: 'self', classes: [c('wizard', 24)], destZoneId: 'dreadlands' },
+  { id: 'wport-combine', name: 'Combine Portal', kind: 'port', targets: 'group', classes: [c('wizard', 34)], destZoneId: 'dreadlands' },
+  { id: 'wind-of-the-south', name: 'Wind of the South', kind: 'evac', targets: 'group', classes: [c('druid', 37)], destZoneId: 'emerald-jungle' },
+  { id: 'markars-relocation', name: "Markar's Relocation", kind: 'evac', targets: 'group', classes: [c('wizard', 37)], destZoneId: 'emerald-jungle' },
+  { id: 'tishans-relocation', name: "Tishan's Relocation", kind: 'evac', targets: 'group', classes: [c('wizard', 36)], destZoneId: 'skyfire-mountains' },
+  { id: 'wind-of-the-north', name: 'Wind of the North', kind: 'evac', targets: 'group', classes: [c('druid', 39)], destZoneId: 'skyfire-mountains' },
+
   // ── Planar ports ───────────────────────────────────────────
   {
     id: 'alter-plane-hate',
@@ -128,5 +168,53 @@ export const TRAVEL_SPELLS: TravelSpell[] = [
     classes: [c('wizard', 46)],
     destZoneId: 'plane-of-sky',
     reagent: 'Cloudy Stone of Veeshan'
+  }
+];
+
+/** a dockside Translocator NPC: an instant hop along a (former) boat route */
+export interface TranslocatorRoute {
+  id: string;
+  /** NPC name, when the wiki records it */
+  npc?: string;
+  fromZoneId: string;
+  toZoneIds: string[];
+  note?: string;
+}
+
+// Translocators replace boat rides in EQL (eqlwiki.com/Translocators, patch
+// notes). Rulers of Kunark reaches Kunark the same way: Butcherblock and Oasis
+// each send you to Timorous Deep, and Timorous Deep's translocators go back or
+// on to the Field of Bone. There are no Overthere or Firiona Vie boats.
+export const TRANSLOCATORS: TranslocatorRoute[] = [
+  { id: 'tl-erudin', npc: 'Translocator Eniela', fromZoneId: 'erudin', toZoneIds: ['eruds-crossing'] },
+  { id: 'tl-eruds-crossing', npc: 'Translocator Jempar', fromZoneId: 'eruds-crossing', toZoneIds: ['erudin', 'qeynos'] },
+  { id: 'tl-qeynos', npc: 'Translocator Sedina', fromZoneId: 'qeynos', toZoneIds: ['eruds-crossing', 'freeport'] },
+  { id: 'tl-freeport', npc: 'Translocator Setikan', fromZoneId: 'freeport', toZoneIds: ['qeynos', 'ocean-of-tears'] },
+  { id: 'tl-ocean-of-tears', npc: 'Translocator Narrik', fromZoneId: 'ocean-of-tears', toZoneIds: ['freeport', 'butcherblock'] },
+  { id: 'tl-butcherblock', npc: 'Translocator Fithop', fromZoneId: 'butcherblock', toZoneIds: ['ocean-of-tears'] },
+  {
+    id: 'tl-butcherblock-kunark',
+    npc: 'Translocator Gethia',
+    fromZoneId: 'butcherblock',
+    toZoneIds: ['timorous-deep'],
+    note: 'The Faydwer road to Kunark.'
+  },
+  {
+    id: 'tl-oasis-kunark',
+    fromZoneId: 'oasis',
+    toZoneIds: ['timorous-deep'],
+    note: 'The Antonica road to Kunark, from the Oasis of Marr docks.'
+  },
+  {
+    id: 'tl-timorous-butcherblock',
+    npc: 'Translocator Deela',
+    fromZoneId: 'timorous-deep',
+    toZoneIds: ['butcherblock', 'field-of-bone'],
+    note: 'Field of Bone is the doorstep of Cabilis.'
+  },
+  {
+    id: 'tl-timorous-oasis',
+    fromZoneId: 'timorous-deep',
+    toZoneIds: ['oasis', 'field-of-bone']
   }
 ];

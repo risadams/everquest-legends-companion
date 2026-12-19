@@ -1,8 +1,10 @@
 import type { Faction } from './types';
 
 // Significant classic-era factions, curated from eqlwiki.com's faction pages
-// (Category:Significant Factions, June 2026). Kunark/Velious factions are
-// out of era and omitted until those eras unlock.
+// (Category:Significant Factions, June 2026). Kunark factions added for
+// Rulers of Kunark (2026-12-08) from the wiki's Kunark-era faction pages —
+// much of that data is inherited from classic Kunark, so in-game standings
+// may differ; Velious factions stay out of era.
 
 export const FACTIONS: Faction[] = [
   // ── Qeynos ─────────────────────────────────────────────────
@@ -202,6 +204,147 @@ export const FACTIONS: Faction[] = [
     ],
     warning:
       'Crusader Iktra and Troopers Axlia, Kraer, and Tygin are each worth −100 faction if you kill them — do not clear the camp for experience.'
+  },
+
+  // ── Lake Nerius (Legends-original, Nektropos Castle update) ──
+  {
+    id: 'nerius-trade-association',
+    name: 'Nerius Trade Association',
+    homeZoneIds: ['lake-nerius'],
+    description:
+      'The crafters, merchants, and banker of the handicraft market at Lake Nerius, in the shadow of Nektropos Castle. Their best customer, the alchemist Dorian G`Wyn, is quietly the Half Dark Elves’ link to the outside world.',
+    raise: [
+      'The Half Dark Elf unlock chain, Something Fishy through Unfortunate News (+435 over five quests)'
+    ]
+  },
+  {
+    id: 'the-everling-dynasty',
+    name: 'The Everling Dynasty',
+    homeZoneIds: ['nektropos-castle'],
+    description:
+      'The surviving household of Lord Rikantus Everling, whose son Lord Ollix invites discreet adventurers into the castle to keep the family’s horrors quiet. Introduced with Nektropos Castle in October 2026.',
+    raise: [
+      'Kill the castle’s monsters on the Host of Nektropos faction (2026-10-27 patch)'
+    ],
+    warning:
+      'Castle quest NPCs no longer refuse to talk over faction since the October patches, so this standing matters less than its name suggests.'
+  },
+
+  // ── Kunark: Cabilis (Rulers of Kunark) ─────────────────────
+  {
+    id: 'legion-of-cabilis',
+    name: 'Legion of Cabilis',
+    homeZoneIds: [
+      'cabilis',
+      'field-of-bone',
+      'lake-of-ill-omen',
+      'swamp-of-no-hope',
+      'warsliks-woods'
+    ],
+    description:
+      'The warrior troopers who guard the Iksar city of Cabilis and its outposts — the faction that decides whether you can walk Cabilis at all. Sworn enemies of the Sarnak, and of the elven outpost at Firiona Vie.',
+    raise: [
+      'Kill goblins across Kunark (Warsliks Woods, Frontier Mountains, Lake of Ill Omen) — everywhere except the Temple of Droga',
+      'Cabilis newbie and guild quests: Scaled Curskins, Sarnak Hatchling Brains, Watcher Torches, the Warrior Pike line'
+    ],
+    rivals: ['sarnak-collective', 'firiona-vie'],
+    warning:
+      'Since the 2026-12-10 hotfix, several Cabilis factions react differently to Kerrans — re-check your standing before walking in.'
+  },
+  {
+    id: 'crusaders-of-greenmist',
+    name: 'Crusaders of Greenmist',
+    homeZoneIds: ['cabilis'],
+    description:
+      'The Iksar shadow knights of Cabilis — the second guard faction alongside the Legion, and the keepers of the Crusader’s Tests.',
+    raise: [
+      'The six Crusader’s Tests (Pawn, Pain, Suffering, Zealot, Betrayal, Hero)',
+      'Shared Cabilis quests: Blood Ink, Curscale Shield, Sarnak Hatchling Brains, the Warrior Pike line'
+    ],
+    warning: 'The Crusader’s Tests also lower your standing with Venril Sathir’s Overthere outpost.'
+  },
+  {
+    id: 'brood-of-kotiz',
+    name: 'Brood of Kotiz',
+    homeZoneIds: ['cabilis'],
+    description:
+      'The Iksar necromancers of West Cabilis, closely tied to the standing of every other Iksar faction.',
+    raise: [
+      'Kill the outcast Iksar of the Forsaken (Field of Bone, Warsliks Woods, Emerald Jungle) — the easiest route',
+      'The Necromancer Skullcap rank quests'
+    ]
+  },
+  {
+    id: 'scaled-mystics',
+    name: 'Scaled Mystics',
+    homeZoneIds: ['cabilis'],
+    description: 'The Iksar shamans of Cabilis, including the Crusader patrols of the surrounding wilds.',
+    raise: ['Cabilis newbie quests only (Cures, The Penance, Cursed Wafers, and the shared Cabilis turn-ins)'],
+    warning: 'There is no kill-based way to raise this faction — do the starter quests while they still give credit.'
+  },
+
+  // ── Kunark: the wider continent ────────────────────────────
+  {
+    id: 'firiona-vie',
+    name: 'Firiona Vie',
+    homeZoneIds: ['tomars-terrorfields'],
+    description:
+      'The guards and merchants of the good-aligned elven outpost of Firiona Vie on Kunark’s south coast — the one safe harbor for good races on a continent built by an Iksar empire.',
+    raise: [
+      'Kill goblins of Warsliks Woods, Frontier Mountains, and Lake of Ill Omen, and the bandits of Timorous Deep',
+      'Outpost quests: Beguile Plants, Brain Bite (Good), Drolvarg Teeth, Goblin Raiders'
+    ],
+    rivals: ['legion-of-cabilis']
+  },
+  {
+    id: 'sarnak-collective',
+    name: 'Sarnak Collective',
+    homeZoneIds: ['chardok', 'lake-of-ill-omen', 'burning-wood'],
+    description:
+      'The Sarnak — a race bred by the meddling of Iksar necromancers — in open war with the Legion of Cabilis. They hold a fortress at Lake of Ill Omen and their ancestral city of Chardok in the Burning Wood.',
+    raise: ['The Di`Zok Signet of Service quest in Chardok'],
+    rivals: ['legion-of-cabilis'],
+    warning: 'Effectively kill-on-sight for most adventurers; Chardok is a hostile dungeon unless you commit to the grind.'
+  },
+  {
+    id: 'brood-of-di-zok',
+    name: 'Brood of Di`Zok',
+    homeZoneIds: ['chardok'],
+    description:
+      'The Sarnak royal brood of Chardok — prince, queen, and overking — closely aligned with the Sarnak Collective.',
+    raise: [
+      'Kill goblins in the Temple of Droga, Mines of Nurga, and Frontier Mountains',
+      'The Di`Zok Signet of Service quest'
+    ],
+    warning:
+      'A notoriously long grind: goblin kills are worth about one point each, and the same kills cost you standing with the goblin clans.'
+  },
+  {
+    id: 'venril-sathir',
+    name: 'Venril Sathir',
+    homeZoneIds: ['the-overthere'],
+    description:
+      'The dark elf outpost in the ruins of the Danak shipyards on the Overthere, loyal to the Iksar necromancer-king Venril Sathir — the evil races’ foothold on Kunark.',
+    raise: [
+      'Outpost quests: Brain Bite (Evil), Protect the Shipyard',
+      'Kill the Ring of Scale’s dragons (Gorenaire, Severilous, and Talendor in the Skyfire Mountains, and the wurms of Veeshan’s Peak)'
+    ],
+    rivals: ['ring-of-scale'],
+    warning: 'Killing anything in Karnor’s Castle, Kaesora, or Howling Stones costs standing here.'
+  },
+  {
+    id: 'ring-of-scale',
+    name: 'Ring of Scale',
+    homeZoneIds: ['veeshans-peak', 'skyfire-mountains'],
+    description:
+      'The dragons who split from Veeshan’s Claws and claimed Kunark — aggressive, contemptuous of the mortal races, and the masters of Veeshan’s Peak. Their greatest enemies are Venril Sathir and Mayong Mistmoore.',
+    raise: [
+      'Kill Mayong Mistmoore’s servants in Castle Mistmoore',
+      'Rogue Redemption'
+    ],
+    rivals: ['venril-sathir'],
+    warning:
+      'Every Kunark dragon kill lowers it, so a Veeshan’s Peak raider will be kill-on-sight to dragonkind. That is normal.'
   }
 ];
 
