@@ -529,6 +529,7 @@ export const LORE_FIGURES: LoreFigure[] = [
   {
     id: 'lord-rikantus-everling',
     name: 'Lord Rikantus Everling',
+    image: '/npcs/lord-rikantus-everling.webp',
     title: 'Master of Nektropos Castle',
     zoneId: 'nektropos-castle',
     blurb:
@@ -539,6 +540,7 @@ export const LORE_FIGURES: LoreFigure[] = [
   {
     id: 'trakanon',
     name: 'Trakanon',
+    image: '/npcs/trakanon.webp',
     title: 'The undead dragon of Sebilis',
     zoneId: 'old-sebilis',
     blurb:
@@ -549,6 +551,7 @@ export const LORE_FIGURES: LoreFigure[] = [
   {
     id: 'venril-sathir',
     name: 'Venril Sathir',
+    image: '/npcs/venril-sathir.webp',
     title: 'Iksar necromancer-king',
     zoneId: 'karnors-castle',
     blurb:
