@@ -2,12 +2,14 @@ import type { Zone, Continent } from '../types';
 import { ANTONICA_ZONES } from './antonica';
 import { FAYDWER_ZONES } from './faydwer';
 import { ODUS_ZONES } from './odus';
+import { KUNARK_ZONES } from './kunark';
 import { PLANES_ZONES } from './planes';
 
 export const ZONES: Zone[] = [
   ...ANTONICA_ZONES,
   ...FAYDWER_ZONES,
   ...ODUS_ZONES,
+  ...KUNARK_ZONES,
   ...PLANES_ZONES
 ];
 

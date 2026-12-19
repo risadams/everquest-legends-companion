@@ -61,6 +61,22 @@ const COASTLINES: Partial<Record<Continent, Coast>> = {
       `M 14 56 Q 18 51 23 54 Q 27 58 24 63 Q 20 68 15 65 Q 11 61 14 56 Z`
     ],
     waves: [[76, 24], [84, 56], [70, 84], [10, 30], [8, 80], [44, 8]]
+  },
+  kunark: {
+    land: [
+      // Kunark mainland; Timorous Deep is the open sea off the west coast
+      `M 16 20
+       Q 15 8 26 4 Q 38 2 48 6 Q 60 4 68 10
+       Q 78 12 84 22 Q 92 28 93 40 Q 97 52 94 62
+       Q 97 74 92 82 Q 90 92 80 93 Q 70 95 64 88
+       Q 56 86 48 88 Q 40 90 34 86 Q 26 88 22 80
+       Q 14 76 13 66 Q 10 56 12 46 Q 10 36 13 28
+       Q 13 24 16 20 Z`,
+      // a few of the Deep's islands
+      `M 4 34 Q 7 31 9 34 Q 8 37 5 37 Q 3 36 4 34 Z`,
+      `M 3 56 Q 6 54 8 57 Q 6 60 4 59 Q 2 58 3 56 Z`
+    ],
+    waves: [[5, 18], [4, 76], [50, 97], [97, 10], [98, 92], [38, 1]]
   }
 };
 

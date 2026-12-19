@@ -7,8 +7,9 @@
 // they are the only source that covers Legends-original zones such as the New
 // Sebilisian Expedition.
 //
-// Usage: node scripts/import-maps.mjs [<maps-folder>] [--epsilon <n>]
-//   default folder: D:\EverQuest Legends\maps
+// Usage: node scripts/import-maps.mjs [<maps-folder>] [--epsilon <n>] [--only id1,id2]
+//   default folder: C:\EverQuest Legends\maps
+//   --only limits the run to those app zone ids (leaves every other output alone)
 //
 // Zones the source has no file for are LEFT UNTOUCHED, which is how the handful
 // of dungeons the client ships no map for (Blackburrow, Runnyeye, Sol A/B,
@@ -27,18 +28,18 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MAPPING } from './zone-mapping.mjs';
+import { MAPPING, onlyZones, positionalArgs } from './zone-mapping.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_SRC = 'C:\\EverQuest Legends\\maps';
 
 const argv = process.argv.slice(2);
 let EPSILON = 1.5;
-const positional = [];
 for (let i = 0; i < argv.length; i++) {
   if (argv[i] === '--epsilon') EPSILON = Number(argv[++i]);
-  else if (!argv[i].startsWith('--')) positional.push(argv[i]);
 }
+const positional = positionalArgs(argv);
+const ONLY = onlyZones(argv);
 if (!Number.isFinite(EPSILON) || EPSILON < 0) {
   console.error('--epsilon must be a non-negative number');
   process.exit(1);
@@ -264,10 +265,16 @@ let keptLabels = 0;
 let outSegments = 0;
 const missing = [];
 for (const [zoneId, variants] of Object.entries(MAPPING)) {
+  if (ONLY && !ONLY.has(zoneId)) continue;
   const outVariants = [];
+  const outPath = join(OUT, `${zoneId}.json`);
+  const existing = existsSync(outPath) ? JSON.parse(readFileSync(outPath, 'utf8')) : null;
   for (const v of variants) {
     if (!files.has(`${v.file}.txt`)) {
       missing.push(`${zoneId} (${v.file})`);
+      // keep that variant's existing geometry rather than silently dropping it
+      const kept = existing?.variants?.find((ev) => ev.label === v.label);
+      if (kept) outVariants.push(kept);
       continue;
     }
     const allLines = [];
@@ -322,7 +329,7 @@ for (const [zoneId, variants] of Object.entries(MAPPING)) {
   }
   if (outVariants.length === 0) continue;
   const json = JSON.stringify({ variants: outVariants });
-  writeFileSync(join(OUT, `${zoneId}.json`), json);
+  writeFileSync(outPath, json);
   total += json.length;
   written++;
 }

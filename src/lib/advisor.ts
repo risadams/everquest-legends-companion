@@ -6,6 +6,7 @@ import { bandForLevel } from '../data/progression';
 import { QUESTS } from '../data/quests';
 import { MONSTERS } from '../data/monsters';
 import { DEITY_BY_ID } from '../data/lore';
+import { MAX_LEVEL } from '../data/meta';
 
 // ── Zone graph ──────────────────────────────────────────────
 
@@ -193,7 +194,9 @@ export function recommendZones(
         if (!c || c.type !== 'city' || !c.cityAlignment) continue;
         const hostile =
           (race.alignment === 'evil' && c.cityAlignment === 'good') ||
-          (race.alignment === 'good' && c.cityAlignment === 'evil');
+          (race.alignment === 'good' && c.cityAlignment === 'evil') ||
+          // Cabilis's guards attack every race but their own (eqlwiki Character Races)
+          (c.id === 'cabilis' && race.id !== 'iksar');
         if (hostile) {
           score -= 8;
           warnings.push(`${c.name} guards nearby will attack you on sight`);
@@ -210,6 +213,16 @@ export function recommendZones(
         // Iksar are broadly hated; nudge toward wilderness.
         if (zone.type === 'outdoor') score += 3;
       }
+      if (race.id === 'iksar' && zone.continent === 'kunark') {
+        // still born in the Ro desert camp, but Kunark is home ground
+        score += 6;
+        reasons.push('Iksar homeland — Cabilis is a friendly city here');
+      }
+    }
+    if (zone.continent === 'kunark') {
+      warnings.push(
+        'Needs the Rulers of Kunark expansion — translocators in Butcherblock and the Oasis of Marr lead there'
+      );
     }
 
     recs.push({ zone, score, fit, hops, reasons, warnings });
@@ -298,6 +311,19 @@ export function nextMilestones(character: CharacterProfile): string[] {
     out.push(`Planar access (Fear, Hate, Sky) opens at level 46 — ${46 - character.level} levels away.`);
   } else {
     out.push('The Planes are open to you. Join an 8-player raid for your first break-in.');
+  }
+  if (character.level >= 15 && character.level < MAX_LEVEL) {
+    out.push(
+      'Kunark (Rulers of Kunark expansion): take the translocator in Butcherblock or the Oasis of Marr to Timorous Deep, then on to the Field of Bone.'
+    );
+  }
+  if (character.level >= 40 && character.level < 45) {
+    out.push(
+      `Nektropos Castle (45-55) opens through the quest Hate, Betrayal, and Trust — start it with Retainer Ozval in Lake Nerius (${45 - character.level} levels away).`
+    );
+  }
+  if (character.level >= 50 && character.level < MAX_LEVEL) {
+    out.push(`The level cap is ${MAX_LEVEL} — ${MAX_LEVEL - character.level} levels to go, mostly earned on Kunark (plus Nektropos Castle at home).`);
   }
   const band = bandForLevel(character.level);
   out.push(...band.milestones);

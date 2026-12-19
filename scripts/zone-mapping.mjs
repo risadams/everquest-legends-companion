@@ -101,5 +101,65 @@ export const MAPPING = {
     { file: 'hateplane', label: 'Plane of Hate (classic)' },
     { file: 'hateplaneb', label: 'Plane of Hate (revamp)' }
   ],
-  'plane-of-sky': [{ file: 'airplane', label: 'Plane of Sky' }]
+  'plane-of-sky': [{ file: 'airplane', label: 'Plane of Sky' }],
+  // ── Antonica additions (2026-10 / 2026-12) ──
+  'temple-of-solusek-ro': [{ file: 'soltemple', label: 'Temple of Solusek Ro' }],
+  // Nektropos zones ship as .eqg (no .s3d), so they get 2D/3D maps but no solid mesh
+  'lake-nerius': [{ file: 'lakenerius', label: 'Lake Nerius' }],
+  'nektropos-castle': [{ file: 'nektropos', label: 'Nektropos Castle' }],
+  'nektropos-undercrofts': [{ file: 'nektrunder', label: 'Nektropos Undercrofts' }],
+  // ── Rulers of Kunark ──
+  cabilis: [
+    { file: 'cabeast', label: 'East Cabilis' },
+    { file: 'cabwest', label: 'West Cabilis' }
+  ],
+  'field-of-bone': [{ file: 'fieldofbone', label: 'Field of Bone' }],
+  'lake-of-ill-omen': [{ file: 'lakeofillomen', label: 'Lake of Ill Omen' }],
+  'swamp-of-no-hope': [{ file: 'swampofnohope', label: 'Swamp of No Hope' }],
+  'warsliks-woods': [{ file: 'warslikswood', label: 'Warsliks Woods' }],
+  'kurns-tower': [{ file: 'kurn', label: 'Kurn’s Tower' }],
+  'timorous-deep': [{ file: 'timorous', label: 'Timorous Deep' }],
+  // client zone 84 "firiona" is named Tomar's Terrorfields in EQL
+  'tomars-terrorfields': [{ file: 'firiona', label: 'Tomar’s Terrorfields' }],
+  'frontier-mountains': [{ file: 'frontiermtns', label: 'Frontier Mountains' }],
+  dalnir: [{ file: 'dalnir', label: 'Dalnir' }],
+  kaesora: [{ file: 'kaesora', label: 'Kaesora' }],
+  'trakanons-teeth': [{ file: 'trakanon', label: 'Trakanon’s Teeth' }],
+  'the-overthere': [{ file: 'overthere', label: 'The Overthere' }],
+  'emerald-jungle': [{ file: 'emeraldjungle', label: 'Emerald Jungle' }],
+  'mines-of-nurga': [{ file: 'nurga', label: 'Mines of Nurga' }],
+  'temple-of-droga': [{ file: 'droga', label: 'Temple of Droga' }],
+  dreadlands: [{ file: 'dreadlands', label: 'The Dreadlands' }],
+  'city-of-mist': [{ file: 'citymist', label: 'City of Mist' }],
+  'burning-wood': [{ file: 'burningwood', label: 'Burning Wood' }],
+  'karnors-castle': [{ file: 'karnor', label: 'Karnor’s Castle' }],
+  'skyfire-mountains': [{ file: 'skyfire', label: 'Skyfire Mountains' }],
+  'howling-stones': [{ file: 'charasis', label: 'Howling Stones' }],
+  chardok: [{ file: 'chardok', label: 'Chardok' }],
+  'old-sebilis': [{ file: 'sebilis', label: 'Old Sebilis' }],
+  'veeshans-peak': [{ file: 'veeshan', label: 'Veeshan’s Peak' }]
 };
+
+/**
+ * `--only id1,id2` limits an importer run to those app zone ids, so adding zones
+ * doesn't rewrite every existing output. Returns null when the flag is absent.
+ */
+export function onlyZones(argv) {
+  const i = argv.indexOf('--only');
+  if (i === -1) return null;
+  const ids = new Set((argv[i + 1] ?? '').split(',').map((s) => s.trim()).filter(Boolean));
+  for (const id of ids) {
+    if (!(id in MAPPING)) throw new Error(`--only: no MAPPING entry for "${id}"`);
+  }
+  return ids;
+}
+
+/** positional (non-flag) arguments, skipping the values of `--only` / `--epsilon` */
+export function positionalArgs(argv) {
+  const out = [];
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--only' || argv[i] === '--epsilon') i++;
+    else if (!argv[i].startsWith('--')) out.push(argv[i]);
+  }
+  return out;
+}
