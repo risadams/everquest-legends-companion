@@ -32,8 +32,17 @@ const norm = (s) => (s ?? '').toLowerCase().replace(/^(a|an|the)\s+/, '').replac
 
 // ── fetch (wikitext + era categories) ────────────────────────
 
+// Be a polite API client: ~1 request per second (EQL Wiki is a small community host).
+let lastRequest = 0;
+async function politeDelay() {
+  const wait = lastRequest + 1100 - Date.now();
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  lastRequest = Date.now();
+}
+
 async function fetchPage(page) {
   const url = `${API}?action=parse&page=${encodeURIComponent(page)}&format=json&prop=wikitext|categories&redirects=1`;
+  await politeDelay();
   const res = await fetch(url, { headers: { 'user-agent': 'eql-companion-importer' } });
   const json = await res.json();
   if (json.error) return { error: `${json.error.code}: ${json.error.info}` };
@@ -174,7 +183,7 @@ function nameVariants(name) {
 for (const m of curated) {
   let wikitext, error, era;
   for (const variant of nameVariants(m.name)) {
-    ({ wikitext, error, era } = await fetchPage(variant.replace(/ /g, '_')));
+    ({ wikitext, error, era } = await fetchPage(variant.replace(/’/g, "'").replace(/ /g, '_')));
     if (wikitext) break;
   }
   if (error || !wikitext) { rows.push({ m, missing: error ?? 'no wikitext' }); continue; }

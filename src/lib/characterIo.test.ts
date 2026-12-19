@@ -7,6 +7,7 @@ import {
   decodeShare
 } from './characterIo';
 import type { CharacterProfile } from '../data/types';
+import { MAX_LEVEL } from '../data/meta';
 
 const vex: CharacterProfile = {
   id: 'char-1',
@@ -98,7 +99,7 @@ describe('parseCharacterImport validation and repair', () => {
   it('clamps level and aaPoints into range', () => {
     const wild = { ...vex, level: 999, aaPoints: -5 };
     const { characters } = parseCharacterImport(JSON.stringify(wild));
-    expect(characters[0].level).toBe(50);
+    expect(characters[0].level).toBe(MAX_LEVEL);
     expect(characters[0].aaPoints).toBe(0);
   });
 

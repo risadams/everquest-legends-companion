@@ -26,7 +26,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const CD_DIR = join(HERE, '..', 'src', 'data', 'classdata');
 const argv = process.argv.slice(2);
 const gameIdx = argv.indexOf('--game');
-const GAME = gameIdx === -1 ? 'D:\\EverQuest Legends' : argv[gameIdx + 1];
+const GAME = gameIdx === -1 ? 'C:\\EverQuest Legends' : argv[gameIdx + 1];
 const DBSTR = join(GAME, 'dbstr_us.txt');
 
 if (!existsSync(DBSTR)) {

@@ -39,6 +39,7 @@ import {
 import { CharacterSheet } from '../components/CharacterSheet';
 import { SpellIcon } from '../components/SpellIcon';
 import type { CharacterProfile } from '../data/types';
+import { MAX_LEVEL } from '../data/meta';
 
 function sourceBadge(s: SpellRow): string {
   const kind = spellSource(s);
@@ -67,7 +68,7 @@ function SpellsComingUp({ character }: { character: CharacterProfile }) {
     };
   }, [character.classIds]);
 
-  const hi = showAll ? 50 : Math.min(50, character.level + 4);
+  const hi = showAll ? MAX_LEVEL : Math.min(MAX_LEVEL, character.level + 4);
   const owned = useMemo(() => new Set(character.ownedSpells ?? []), [character.ownedSpells]);
   const upcoming = useMemo(() => {
     if (!byClass) return null;
@@ -92,13 +93,13 @@ function SpellsComingUp({ character }: { character: CharacterProfile }) {
       <h3>
         Spells coming up{' '}
         <span className="small muted">
-          {character.level >= 50 ? '(at level cap)' : `(levels ${character.level + 1}–${hi})`}
+          {character.level >= MAX_LEVEL ? '(at level cap)' : `(levels ${character.level + 1}–${hi})`}
         </span>
       </h3>
       {!upcoming && <p className="muted small">Loading your spell lines…</p>}
       {upcoming && upcoming.length === 0 && (
         <p className="small muted">
-          {character.level >= 50
+          {character.level >= MAX_LEVEL
             ? 'You’re at the cap — every spell in your combo is already available.'
             : owned.size > 0
               ? 'Nothing new to pick up in the next few levels — you’re caught up. Check off more on your class pages.'
@@ -145,9 +146,15 @@ function SpellsComingUp({ character }: { character: CharacterProfile }) {
                   {multi && <td className="small">{className}</td>}
                   <td className="small">{castLabel(spell.castMs)}</td>
                   <td>
-                    <span className={`badge ${sourceBadge(spell)}`} title={spell.source}>
-                      {SPELL_SOURCE_LABELS[spellSource(spell)]}
-                    </span>
+                    {spell.source ? (
+                      <span className={`badge ${sourceBadge(spell)}`} title={spell.source}>
+                        {SPELL_SOURCE_LABELS[spellSource(spell)]}
+                      </span>
+                    ) : (
+                      <span className="muted small" title="The wiki does not list where this spell comes from yet">
+                        ?
+                      </span>
+                    )}
                   </td>
                 </tr>
                 );
@@ -156,10 +163,10 @@ function SpellsComingUp({ character }: { character: CharacterProfile }) {
           </table>
         </div>
       )}
-      {character.level < 50 && (
+      {character.level < MAX_LEVEL && (
         <p className="small">
           <button onClick={() => setShowAll((v) => !v)}>
-            {showAll ? 'Show just the next few levels' : `Show everything to level 50`}
+            {showAll ? 'Show just the next few levels' : `Show everything to level ${MAX_LEVEL}`}
           </button>
         </p>
       )}
@@ -197,7 +204,7 @@ function CharacterForm({
     });
   }
 
-  const canSave = name.trim().length > 0 && classIds.length >= 1 && level >= 1 && level <= 50;
+  const canSave = name.trim().length > 0 && classIds.length >= 1 && level >= 1 && level <= MAX_LEVEL;
 
   return (
     <div className="card">
@@ -226,9 +233,9 @@ function CharacterForm({
           <input
             type="number"
             min={1}
-            max={50}
+            max={MAX_LEVEL}
             value={level}
-            onChange={(e) => setLevel(Math.max(1, Math.min(50, Number(e.target.value) || 1)))}
+            onChange={(e) => setLevel(Math.max(1, Math.min(MAX_LEVEL, Number(e.target.value) || 1)))}
             style={{ width: '4.5rem' }}
           />
         </label>
@@ -704,11 +711,11 @@ export default function CharacterPage() {
           <>
             <button
               className="primary"
-              disabled={active.level >= 50}
-              title={active.level >= 50 ? 'Level cap!' : `Level up to ${active.level + 1}`}
-              onClick={() => upsert({ ...active, level: Math.min(50, active.level + 1) })}
+              disabled={active.level >= MAX_LEVEL}
+              title={active.level >= MAX_LEVEL ? 'Level cap!' : `Level up to ${active.level + 1}`}
+              onClick={() => upsert({ ...active, level: Math.min(MAX_LEVEL, active.level + 1) })}
             >
-              🔔 Ding! {active.level < 50 ? `→ L${active.level + 1}` : 'L50'}
+              🔔 Ding! {active.level < MAX_LEVEL ? `→ L${active.level + 1}` : `L${MAX_LEVEL}`}
             </button>
             <button
               title="Bank an earned AA point"

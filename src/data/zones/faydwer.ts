@@ -129,13 +129,14 @@ export const FAYDWER_ZONES: Zone[] = [
     type: 'outdoor',
     levelMin: 5,
     levelMax: 15,
-    connections: ['kaladim', 'greater-faydark', 'dagnors-cauldron', 'ocean-of-tears'],
+    connections: ['kaladim', 'greater-faydark', 'dagnors-cauldron', 'ocean-of-tears', 'timorous-deep'],
     hotspots: [
       { name: 'The chessboard', levels: '5-12' },
       { name: 'Aviak & goblin camps', levels: '8-15' }
     ],
     dangers: ['The docks draw wandering aggro — wait for the boat carefully'],
-    notes: 'Mountain passes between Kaladim and the sea; Faydwer’s boat dock to Antonica.',
+    notes:
+      'Mountain passes between Kaladim and the sea; Faydwer’s boat dock to Antonica. EQL: Translocator Gethia on the docks sends you to Timorous Deep and on to Kunark.',
     mapX: 14, mapY: 33
   },
   // ── Dungeons ──────────────────────────────────────────────
@@ -160,16 +161,17 @@ export const FAYDWER_ZONES: Zone[] = [
     name: 'Estate of Unrest',
     continent: 'faydwer',
     type: 'dungeon',
-    levelMin: 15,
+    levelMin: 10,
     levelMax: 35,
     connections: ['dagnors-cauldron'],
     hotspots: [
-      { name: 'Yard & fireplace room', levels: '15-22' },
+      { name: 'Yard & fireplace room', levels: '10-22' },
       { name: 'House main floor', levels: '20-28' },
       { name: 'Basement & hidden crypt', levels: '25-35' }
     ],
     dangers: ['Ghouls paralyze', 'The house floods with adds when a pull goes wrong'],
-    notes: 'Haunted manor above Dagnor’s Cauldron — the classic undead XP dungeon of the 20s.',
+    notes:
+      'Haunted manor above Dagnor’s Cauldron — the classic undead XP dungeon of the 20s. EQL (Aug 25 revamp): rares spawn without placeholders and carry new loot, and first-floor undead sometimes drop Fine Steel weapons.',
     mapX: 28, mapY: 49
   },
   {
@@ -193,16 +195,17 @@ export const FAYDWER_ZONES: Zone[] = [
     name: 'Castle Mistmoore',
     continent: 'faydwer',
     type: 'dungeon',
-    levelMin: 20,
+    levelMin: 15,
     levelMax: 40,
     connections: ['lesser-faydark'],
     hotspots: [
-      { name: 'Graveyard & gates', levels: '20-28' },
+      { name: 'Graveyard & gates', levels: '15-28' },
       { name: 'Castle halls', levels: '25-35' },
       { name: 'Mayong’s inner sanctum', levels: '35-40' }
     ],
     dangers: ['Gargoyles see through invisibility', 'Deep pulls bring the whole castle'],
-    notes: 'The vampire lord Mayong Mistmoore’s gothic castle in a hidden valley.',
+    notes:
+      'The vampire lord Mayong Mistmoore’s gothic castle in a hidden valley. EQL (Aug 18 revamp): every named is a guaranteed spawn with a guaranteed stat-item drop and counts as a rare for motes; by day the residents are calmer, at night they are not.',
     mapX: 40, mapY: 57
   }
 ];

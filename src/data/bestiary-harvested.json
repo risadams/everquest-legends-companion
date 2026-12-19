@@ -27,6 +27,11 @@
         "rate": "34%"
       },
       {
+        "name": "Fippy's Paw",
+        "rarity": "Always",
+        "rate": "100%"
+      },
+      {
         "name": "Patch of Gnoll Fur",
         "rarity": "Always",
         "rate": "100%"
@@ -43,11 +48,54 @@
       }
     ]
   },
+  "hadden": {
+    "id": "hadden",
+    "name": "Hadden",
+    "era": [
+      "Classic"
+    ],
+    "race": "Barbarian",
+    "class": "NPC",
+    "level": 28,
+    "ac": 201,
+    "hp": 1250,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "100%",
+    "respawn": "6 to 8 minutes",
+    "special": [],
+    "zones": [
+      "Qeynos Hills"
+    ],
+    "spawns": [
+      "(3797, 985)"
+    ],
+    "loot": [
+      {
+        "name": "Fishbone Earring",
+        "rarity": "Common",
+        "rate": "50%"
+      },
+      {
+        "name": "Fishing Pole",
+        "rarity": "Common",
+        "rate": "50%"
+      },
+      {
+        "name": "Flame of Vox",
+        "rarity": "Rare",
+        "rate": "50%"
+      }
+    ]
+  },
   "holly-windstalker": {
     "id": "holly-windstalker",
-    "name": "Holly Windstalker[https://web.archive.org/web/20020319195253/http://eqbeastiary.allakhazam.com:80/search.shtml?id=2985]",
+    "name": "Holly Windstalker",
+    "era": [
+      "Classic"
+    ],
     "race": "Human",
-    "class": "NPC",
+    "class": "Ranger",
     "level": 27,
     "ac": 194,
     "hp": 999,
@@ -121,13 +169,14 @@
     "attacksPerRound": "2",
     "attackSpeed": "85%",
     "special": [
-      "See Hide (does not see invis)"
+      "Indifferent",
+      "Does not see invis"
     ],
     "zones": [
       "Everfrost Peaks, The Feerrott"
     ],
     "spawns": [
-      "Various"
+      "Everfrost Peaks - See description"
     ],
     "loot": [
       {
@@ -136,6 +185,10 @@
       },
       {
         "name": "Bloody Dirk",
+        "rarity": "Common"
+      },
+      {
+        "name": "Combine Dagger",
         "rarity": "Common"
       },
       {
@@ -148,7 +201,7 @@
     "id": "lich-of-miragul",
     "name": "Lich of Miragul",
     "era": [
-      "Paineel"
+      "Classic"
     ],
     "race": "Skeleton",
     "class": "Necromancer",
@@ -189,19 +242,15 @@
     "attackSpeed": "83%",
     "respawn": "7 Days (+/- 8 Hours Variance)",
     "special": [
-      "Banish",
       "Dragon Roar",
       "Frost Breath",
-      "Complete Heal",
-      "Enrage",
       "Summon",
       "Uncharmable",
       "Unfearable",
       "Unmezzable",
       "Unstunnable",
       "See Invis",
-      "See-hide",
-      "Belly Caster MR 340 CR 1000 DR 340 FR 70 PR 340"
+      "See-hide"
     ],
     "zones": [
       "Permafrost"
@@ -281,11 +330,11 @@
     "loot": [
       {
         "name": "Feathered Leggings",
-        "rarity": "Very Likely; about 88%"
+        "rarity": "about 70.8%"
       },
       {
         "name": "Pegasus Feather Cloak",
-        "rarity": "Good luck! about 12%"
+        "rarity": "about 29.2%"
       }
     ]
   },
@@ -452,10 +501,12 @@
     ],
     "loot": [
       {
-        "name": "Pristine Studded Leather Tunic"
+        "name": "Pristine Studded Leather Tunic",
+        "rarity": "Common"
       },
       {
-        "name": "The Baron's Blade"
+        "name": "The Baron's Blade",
+        "rarity": "Rare"
       }
     ]
   },
@@ -517,6 +568,9 @@
         "name": "Golden Crescent Key",
         "rarity": "Common",
         "rate": "75%"
+      },
+      {
+        "name": "Soft Leather Shoes"
       }
     ]
   },
@@ -535,14 +589,12 @@
     "attacksPerRound": "4 (?)",
     "attackSpeed": "83%",
     "special": [
-      "Enrage",
       "Summon",
       "Uncharmable",
       "Unfearable",
       "Unmezzable",
       "Unstunnable",
-      "See Invis",
-      "Belly Caster Casts: Dragon Roar (Fear) Lava Breath (PB AoE 500 Fire Damage + Cancel Magic)"
+      "See Invis Casts: Dragon Roar (Fear) Lava Breath (PB AoE 500 Fire Damage + Cancel Magic)"
     ],
     "zones": [
       "Nagafen's Lair"
@@ -553,9 +605,6 @@
     "loot": [
       {
         "name": "Bladestopper"
-      },
-      {
-        "name": "Blight, Hammer of the Scourge"
       },
       {
         "name": "Cloak of Flames"
@@ -589,6 +638,9 @@
       },
       {
         "name": "Treasure Hunter`s Satchel"
+      },
+      {
+        "name": "Blight, Hammer of the Scourge"
       }
     ]
   },
@@ -651,7 +703,7 @@
     "aggroRadius": 55,
     "attacksPerRound": "2",
     "attackSpeed": "85%",
-    "respawn": "22 min",
+    "respawn": "9 minute",
     "special": [
       "High MR",
       "Ice Comet",
@@ -661,7 +713,7 @@
       "Nagafen's Lair"
     ],
     "spawns": [
-      "10% @ (-482, 321)"
+      "10% @ (-482, 321,79)"
     ],
     "loot": [
       {
@@ -687,7 +739,7 @@
     "aggroRadius": 70,
     "attacksPerRound": "1",
     "attackSpeed": "100%",
-    "respawn": "6:40",
+    "respawn": "12:22",
     "special": [],
     "zones": [
       "Northern Desert of Ro"
@@ -699,6 +751,28 @@
       {
         "name": "Dragoon Dirk",
         "rarity": "Ultra Rare"
+      }
+    ]
+  },
+  "abomination-of-ro": {
+    "id": "abomination-of-ro",
+    "name": "Abomination of Ro",
+    "era": [
+      "Classic"
+    ],
+    "race": "Undead",
+    "zones": [
+      "New Sebilis Expedition"
+    ],
+    "spawns": [
+      "-468, 217"
+    ],
+    "loot": [
+      {
+        "name": "Control Circlet"
+      },
+      {
+        "name": "Singed Armature Rod"
       }
     ]
   },
@@ -837,12 +911,13 @@
     "aggroRadius": 55,
     "attacksPerRound": "2",
     "attackSpeed": "93%",
+    "respawn": "8.5 minutes",
     "special": [],
     "zones": [
       "Upper Guk"
     ],
     "spawns": [
-      "33% @ (-5, 288)"
+      "(-5, 288)"
     ],
     "loot": [
       {
@@ -884,7 +959,7 @@
     "aggroRadius": 55,
     "attacksPerRound": "2",
     "attackSpeed": "91%",
-    "respawn": "28 min",
+    "respawn": "9.5 min",
     "special": [
       "Immune to Flee",
       "See Invis",
@@ -894,24 +969,22 @@
       "Lower Guk"
     ],
     "spawns": [
-      "8% @ Various"
+      "100% @ 1070, -1060"
     ],
     "loot": [
       {
         "name": "Flowing Black Silk Sash",
-        "rarity": "Rare",
-        "rate": "10%"
+        "rarity": "Rare"
       },
       {
         "name": "Moonstone Ring",
-        "rarity": "Common",
-        "rate": "90%"
+        "rarity": "Common"
       }
     ]
   },
   "ghoul-lord": {
     "id": "ghoul-lord",
-    "name": "the ghoul lord",
+    "name": "the ghoul lord (Hoptor Thaggelum)",
     "era": [
       "Classic"
     ],
@@ -937,7 +1010,7 @@
     "loot": [
       {
         "name": "Scalp of the Ghoul Lord",
-        "rarity": "Unknown"
+        "rarity": "Uncommon"
       },
       {
         "name": "Skull-shaped Barbute",
@@ -959,7 +1032,7 @@
     ],
     "race": "Old Froglok Ghoul",
     "class": "Rogue",
-    "level": 35,
+    "level": 34,
     "ac": 308,
     "hp": 1656,
     "aggroRadius": 55,
@@ -979,14 +1052,17 @@
     ],
     "loot": [
       {
-        "name": "Mask of Deception",
+        "name": "Guise of the Deceiver",
         "rarity": "Common",
         "rate": "80%"
       },
       {
         "name": "Serrated Bone Dirk",
-        "rarity": "Common",
+        "rarity": "Rare",
         "rate": "20%"
+      },
+      {
+        "name": "Mask of Deception"
       }
     ]
   },
@@ -1046,61 +1122,11 @@
     ],
     "loot": [
       {
-        "name": "Emerald Ring",
-        "rarity": "Ultra Rare",
-        "rate": "25%"
-      },
-      {
-        "name": "Fire Emerald Ring",
-        "rarity": "Ultra Rare",
-        "rate": "25%"
-      },
-      {
-        "name": "Sapphire Necklace",
-        "rarity": "Ultra Rare",
-        "rate": "25%"
-      },
-      {
-        "name": "Star Ruby Earring",
-        "rarity": "Ultra Rare",
-        "rate": "25%"
-      },
-      {
-        "name": "Ruby",
-        "rarity": "Ultra Rare",
-        "rate": "25%"
-      },
-      {
-        "name": "Ruby Crown",
-        "rarity": "Ultra Rare",
-        "rate": "25%"
-      },
-      {
-        "name": "Black Sapphire",
-        "rarity": "Ultra Rare",
-        "rate": "12%"
-      },
-      {
-        "name": "Diamond",
-        "rarity": "Ultra Rare",
-        "rate": "12%"
-      },
-      {
-        "name": "Jacinth",
-        "rarity": "Ultra Rare",
-        "rate": "12%"
-      },
-      {
-        "name": "Blue Diamond",
-        "rarity": "Ultra Rare",
-        "rate": "13%"
+        "name": "Classic Raid Tier Treasures"
       },
       {
         "name": "Crystallized Sulfur",
         "rarity": "Uncommon"
-      },
-      {
-        "name": "Snake Scales"
       }
     ]
   },
@@ -1126,24 +1152,21 @@
       "Crushbone"
     ],
     "spawns": [
-      "50% @ (86, -74)"
+      "(86, -74)"
     ],
     "loot": [
       {
         "name": "Dwarven Ringmail Tunic",
-        "rarity": "Rare"
-      },
-      {
-        "name": "Raw Hide Armor",
         "rarity": "Common"
       },
       {
-        "name": "Rusty Weapons",
-        "rarity": "Common"
+        "name": "Crown of Crush"
       },
       {
-        "name": "Bronze Weapons",
-        "rarity": "Common"
+        "name": "Crushbone Battle Beads"
+      },
+      {
+        "name": "Dwarven Mace"
       }
     ]
   },
@@ -1185,6 +1208,10 @@
       {
         "name": "Elven Blood",
         "rarity": "Uncommon"
+      },
+      {
+        "name": "Wood Elf Scout Shoes",
+        "rarity": "Uncommon"
       }
     ]
   },
@@ -1220,6 +1247,18 @@
       {
         "name": "Dwarven Two-Handed Axe",
         "rarity": "Rarity?"
+      },
+      {
+        "name": "Torn Elvish Tapestry"
+      },
+      {
+        "name": "Bandolier of Teeth"
+      },
+      {
+        "name": "Crushbone Battle Plans"
+      },
+      {
+        "name": "Crushbone Battle Beads"
       }
     ]
   },
@@ -1294,7 +1333,7 @@
       },
       {
         "name": "Jagged Band",
-        "rarity": "Uncommon",
+        "rarity": "Common",
         "rate": "13%"
       },
       {
@@ -1314,11 +1353,11 @@
     "class": "Wizard",
     "level": 53,
     "ac": 454,
-    "hp": 18,
+    "hp": 18600,
     "aggroRadius": 200,
     "attacksPerRound": "3",
     "attackSpeed": "84%",
-    "respawn": "12 hours",
+    "respawn": "Spawns once per raid instance",
     "special": [
       "Summon",
       "Uncharmable",
@@ -1364,8 +1403,10 @@
         "rarity": "Rare"
       },
       {
-        "name": "Fusible Coral Ore",
-        "rarity": "Always"
+        "name": "Fusible Coral Ore"
+      },
+      {
+        "name": "Dusty Old Finger Bones"
       }
     ]
   },
@@ -1395,18 +1436,15 @@
     "loot": [
       {
         "name": "Prayer Shawl",
-        "rarity": "Rare",
-        "rate": "20%"
+        "rarity": "Rare"
       },
       {
         "name": "Lamentation Blade",
-        "rarity": "Rare",
-        "rate": "20%"
+        "rarity": "Rare"
       },
       {
         "name": "Rod of Drones",
-        "rarity": "Rare",
-        "rate": "20%"
+        "rarity": "Rare"
       }
     ]
   },
@@ -1436,6 +1474,147 @@
       }
     ]
   },
+  "lord-gongo": {
+    "id": "lord-gongo",
+    "name": "Lord Gongo",
+    "race": "Gorilla",
+    "class": "Shaman",
+    "level": 20,
+    "ac": 149,
+    "hp": 600,
+    "aggroRadius": 70,
+    "attacksPerRound": "1",
+    "attackSpeed": "100%",
+    "special": [],
+    "zones": [
+      "Kerra Island"
+    ],
+    "spawns": [
+      "100% @ (917, 377) Respawn Timer: 18 minutes"
+    ],
+    "loot": [
+      {
+        "name": "Gorilla Hide Mask",
+        "rarity": "Rare",
+        "rate": "50%"
+      },
+      {
+        "name": "Gorilla Hide Leggings",
+        "rarity": "Rare",
+        "rate": "50%"
+      }
+    ]
+  },
+  "prince-bragnar": {
+    "id": "prince-bragnar",
+    "name": "Prince Bragnar",
+    "era": [
+      "Classic"
+    ],
+    "race": "Kobold",
+    "class": "Shadow Knight",
+    "level": 18,
+    "ac": 169,
+    "hp": 504,
+    "aggroRadius": 55,
+    "attacksPerRound": "1",
+    "attackSpeed": "100%",
+    "special": [],
+    "zones": [
+      "The Warrens"
+    ],
+    "spawns": [
+      "100% @ (337, -159)"
+    ],
+    "loot": [
+      {
+        "name": "Shield of the Forlorn",
+        "rarity": "Ultra Rare"
+      },
+      {
+        "name": "Bracer of the Forlorn",
+        "rarity": "Ultra Rare"
+      },
+      {
+        "name": "Cloak of the Forlorn",
+        "rarity": "Ultra Rare"
+      },
+      {
+        "name": "Tiny Pouch of Bone Dice",
+        "rarity": "Uncommon"
+      }
+    ]
+  },
+  "the-muglwump": {
+    "id": "the-muglwump",
+    "name": "The Muglwump",
+    "era": [
+      "Classic"
+    ],
+    "race": "Old Froglok Tadpole",
+    "class": "Warrior",
+    "level": 25,
+    "ac": 226,
+    "hp": 875,
+    "aggroRadius": 55,
+    "attacksPerRound": "1",
+    "attackSpeed": "100%",
+    "special": [
+      "Sometimes can rampage"
+    ],
+    "zones": [
+      "The Warrens"
+    ],
+    "spawns": [
+      "100% @ (584, 279)"
+    ],
+    "loot": [
+      {
+        "name": "Etched Chitin Shield",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Uliorn`s Fishing Pole",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Cast Iron Stein",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Soiled Evoker`s Robe",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Midnight Sea Mail Coat",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Helm of Ridossan",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Violet Flame Lantern",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Peridot",
+        "rarity": "Uncommon"
+      },
+      {
+        "name": "Opal",
+        "rarity": "Uncommon"
+      },
+      {
+        "name": "Potion of Light Healing",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Potion of Invisibility",
+        "rarity": "Rare"
+      }
+    ]
+  },
   "master-yael": {
     "id": "master-yael",
     "name": "Master Yael",
@@ -1450,12 +1629,11 @@
     "aggroRadius": 55,
     "attacksPerRound": "2",
     "attackSpeed": "83%",
-    "respawn": "3 Days -/+8",
+    "respawn": "Never respawns, only appears in Raid instances",
     "special": [
       "Unmezzable",
       "Summon",
       "See Invis",
-      "Cazic Touch",
       "Slowable"
     ],
     "zones": [
@@ -1467,26 +1645,111 @@
     "loot": [
       {
         "name": "Earthshaker",
-        "rarity": "Uncommon",
-        "rate": "33%"
+        "rarity": "Uncommon"
       },
       {
         "name": "Serpent's Tooth",
+        "rarity": "Uncommon"
+      },
+      {
+        "name": "Imbued Granite Spaulders",
+        "rarity": "Uncommon"
+      },
+      {
+        "name": "Loam Encrusted Robe",
+        "rarity": "Uncommon"
+      },
+      {
+        "name": "Brell's Girdle",
+        "rarity": "Uncommon"
+      },
+      {
+        "name": "Fusible Earthen Ore"
+      },
+      {
+        "name": "Drop of Mercury"
+      },
+      {
+        "name": "Paineel Plate Girdle"
+      }
+    ]
+  },
+  "dartain-the-lost": {
+    "id": "dartain-the-lost",
+    "name": "Dartain the Lost",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Erudite",
+    "class": "Necromancer",
+    "level": 55,
+    "ac": 470,
+    "hp": 13750,
+    "aggroRadius": 55,
+    "attacksPerRound": "2",
+    "attackSpeed": "83%",
+    "respawn": "36 hours",
+    "special": [
+      "See Invis Undead",
+      "High MR"
+    ],
+    "zones": [
+      "The Hole"
+    ],
+    "spawns": [
+      "(851, 514)"
+    ],
+    "loot": [
+      {
+        "name": "Tome of Miragul",
         "rarity": "Uncommon",
         "rate": "33%"
       },
       {
-        "name": "Loam Encrusted Robe",
-        "rarity": "Common",
-        "rate": "50%"
+        "name": "Withered Leather Tunic",
+        "rarity": "Rare"
       },
       {
-        "name": "Brell's Girdle",
-        "rarity": "Common",
-        "rate": "50%"
+        "name": "Imbued Shield of Paineel",
+        "rarity": "Rare"
+      }
+    ]
+  },
+  "rocksoul": {
+    "id": "rocksoul",
+    "name": "Rocksoul",
+    "era": [
+      "Classic"
+    ],
+    "race": "Elemental",
+    "class": "Rogue",
+    "level": 49,
+    "ac": 421,
+    "hp": 7500,
+    "aggroRadius": 55,
+    "attacksPerRound": "2",
+    "attackSpeed": "89%",
+    "special": [
+      "See Invis",
+      "See Hide",
+      "Backstabs"
+    ],
+    "zones": [
+      "The Hole"
+    ],
+    "spawns": [
+      "Various"
+    ],
+    "loot": [
+      {
+        "name": "Loam Encrusted Cap",
+        "rarity": "Uncommon",
+        "rate": "100%"
       },
       {
-        "name": "Fusible Earthen Ore"
+        "name": "Loam Encrusted Choker",
+        "rarity": "Uncommon",
+        "rate": "100%"
       }
     ]
   },
@@ -1504,7 +1767,6 @@
     "aggroRadius": 115,
     "attacksPerRound": "1-2",
     "attackSpeed": "-",
-    "respawn": "7 Days (+/- 8 Hours)",
     "special": [
       "Summon",
       "Uncharmable",
@@ -1520,9 +1782,27 @@
       "Plane of Fear"
     ],
     "spawns": [
-      "Wanders"
+      ""
     ],
     "loot": [
+      {
+        "name": "Bone-Clasped Girdle"
+      },
+      {
+        "name": "Bone Razor"
+      },
+      {
+        "name": "Spined Dragon Claws"
+      },
+      {
+        "name": "Staff of Undead Legions"
+      },
+      {
+        "name": "Withered Totem of Widdershins"
+      },
+      {
+        "name": "Monsoon, Sword of the Swiftwind"
+      },
       {
         "name": "Berserkers Ring"
       },
@@ -1542,22 +1822,7 @@
         "name": "Zombie Flesh Bracer"
       },
       {
-        "name": "Bone-Clasped Girdle"
-      },
-      {
-        "name": "Bone Razor"
-      },
-      {
-        "name": "Spined Dragon Claws"
-      },
-      {
-        "name": "Staff of Undead Legions"
-      },
-      {
-        "name": "Withered Totem of Widdershins"
-      },
-      {
-        "name": "Monsoon, Sword of the Swiftwind"
+        "name": "Sash of Infinite Blows"
       }
     ]
   },
@@ -1568,7 +1833,7 @@
       "Hate"
     ],
     "race": "Vampire",
-    "class": "Bard",
+    "class": "Warrior",
     "level": 52,
     "ac": 363,
     "hp": 16,
@@ -1578,7 +1843,7 @@
     "respawn": "3 Days (+/- 8 Hours)",
     "special": [
       "Immune to Flee",
-      "Immune or Hard to Slow",
+      "Hard to Slow",
       "See Invis",
       "See Hide (confirmed)",
       "Maestro Lifetap"
@@ -1591,32 +1856,28 @@
     ],
     "loot": [
       {
-        "name": "Basoon Haste Gauntlets",
-        "rarity": "Ultra Rare"
+        "name": "Evensong"
       },
       {
-        "name": "Evensong",
-        "rarity": "Rarity?"
+        "name": "Eye of Innoruuk"
       },
       {
-        "name": "Hand of the Maestro",
-        "rarity": "Rare"
+        "name": "Kelin`s Seven Stringed Lute"
       },
       {
-        "name": "Kelin`s Seven Stringed Lute",
-        "rarity": "Rarity?"
+        "name": "Mempo of Likato"
       },
       {
-        "name": "Mempo of Likato",
-        "rarity": "Rarity?"
+        "name": "Shield of the Stalwart Seas"
       },
       {
-        "name": "Shield of the Stalwart Seas",
-        "rarity": "Rarity?"
+        "name": "Six Note Blade"
       },
       {
-        "name": "Six Note Blade",
-        "rarity": "Rarity?"
+        "name": "Hand of the Maestro"
+      },
+      {
+        "name": "Tome of Dark Healing"
       }
     ]
   },
@@ -1624,19 +1885,18 @@
     "id": "noble-dojorn",
     "name": "Noble Dojorn",
     "era": [
-      "Sky"
+      "Classic"
     ],
     "race": "Efreeti",
-    "class": "Paladin",
+    "class": "Warrior",
     "level": 63,
     "ac": 409,
     "hp": 32,
     "aggroRadius": 70,
     "attacksPerRound": "2-4",
     "attackSpeed": "81%",
-    "respawn": "7 Days / 3 Days (No Variance)",
     "special": [
-      "Summon Efreeti Fire Soul Devour Belly Caster"
+      "Summon Efreeti Fire Soul Devour"
     ],
     "zones": [
       "Plane of Sky"
@@ -1646,128 +1906,94 @@
     ],
     "loot": [
       {
-        "name": "Golden Efreeti Turban",
-        "rarity": "Ultra Rare"
+        "name": "Brass_Knuckles"
       },
       {
-        "name": "Golden Efreeti Chestplate",
-        "rarity": "Ultra Rare"
+        "name": "Efreeti War Shield"
       },
       {
-        "name": "Golden Efreeti Vambraces",
-        "rarity": "Ultra Rare"
+        "name": "Efreeti War Axe"
       },
       {
-        "name": "Golden Efreeti Bracers",
-        "rarity": "Ultra Rare"
+        "name": "Efreeti Scimitar"
       },
       {
-        "name": "Golden Efreeti Gauntlets",
-        "rarity": "Rare"
+        "name": "Efreeti Wind Staff"
       },
       {
-        "name": "Golden Efreeti Greaves",
-        "rarity": "Rare"
+        "name": "Efreeti Mace"
       },
       {
-        "name": "Efreeti War Shield",
-        "rarity": "Rare"
+        "name": "Efreeti Dirk"
       },
       {
-        "name": "Efreeti War Axe",
-        "rarity": "Rare"
+        "name": "Efreeti Standard"
       },
       {
-        "name": "Efreeti Scimitar",
-        "rarity": "Rare"
+        "name": "Efreeti War Horn"
       },
       {
-        "name": "Efreeti Wind Staff",
-        "rarity": "Rare"
+        "name": "Efreeti War Maul"
       },
       {
-        "name": "Efreeti Great Staff",
-        "rarity": "Rare"
+        "name": "Efreeti War Spear"
       },
       {
-        "name": "Efreeti Mace",
-        "rarity": "Rare"
+        "name": "Efreeti War Staff"
       },
       {
-        "name": "Efreeti Dirk",
-        "rarity": "Rare"
+        "name": "Efreeti War Club"
       },
       {
-        "name": "Efreeti Standard",
-        "rarity": "Rare"
+        "name": "Efreeti Long Sword"
       },
       {
-        "name": "Efreeti War Horn",
-        "rarity": "Rare"
+        "name": "Efreeti War Bow"
       },
       {
-        "name": "Efreeti War Maul",
-        "rarity": "Rare"
+        "name": "Efreeti Magi Staff"
       },
       {
-        "name": "Efreeti War Spear",
-        "rarity": "Rare"
+        "name": "Efreeti Belt"
       },
       {
-        "name": "Efreeti War Staff",
-        "rarity": "Rare"
+        "name": "Efreeti Battle Axe"
       },
       {
-        "name": "Efreeti War Club",
-        "rarity": "Rare"
+        "name": "Efreeti Zweihander"
       },
       {
-        "name": "Efreeti Long Sword",
-        "rarity": "Rare"
+        "name": "Golden Efreeti Turban"
       },
       {
-        "name": "Efreeti War Bow",
-        "rarity": "Rare"
+        "name": "Golden Efreeti Chestplate"
       },
       {
-        "name": "Efreeti Magi Staff",
-        "rarity": "Rare"
+        "name": "Golden Efreeti Vambraces"
       },
       {
-        "name": "Efreeti Belt",
-        "rarity": "Rare"
+        "name": "Golden Efreeti Bracers"
       },
       {
-        "name": "Efreeti Battle Axe",
-        "rarity": "Rare"
+        "name": "Golden Efreeti Gauntlets"
       },
       {
-        "name": "Efreeti Zweihander",
-        "rarity": "Rare"
+        "name": "Golden Efreeti Greaves"
       },
       {
-        "name": "Wind Etched Bracers of Ro",
-        "rarity": "Rare"
+        "name": "Large Sky Pearl"
       },
       {
-        "name": "Wind Etched Gauntlets of Ro",
-        "rarity": "Rare"
+        "name": "Wind Etched Boots of Ro"
       },
       {
-        "name": "Wind Etched Boots of Ro",
-        "rarity": "Rare"
+        "name": "Wind Etched Bracers of Ro"
       },
       {
-        "name": "Wind Etched Helm of Ro",
-        "rarity": "Rare"
+        "name": "Wind Etched Gauntlets of Ro"
       },
       {
-        "name": "Brass_Knuckles",
-        "rarity": "Rare"
-      },
-      {
-        "name": "Large Sky Pearl",
-        "rarity": "Uncommon"
+        "name": "Wind Etched Helm of Ro"
       }
     ]
   },
@@ -1775,7 +2001,7 @@
     "id": "spiroc-lord",
     "name": "The Spiroc Lord",
     "era": [
-      "Sky"
+      "Classic"
     ],
     "race": "Aviak",
     "class": "Ranger",
@@ -1786,7 +2012,7 @@
     "attacksPerRound": "3",
     "attackSpeed": "80%",
     "special": [
-      "Difficult to slow Enrage Summon Belly Caster Death Touch (45-second cooldown) Procs Stone Spider Stun (long duration stun) Greater Spiroc Thunder (unresistable targeted AoE)"
+      "Difficult to slow Enrage Summon Procs Stone Spider Stun (long duration stun) Greater Spiroc Thunder (unresistable targeted AoE)"
     ],
     "zones": [
       "Plane of Sky"
@@ -1863,9 +2089,7 @@
     "attacksPerRound": "2",
     "attackSpeed": "75%",
     "special": [
-      "Summon",
-      "Cazic Touch",
-      "Enrage"
+      "Summon"
     ],
     "zones": [
       "Plane of Sky"
@@ -1899,10 +2123,10 @@
         "name": "Large Sky Diamond"
       },
       {
-        "name": "Large Sky Sapphire"
+        "name": "Large Sky Lapis"
       },
       {
-        "name": "Large Sky Sapphire (Enchanter)"
+        "name": "Large Sky Sapphire"
       },
       {
         "name": "Mithril Bands"
@@ -1921,6 +2145,2652 @@
       },
       {
         "name": "Tear of Quellious"
+      }
+    ]
+  },
+  "carrion-queen": {
+    "id": "carrion-queen",
+    "name": "Carrion Queen",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Beetle",
+    "class": "Warrior",
+    "level": 12,
+    "ac": 97,
+    "hp": 264,
+    "aggroRadius": 60,
+    "attacksPerRound": "1",
+    "attackSpeed": "100%",
+    "special": [],
+    "zones": [
+      "Field of Bone"
+    ],
+    "spawns": [
+      "Various / Wanders"
+    ],
+    "loot": [
+      {
+        "name": "Carrion Beetle Leggings",
+        "rarity": "Almost Always?",
+        "rate": "100%"
+      },
+      {
+        "name": "Carrion Queen Liver",
+        "rarity": "Rarity?"
+      }
+    ]
+  },
+  "targishin": {
+    "id": "targishin",
+    "name": "targishin",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Skeleton",
+    "class": "Monk",
+    "level": 32,
+    "hp": 1400,
+    "attacksPerRound": "?",
+    "attackSpeed": "??%",
+    "respawn": "22 Minutes",
+    "special": [
+      "See Invis"
+    ],
+    "zones": [
+      "Field of Bone"
+    ],
+    "spawns": [
+      "(-1425, -150)"
+    ],
+    "loot": [
+      {
+        "name": "Targishin's Bone Mask"
+      }
+    ]
+  },
+  "the-tangrin": {
+    "id": "the-tangrin",
+    "name": "the tangrin",
+    "era": [
+      "Epic Quests"
+    ],
+    "race": "Gorilla",
+    "class": "Warrior",
+    "level": 54,
+    "ac": 370,
+    "hp": 32000,
+    "aggroRadius": 60,
+    "attacksPerRound": "2",
+    "attackSpeed": "84%",
+    "respawn": "48 hours",
+    "special": [
+      "Summon",
+      "Monkey Stun",
+      "Unfearable"
+    ],
+    "zones": [
+      "Field of Bone"
+    ],
+    "spawns": [
+      "20% @ (3454, 2920)"
+    ],
+    "loot": [
+      {
+        "name": "Spell: Regrowth of the Grove",
+        "rarity": "Ultra Rare",
+        "rate": "20%"
+      },
+      {
+        "name": "Spell: Acumen",
+        "rarity": "Ultra Rare",
+        "rate": "20%"
+      },
+      {
+        "name": "Spell: Enlightenment",
+        "rarity": "Ultra Rare",
+        "rate": "20%"
+      },
+      {
+        "name": "Spell: Thrall of Bones",
+        "rarity": "Ultra Rare",
+        "rate": "20%"
+      },
+      {
+        "name": "Spell: Draught of Jiva",
+        "rarity": "Ultra Rare",
+        "rate": "20%"
+      },
+      {
+        "name": "Spell: Zumaik`s Animation",
+        "rarity": "Ultra Rare",
+        "rate": "20%"
+      },
+      {
+        "name": "Black Sapphire",
+        "rarity": "Rare",
+        "rate": "14%"
+      },
+      {
+        "name": "Nilitim's Grimoire Pg. 379",
+        "rarity": "Rare",
+        "rate": "14%"
+      },
+      {
+        "name": "Nilitim's Grimoire Pg. 449",
+        "rarity": "Rare",
+        "rate": "14%"
+      },
+      {
+        "name": "Nilitim's Grimoire Pg. 450",
+        "rarity": "Rare",
+        "rate": "14%"
+      },
+      {
+        "name": "Wing of Xegony",
+        "rarity": "Rare",
+        "rate": "14%"
+      },
+      {
+        "name": "Star Ruby Earring",
+        "rarity": "Rare",
+        "rate": "15%"
+      },
+      {
+        "name": "Sands of the Mystics",
+        "rarity": "Always",
+        "rate": "100%"
+      }
+    ]
+  },
+  "kurns-skeletal-cook": {
+    "id": "kurns-skeletal-cook",
+    "name": "a skeletal cook",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Iksar Skeleton",
+    "class": "Warrior",
+    "level": 14,
+    "ac": 137,
+    "hp": 336,
+    "aggroRadius": 55,
+    "attacksPerRound": "1",
+    "attackSpeed": "100%",
+    "respawn": "18:20 min",
+    "special": [
+      "Immune to Flee",
+      "See Invis"
+    ],
+    "zones": [
+      "Kurn's Tower"
+    ],
+    "spawns": [
+      "~10% @ (-30, 80) - Basement"
+    ],
+    "loot": [
+      {
+        "name": "Shield of Kurn"
+      },
+      {
+        "name": "Bone-Covered Plate Arms"
+      },
+      {
+        "name": "Fine Steel Long Sword"
+      }
+    ]
+  },
+  "undead-jester": {
+    "id": "undead-jester",
+    "name": "an undead jester",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Iksar Skeleton",
+    "class": "Warrior",
+    "level": 14,
+    "ac": 137,
+    "hp": 336,
+    "aggroRadius": 55,
+    "attacksPerRound": "1",
+    "attackSpeed": "100%",
+    "respawn": "18:20",
+    "special": [
+      "Immune to Flee",
+      "See Invis"
+    ],
+    "zones": [
+      "Kurn's Tower"
+    ],
+    "spawns": [
+      "10% @ (182, 60, -38) - Basement"
+    ],
+    "loot": [
+      {
+        "name": "Iksar Berserker Club",
+        "rarity": "Rare",
+        "rate": "20%"
+      },
+      {
+        "name": "Fine Steel Two Handed Sword",
+        "rarity": "Common",
+        "rate": "61%"
+      },
+      {
+        "name": "Tattered Scroll",
+        "rarity": "Common",
+        "rate": "89%"
+      },
+      {
+        "name": "Hollow Skull (Skull of the Tower Cook)",
+        "rarity": "Common",
+        "rate": "89%"
+      }
+    ]
+  },
+  "chancellor-of-dizok": {
+    "id": "chancellor-of-dizok",
+    "name": "Chancellor of Di`zok",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Sarnak",
+    "class": "Shaman",
+    "level": 40,
+    "ac": 279,
+    "hp": 3650,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "91%",
+    "respawn": "2 hours <span class='ddb'>(8/13/11 patch)</span>",
+    "special": [],
+    "zones": [
+      "Lake of Ill Omen"
+    ],
+    "spawns": [
+      "100% @ (-2514, 5015)"
+    ],
+    "loot": [
+      {
+        "name": "Jade Chokidai Prod",
+        "rarity": "Common",
+        "rate": "100%"
+      },
+      {
+        "name": "Ketchata Koro Mis",
+        "rarity": "Rare"
+      }
+    ]
+  },
+  "ssessthrass": {
+    "id": "ssessthrass",
+    "name": "Ssessthrass",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Iksar",
+    "class": "Necromancer",
+    "level": 55,
+    "ac": 234,
+    "hp": 13750,
+    "aggroRadius": 70,
+    "attacksPerRound": "4",
+    "attackSpeed": "83%",
+    "special": [
+      "Summon",
+      "Uncharmable",
+      "Unfearable",
+      "Unmezzable",
+      "Unslowable",
+      "See Invis"
+    ],
+    "zones": [
+      "Swamp of No Hope"
+    ],
+    "spawns": [
+      "100% @ (3796, 1596)"
+    ],
+    "loot": []
+  },
+  "grachnist": {
+    "id": "grachnist",
+    "name": "Grachnist the Destroyer",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Kunark Goblin",
+    "class": "Warrior",
+    "level": 32,
+    "ac": 227,
+    "hp": 1344,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "93%",
+    "special": [],
+    "zones": [
+      "Warsliks Woods"
+    ],
+    "spawns": [
+      "Various @ (2883.80, -85.94)"
+    ],
+    "loot": [
+      {
+        "name": "Iksar Scaled Gloves",
+        "rarity": "Always",
+        "rate": "15%"
+      },
+      {
+        "name": "Grachnist's Head",
+        "rarity": "Rare",
+        "rate": "100%"
+      },
+      {
+        "name": "Shrunken Goblin Skull Earring",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Totem of the Warrior Spirit",
+        "rarity": "Ultra Rare"
+      },
+      {
+        "name": "Goblin Slaver's Whip",
+        "rarity": "Rare",
+        "rate": "14%"
+      },
+      {
+        "name": "Earring of Grachnist",
+        "rarity": "Rarity?"
+      },
+      {
+        "name": "Scaled Wolf Hide Belt"
+      },
+      {
+        "name": "Scaled Wolf Hide Gloves"
+      },
+      {
+        "name": "Totem of the Wizened Spirits"
+      }
+    ]
+  },
+  "faydedar": {
+    "id": "faydedar",
+    "name": "Faydedar",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Water Dragon",
+    "class": "Warrior",
+    "level": 55,
+    "ac": 506,
+    "hp": 32,
+    "aggroRadius": 250,
+    "attacksPerRound": "2",
+    "attackSpeed": "70%",
+    "respawn": "7 Days (+/- 8 Hours Variance)",
+    "special": [
+      "Dragon Roar",
+      "Lava Breath",
+      "Enrage",
+      "Summon",
+      "Immune to Flee",
+      "Uncharmable",
+      "Unfearable",
+      "Unsnareable",
+      "Unmezzable",
+      "Unstunnable",
+      "See Invisible",
+      "High Regen (300+)",
+      "Unslowable Belly Caster"
+    ],
+    "zones": [
+      "Timorous Deep"
+    ],
+    "spawns": [
+      "Wanders"
+    ],
+    "loot": [
+      {
+        "name": "Dragon Hero Bracer"
+      },
+      {
+        "name": "Selo`s Drums of the March"
+      },
+      {
+        "name": "Shield of the Water Dragon"
+      },
+      {
+        "name": "Runed Bolster Belt"
+      },
+      {
+        "name": "Kavruul`s Mystic Pouch"
+      },
+      {
+        "name": "Treasure Hunter`s Satchel"
+      },
+      {
+        "name": "Torn, Frost covered book"
+      },
+      {
+        "name": "Water Dragon Scales"
+      },
+      {
+        "name": "Orb of Tishan"
+      },
+      {
+        "name": "Crystalline Spear"
+      },
+      {
+        "name": "Sea Dragon Meat"
+      },
+      {
+        "name": "McVaxius` Horn of War"
+      },
+      {
+        "name": "Pod of Seawater"
+      },
+      {
+        "name": "Spell: Torpor"
+      },
+      {
+        "name": "Dragon Bone Bracelet"
+      }
+    ]
+  },
+  "packleader-tomar": {
+    "id": "packleader-tomar",
+    "name": "Packleader Tomar",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Drolvarg",
+    "class": "Warrior",
+    "level": 50,
+    "attacksPerRound": "?",
+    "attackSpeed": "?",
+    "respawn": "?",
+    "special": [
+      "?"
+    ],
+    "zones": [
+      "Tomar's Terrorfields"
+    ],
+    "spawns": [
+      "(-4138, 2932, -51)"
+    ],
+    "loot": []
+  },
+  "bloodscale": {
+    "id": "bloodscale",
+    "name": "Bloodscale the Vicious",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Sarnak",
+    "class": "Warrior",
+    "level": 43,
+    "ac": 181,
+    "hp": 4699,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "91%",
+    "special": [],
+    "zones": [
+      "Frontier Mountains"
+    ],
+    "spawns": [
+      "20% @ (-307, 1408)"
+    ],
+    "loot": [
+      {
+        "name": "Blood Splattered Veil",
+        "rarity": "Always"
+      }
+    ]
+  },
+  "the-kly": {
+    "id": "the-kly",
+    "name": "The Kly",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Sarnak",
+    "class": "Wizard",
+    "level": 42,
+    "ac": 383,
+    "hp": 3200,
+    "aggroRadius": 55,
+    "attacksPerRound": "2",
+    "attackSpeed": "92%",
+    "special": [
+      "Summon",
+      "See Invis",
+      "Procs Frosty Death and Stone Spider Stun"
+    ],
+    "zones": [
+      "Crypt of Dalnir"
+    ],
+    "spawns": [
+      "3rd Floor: -308, -78"
+    ],
+    "loot": [
+      {
+        "name": "Sarnak Headguard",
+        "rarity": "Always"
+      }
+    ]
+  },
+  "xalgoz": {
+    "id": "xalgoz",
+    "name": "Xalgoz",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Xalgoz (undead)",
+    "class": "Necromancer",
+    "level": 40,
+    "ac": 172,
+    "hp": 3460,
+    "aggroRadius": 55,
+    "attacksPerRound": "2",
+    "attackSpeed": "92%",
+    "respawn": "30 minutes",
+    "special": [
+      "Immune to Flee",
+      "See Invis"
+    ],
+    "zones": [
+      "Kaesora"
+    ],
+    "spawns": [
+      "50% @ (-112, 560, -293)"
+    ],
+    "loot": [
+      {
+        "name": "Blade of Xalgoz",
+        "rarity": "Uncommon"
+      },
+      {
+        "name": "Xalgozian Fang",
+        "rarity": "Common"
+      },
+      {
+        "name": "Spectral Pestle",
+        "rarity": "Ultra Rare"
+      },
+      {
+        "name": "Staff of the Dreaded Gaze",
+        "rarity": "Ultra Rare"
+      }
+    ]
+  },
+  "emperor-ganak": {
+    "id": "emperor-ganak",
+    "name": "Emperor Ganak",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Spectral Iksar",
+    "class": "Wizard",
+    "level": 60,
+    "ac": 409,
+    "hp": 34000,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "81%",
+    "special": [
+      "See Invis",
+      "Annul Magic",
+      "Fetter",
+      "Ice Spear of Solist",
+      "Winds of Gelid",
+      "Rend",
+      "Markar's Discord",
+      "Pillar of Flame",
+      "Vengeance of Al'Kabor",
+      "Ice Comet",
+      "Jyll's Wave of Heat."
+    ],
+    "zones": [
+      "Trakanon's Teeth"
+    ],
+    "spawns": [
+      "50% @ (-3333, 2648)"
+    ],
+    "loot": []
+  },
+  "silvermane": {
+    "id": "silvermane",
+    "name": "Silvermane",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Sabertooth Cat",
+    "class": "Warrior",
+    "level": 50,
+    "ac": 344,
+    "hp": 8750,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "85%",
+    "special": [],
+    "zones": [
+      "Trakanon's Teeth"
+    ],
+    "spawns": [
+      "2% @ (-1462, 1271), (2517, 4264), (2378, 1402), (2364, 3341), (-1997, 1198), (-2037, 1543)"
+    ],
+    "loot": [
+      {
+        "name": "Sabertooth Amulet",
+        "rarity": "Always"
+      }
+    ]
+  },
+  "general-vdeers": {
+    "id": "general-vdeers",
+    "name": "General V`Deers",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Neriak Citizen",
+    "class": "Shadowknight",
+    "level": 58,
+    "ac": 396,
+    "hp": 16750,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "82%",
+    "special": [
+      "Summon",
+      "High MR",
+      "Immune to Fear"
+    ],
+    "zones": [
+      "The Overthere"
+    ],
+    "spawns": [
+      "(2685, 2130)"
+    ],
+    "loot": [
+      {
+        "name": "Dragoon Dirk"
+      }
+    ]
+  },
+  "impaler-tzilug": {
+    "id": "impaler-tzilug",
+    "name": "Impaler Tzilug",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Iksar Scorpion",
+    "class": "Warrior",
+    "level": 50,
+    "ac": 344,
+    "hp": 8750,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "85%",
+    "special": [],
+    "zones": [
+      "The Overthere"
+    ],
+    "spawns": [
+      "50% @ (-27, 1359)"
+    ],
+    "loot": []
+  },
+  "tainted-gorilla": {
+    "id": "tainted-gorilla",
+    "name": "tainted gorilla",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Gorilla",
+    "class": "Warrior",
+    "level": 39,
+    "ac": 1063,
+    "hp": 2376,
+    "aggroRadius": 80,
+    "attacksPerRound": "2",
+    "attackSpeed": "91%",
+    "zones": [
+      "Emerald Jungle"
+    ],
+    "spawns": [
+      "Northern Plateau"
+    ],
+    "loot": []
+  },
+  "lativ": {
+    "id": "lativ",
+    "name": "Lativ",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Iksar Ghost",
+    "class": "Warrior",
+    "level": 50,
+    "zones": [
+      "Emerald Jungle, Trakanon's Teeth"
+    ],
+    "spawns": [
+      "Emerald Jungle: (-680, -4050), Trakanon's Teeth: (2695, 815)"
+    ],
+    "loot": [
+      {
+        "name": "Lativ's Remains"
+      },
+      {
+        "name": "Sacred Figurine"
+      }
+    ]
+  },
+  "overseer-dlubish": {
+    "id": "overseer-dlubish",
+    "name": "Overseer Dlubish",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Kunark Goblin",
+    "class": "Cleric",
+    "level": 29,
+    "ac": 228,
+    "hp": 1131,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "100%",
+    "special": [
+      "See Invis"
+    ],
+    "zones": [
+      "Mines of Nurga"
+    ],
+    "spawns": [
+      "approximately -1550, -550"
+    ],
+    "loot": [
+      {
+        "name": "Dai Nozok skull canopic",
+        "rarity": "Uncommon"
+      }
+    ]
+  },
+  "trunt": {
+    "id": "trunt",
+    "name": "Trunt",
+    "era": [
+      "Epic Quests"
+    ],
+    "race": "Ogre",
+    "class": "Warrior",
+    "level": 59,
+    "ac": 503,
+    "hp": 29000,
+    "aggroRadius": 55,
+    "attacksPerRound": "2",
+    "attackSpeed": "83%",
+    "respawn": "Triggered",
+    "special": [
+      "Fist of Earth",
+      "Enrage",
+      "Immune to Magic",
+      "Immune to Poison"
+    ],
+    "zones": [
+      "Mines of Nurga"
+    ],
+    "spawns": [
+      "-1380, 250"
+    ],
+    "loot": [
+      {
+        "name": "Trunt's Head",
+        "rarity": "Always",
+        "rate": "100%"
+      }
+    ]
+  },
+  "chief-rokgus": {
+    "id": "chief-rokgus",
+    "name": "Chief RokGus",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Kunark Goblin",
+    "class": "Warrior",
+    "level": 38,
+    "ac": 234,
+    "hp": 2494,
+    "attacksPerRound": "?",
+    "attackSpeed": "?",
+    "special": [],
+    "zones": [
+      "Temple of Droga"
+    ],
+    "spawns": [
+      "Ledge (-575, 2115)"
+    ],
+    "loot": [
+      {
+        "name": "Essence of Dol",
+        "rarity": "Uncommon",
+        "rate": "33%"
+      },
+      {
+        "name": "Idol of the Thorned",
+        "rarity": "Rare",
+        "rate": "33%"
+      },
+      {
+        "name": "RukGus' Sticker",
+        "rarity": "Common"
+      },
+      {
+        "name": "Eye of RokGus",
+        "rarity": "Always"
+      }
+    ]
+  },
+  "warlord-skargus": {
+    "id": "warlord-skargus",
+    "name": "Warlord Skargus",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Kunark Goblin",
+    "class": "Shadow Knight",
+    "level": 56,
+    "ac": 324,
+    "hp": 14350,
+    "attacksPerRound": "4",
+    "attackSpeed": "?",
+    "respawn": "Triggered",
+    "special": [
+      "Harm Touch",
+      "Summon",
+      "Uncharmable",
+      "Unfearable",
+      "Unstunable",
+      "See Invisible {{Petstatsbox | name = Warlord Skargus pet | race = Skeleton | class = Warrior | level = 29-33 | AC = 161-177 | HP = 1040-1200 | HP_regen = ? | attacks_per_round = ? | attack_speed = ? | damage_per_hit = 3-39 | bash = 2-20 | kick = 2-20 | backstab = {{{backstab|}}} | special = None }}"
+    ],
+    "zones": [
+      "Temple of Droga"
+    ],
+    "spawns": [
+      "(150, 1950)"
+    ],
+    "loot": [
+      {
+        "name": "Head of Skargus",
+        "rarity": "Always"
+      }
+    ]
+  },
+  "mountain-giant-patriarch": {
+    "id": "mountain-giant-patriarch",
+    "name": "a mountain giant patriarch",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Forest Giant",
+    "class": "Warrior",
+    "level": 44,
+    "ac": 305,
+    "hp": 9070,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "90%",
+    "special": [
+      "See Invis",
+      "See Hide"
+    ],
+    "zones": [
+      "Dreadlands"
+    ],
+    "spawns": [
+      "20% @ (-506, 2001)? 20% @ (-2144, -114)"
+    ],
+    "loot": [
+      {
+        "name": "Giant Grub Digger",
+        "rarity": "Rare",
+        "rate": "20%"
+      },
+      {
+        "name": "Forest Loop",
+        "rarity": "Rare",
+        "rate": "20%"
+      },
+      {
+        "name": "Straw Spun Belt",
+        "rarity": "Rare",
+        "rate": "20%"
+      },
+      {
+        "name": "Giant Lord's Tunic",
+        "rarity": "Rare",
+        "rate": "20%"
+      },
+      {
+        "name": "Tree Weave",
+        "rarity": "Rare",
+        "rate": "20%"
+      },
+      {
+        "name": "Words of Bidding",
+        "rarity": "Rare",
+        "rate": "20%"
+      },
+      {
+        "name": "Giant Sized Monocle",
+        "rarity": "Rare",
+        "rate": "100%"
+      },
+      {
+        "name": "Axe of the Iron Back",
+        "rarity": "Rare"
+      }
+    ]
+  },
+  "lord-ghiosk": {
+    "id": "lord-ghiosk",
+    "name": "Lord Ghiosk",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Spectral Iksar",
+    "class": "Warrior",
+    "level": 53,
+    "ac": 363,
+    "hp": 11750,
+    "aggroRadius": 55,
+    "attacksPerRound": "2",
+    "attackSpeed": "84%",
+    "special": [
+      "Belly Caster"
+    ],
+    "zones": [
+      "City of Mist"
+    ],
+    "spawns": [
+      "?"
+    ],
+    "loot": [
+      {
+        "name": "Throneblade of the Ykesha",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Mace of the Shadowed Soul",
+        "rarity": "Common"
+      },
+      {
+        "name": "Historic Article",
+        "rarity": "Always",
+        "rate": "100%"
+      },
+      {
+        "name": "Crusades of the High Scale",
+        "rarity": "Always",
+        "rate": "100%"
+      },
+      {
+        "name": "Head Housekeeper's Log",
+        "rarity": "Always",
+        "rate": "100%"
+      }
+    ]
+  },
+  "neh-ashiir": {
+    "id": "neh-ashiir",
+    "name": "Neh`Ashiir",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Spectral Iksar",
+    "class": "Enchanter",
+    "level": 54,
+    "ac": 406,
+    "hp": 12750,
+    "aggroRadius": 55,
+    "attacksPerRound": "2",
+    "attackSpeed": "84%",
+    "special": [
+      "See Invis Gravity Flux Blind High MR Charms Complete Heals when low HP."
+    ],
+    "zones": [
+      "City of Mist"
+    ],
+    "spawns": [
+      "End of floating pathway (144, 197, 293)"
+    ],
+    "loot": [
+      {
+        "name": "Neh`Ashiir's Diary",
+        "rarity": "Always"
+      },
+      {
+        "name": "Key of Torsis",
+        "rarity": "Common"
+      },
+      {
+        "name": "Torch of the Elements",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Ornate Rune Shield",
+        "rarity": "Common"
+      },
+      {
+        "name": "Woodsman's Staff",
+        "rarity": "Rare"
+      }
+    ]
+  },
+  "lhranc": {
+    "id": "lhranc",
+    "name": "Lhranc",
+    "era": [
+      "Epic Quests"
+    ],
+    "race": "Human / Spectral Iksar",
+    "class": "Warrior",
+    "level": 70,
+    "ac": 409,
+    "hp": 19000,
+    "aggroRadius": 55,
+    "attacksPerRound": "2",
+    "attackSpeed": "81%",
+    "respawn": "3 days",
+    "special": [
+      "See Invis",
+      "Soul Devour"
+    ],
+    "zones": [
+      "City of Mist"
+    ],
+    "spawns": [
+      "100% @ (0, 85)"
+    ],
+    "loot": [
+      {
+        "name": "Innoruuk's Curse",
+        "rarity": "Always",
+        "rate": "100%"
+      }
+    ]
+  },
+  "ixiblat-fer": {
+    "id": "ixiblat-fer",
+    "name": "Ixiblat Fer",
+    "era": [
+      "Epic Quests"
+    ],
+    "race": "Elemental",
+    "class": "Warrior",
+    "level": 62,
+    "ac": 422,
+    "hp": 32000,
+    "aggroRadius": 70,
+    "attacksPerRound": "4",
+    "attackSpeed": "73%",
+    "respawn": "[[Triggered]]",
+    "special": [
+      "Enrage",
+      "Summon",
+      "Immune to Flee",
+      "Uncharmable",
+      "Unfearable",
+      "Unmezzable",
+      "Unstunnable",
+      "Efreeti Fire"
+    ],
+    "zones": [
+      "Burning Woods"
+    ],
+    "spawns": [
+      "(-1800, 1940)"
+    ],
+    "loot": [
+      {
+        "name": "Mantle of Fire",
+        "rarity": "Rare",
+        "rate": "12%"
+      },
+      {
+        "name": "Cloak of Flames",
+        "rarity": "Rare",
+        "rate": "12%"
+      },
+      {
+        "name": "Circlet of Fire",
+        "rarity": "Rare",
+        "rate": "13%"
+      },
+      {
+        "name": "Belt of Fire",
+        "rarity": "Rare",
+        "rate": "13%"
+      },
+      {
+        "name": "Gloves of Fire",
+        "rarity": "Rare",
+        "rate": "13%"
+      },
+      {
+        "name": "Sceptre of Ixiblat Fer",
+        "rate": "100%"
+      },
+      {
+        "name": "Spell: Pox of Bertoxxulous",
+        "rarity": "Ultra Rare"
+      },
+      {
+        "name": "Spell: Torpor"
+      },
+      {
+        "name": "Spell: Mask of the Hunter"
+      },
+      {
+        "name": "Blue Diamond"
+      }
+    ]
+  },
+  "gullerback": {
+    "id": "gullerback",
+    "name": "Gullerback",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Gorilla",
+    "class": "Warrior",
+    "level": 47,
+    "ac": 350,
+    "hp": 5750,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "84%",
+    "special": [
+      "Summon (lvl 51)",
+      "Immune to Flee",
+      "See Invis",
+      "Immune to change in run speed",
+      "Immune to mez and charm"
+    ],
+    "zones": [
+      "Burning Woods"
+    ],
+    "spawns": [
+      "50% @ (115, 2810)"
+    ],
+    "loot": [
+      {
+        "name": "Tattered Mantle",
+        "rarity": "Common",
+        "rate": "50%"
+      }
+    ]
+  },
+  "drusella-sathir": {
+    "id": "drusella-sathir",
+    "name": "Drusella Sathir",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Demi Lich",
+    "class": "Necromancer",
+    "level": 55,
+    "ac": 376,
+    "hp": 15750,
+    "aggroRadius": 46,
+    "attacksPerRound": "2",
+    "attackSpeed": "83%",
+    "respawn": "24 hours",
+    "special": [
+      "Immune to Flee",
+      "See Invis",
+      "Lifetap proc",
+      "Gate"
+    ],
+    "zones": [
+      "Karnor's Castle"
+    ],
+    "spawns": [
+      "(279, -534)"
+    ],
+    "loot": [
+      {
+        "name": "Rod of Oblations",
+        "rarity": "Common"
+      },
+      {
+        "name": "Runed Morning Star",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Necklace of Superiority",
+        "rarity": "Ultra-Rare"
+      },
+      {
+        "name": "Spirit Wracked Urn"
+      },
+      {
+        "name": "Mirror of Self-loathing",
+        "rarity": "Always"
+      },
+      {
+        "name": "Pulsing Green Stone"
+      }
+    ]
+  },
+  "venril-sathir-triggered": {
+    "id": "venril-sathir-triggered",
+    "name": "Venril Sathir",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Doppleganger",
+    "class": "Warrior",
+    "level": 55,
+    "ac": 414,
+    "hp": 32,
+    "aggroRadius": 55,
+    "attacksPerRound": "2",
+    "attackSpeed": "83%",
+    "respawn": "[[Triggered]]",
+    "special": [
+      "Deadly Lifetap",
+      "Summon",
+      "Enrages",
+      "Immune to Flee",
+      "Uncharmable",
+      "Unfearable",
+      "Unsnareable",
+      "Unmezzable",
+      "Unstunnable",
+      "See Invis ",
+      "Unslowable"
+    ],
+    "zones": [
+      "Karnor's Castle"
+    ],
+    "spawns": [
+      "(-77, -553)"
+    ],
+    "loot": [
+      {
+        "name": "Pulsing Green Stone"
+      }
+    ]
+  },
+  "captain-rottgrime": {
+    "id": "captain-rottgrime",
+    "name": "Captain Rottgrime",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Iksar Skeleton",
+    "class": "Warrior",
+    "level": 55,
+    "ac": 376,
+    "hp": 28750,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "83%",
+    "special": [
+      "Immune to Flee",
+      "Immune to Fear",
+      "Snareable",
+      "Summons"
+    ],
+    "zones": [
+      "Karnor's Castle"
+    ],
+    "spawns": [
+      "(164, -43, 34)"
+    ],
+    "loot": [
+      {
+        "name": "Tears of Erollisi"
+      }
+    ]
+  },
+  "knight-of-sathir": {
+    "id": "knight-of-sathir",
+    "name": "Knight of Sathir",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Spectral Sarnak",
+    "class": "Shadowknight",
+    "level": 51,
+    "ac": 350,
+    "hp": 9750,
+    "aggroRadius": 55,
+    "attacksPerRound": "2",
+    "attackSpeed": "84%",
+    "special": [
+      "Immune to Flee",
+      "See Invis",
+      "Summons"
+    ],
+    "zones": [
+      "Karnor's Castle"
+    ],
+    "spawns": [
+      "33% @ (-111, -740), (-126, -666) , (-174, -504)"
+    ],
+    "loot": [
+      {
+        "name": "Blood Ember Boots",
+        "rarity": "Uncommon",
+        "rate": "25%"
+      },
+      {
+        "name": "Runed Blade",
+        "rarity": "Ultra-Rare",
+        "rate": "25%"
+      },
+      {
+        "name": "Sathir's Wand",
+        "rarity": "Common",
+        "rate": "25%"
+      },
+      {
+        "name": "Oggok Cleaver",
+        "rarity": "Rare",
+        "rate": "25%"
+      }
+    ]
+  },
+  "gorenaire": {
+    "id": "gorenaire",
+    "name": "Gorenaire",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Ice Dragon",
+    "class": "Cleric",
+    "level": 60,
+    "ac": 409,
+    "hp": 32000,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "81%",
+    "special": [
+      "Belly caster Complete Heal Freezing Breath Dragon Roar"
+    ],
+    "zones": [
+      "Skyfire Mountains"
+    ],
+    "spawns": [
+      "Raid (Voidling at Veeshan's Peak entrance)"
+    ],
+    "loot": [
+      {
+        "name": "Dragon Hero Bracer"
+      },
+      {
+        "name": "Shield of the White Dragon"
+      },
+      {
+        "name": "Runed Bolster Belt"
+      },
+      {
+        "name": "McVaxius` Horn of War"
+      },
+      {
+        "name": "Warhammer of Divine Grace"
+      },
+      {
+        "name": "Orb of Tishan"
+      },
+      {
+        "name": "Hierophant`s Crook"
+      },
+      {
+        "name": "White Dragon Scales"
+      },
+      {
+        "name": "Prayers of Life"
+      },
+      {
+        "name": "Kavruul`s Mystic Pouch"
+      },
+      {
+        "name": "Torn, Frost covered book"
+      },
+      {
+        "name": "Spell: Breath of Karana"
+      },
+      {
+        "name": "Spell: Call of the Hero"
+      },
+      {
+        "name": "Spell: Conjure Corpse"
+      },
+      {
+        "name": "Spell: Emissary of Thule"
+      },
+      {
+        "name": "Spell: Mala"
+      },
+      {
+        "name": "Spell: Manastorm"
+      },
+      {
+        "name": "Spell: Torpor"
+      }
+    ]
+  },
+  "talendor": {
+    "id": "talendor",
+    "name": "Talendor",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Lava Dragon",
+    "class": "Warrior",
+    "level": 60,
+    "ac": 409,
+    "hp": 33000,
+    "aggroRadius": 70,
+    "attacksPerRound": "3",
+    "attackSpeed": "81%",
+    "special": [
+      "Enrages Dragon Roar Immolating Breath Belly Caster Dragon Charm"
+    ],
+    "zones": [
+      "Skyfire Mountains"
+    ],
+    "spawns": [
+      "Raid (Voidling at Veeshan's Peak entrance)"
+    ],
+    "loot": [
+      {
+        "name": "Tobrin's Mystical Eyepatch"
+      },
+      {
+        "name": "Dragon Hero Bracer"
+      },
+      {
+        "name": "Shield of the Red Dragon"
+      },
+      {
+        "name": "Runed Bolster Belt"
+      },
+      {
+        "name": "Dragon Bone Bracelet"
+      },
+      {
+        "name": "McVaxius` Horn of War"
+      },
+      {
+        "name": "Cloak of Flames"
+      },
+      {
+        "name": "Gauntlets of Fiery Might"
+      },
+      {
+        "name": "Orb of Tishan"
+      },
+      {
+        "name": "Selo`s Drums of the March"
+      },
+      {
+        "name": "Red Dragon Scales"
+      },
+      {
+        "name": "Kavruul`s Mystic Pouch"
+      },
+      {
+        "name": "Treasure Hunter`s Satchel"
+      },
+      {
+        "name": "Torn, burnt book"
+      }
+    ]
+  },
+  "severilous": {
+    "id": "severilous",
+    "name": "Severilous",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Dragon",
+    "class": "Shaman",
+    "level": 60,
+    "ac": 409,
+    "hp": 32000,
+    "aggroRadius": 70,
+    "attacksPerRound": "2",
+    "attackSpeed": "81%",
+    "special": [
+      "Belly Caster Dragon Roar Ceticious Cloud"
+    ],
+    "zones": [
+      "Skyfire Mountains"
+    ],
+    "spawns": [
+      "Raid (Voidling at Veeshan's Peak entrance)"
+    ],
+    "loot": [
+      {
+        "name": "Dragon Hero Bracer"
+      },
+      {
+        "name": "Shield of the Green Dragon"
+      },
+      {
+        "name": "Runed Bolster Belt"
+      },
+      {
+        "name": "Dragon Bone Bracelet"
+      },
+      {
+        "name": "McVaxius` Horn of War"
+      },
+      {
+        "name": "Cloak of Flames"
+      },
+      {
+        "name": "Gauntlets of Fiery Might"
+      },
+      {
+        "name": "Orb of Tishan"
+      },
+      {
+        "name": "Selo`s Drums of the March"
+      },
+      {
+        "name": "Blight, Hammer of the Scourge"
+      },
+      {
+        "name": "Gold Plated Koshigatana"
+      },
+      {
+        "name": "Green Dragon Scales"
+      },
+      {
+        "name": "Kavruul`s Mystic Pouch"
+      },
+      {
+        "name": "Torn, burnt book"
+      },
+      {
+        "name": "Treasure Hunter's Satchel"
+      },
+      {
+        "name": "Spell: Asphyxiate"
+      },
+      {
+        "name": "Spell: Breath of Karana",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Spell: Enforced Reverence",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Spell: Flaming Sword of Xuzl"
+      },
+      {
+        "name": "Spell: Mala"
+      },
+      {
+        "name": "Spell: Manastorm",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Spell: Markar's Discord",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Spell: Spirit of Oak"
+      },
+      {
+        "name": "Spell: Summon: Muzzle of Mardu"
+      },
+      {
+        "name": "Spell: Regrowth of the Grove"
+      },
+      {
+        "name": "Spell: Torpor"
+      }
+    ]
+  },
+  "undertaker-lord": {
+    "id": "undertaker-lord",
+    "name": "The Undertaker Lord",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Iksar Skeleton",
+    "class": "Shadow Knight",
+    "level": 56,
+    "ac": 421,
+    "hp": 22750,
+    "aggroRadius": 46,
+    "attacksPerRound": "2",
+    "attackSpeed": "83%",
+    "special": [
+      "Harm Touch",
+      "Summon",
+      "Immune to Flee",
+      "See Invis",
+      "Unstunnable"
+    ],
+    "zones": [
+      "Howling Stones"
+    ],
+    "spawns": [
+      "East Wing"
+    ],
+    "loot": [
+      {
+        "name": "Kylong Gauntlets",
+        "rarity": "Common"
+      },
+      {
+        "name": "Thorny Blackjack",
+        "rarity": "Uncommon"
+      }
+    ]
+  },
+  "prince-selrach": {
+    "id": "prince-selrach",
+    "name": "Prince Selrach Di`zok",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Sarnak",
+    "class": "Warrior",
+    "level": 61,
+    "ac": 519,
+    "hp": 25000,
+    "aggroRadius": 55,
+    "attacksPerRound": "3",
+    "attackSpeed": "81%",
+    "respawn": "2 hours",
+    "special": [
+      "Enrage",
+      "Summons",
+      "Unmezzable Blinding Fear Whirlwind"
+    ],
+    "zones": [
+      "Chardok"
+    ],
+    "spawns": [
+      "(-560, 1360)"
+    ],
+    "loot": [
+      {
+        "name": "Head of a Prince",
+        "rarity": "Always"
+      },
+      {
+        "name": "Incarnadine Boots",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Palladium Axe",
+        "rarity": "Common"
+      },
+      {
+        "name": "Jagged Blade of Mourning",
+        "rarity": "Ultra-Rare"
+      },
+      {
+        "name": "Di'zok Imperial Katana",
+        "rarity": "Ultra-Rare?"
+      },
+      {
+        "name": "Spell: Torpor",
+        "rarity": "Ultra-Rare"
+      },
+      {
+        "name": "Spell: Banishment",
+        "rarity": "Rare"
+      }
+    ]
+  },
+  "overking-bathezid": {
+    "id": "overking-bathezid",
+    "name": "Overking Bathezid",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Sarnak",
+    "class": "Cleric",
+    "level": 65,
+    "ac": 551,
+    "hp": 32000,
+    "aggroRadius": 55,
+    "attacksPerRound": "4",
+    "attackSpeed": "76%",
+    "respawn": "2 hours",
+    "special": [
+      "Blinding Fear Gravity Flux Complete Heal Fiery Death Gate"
+    ],
+    "zones": [
+      "Chardok"
+    ],
+    "spawns": [
+      "(-839, 960)"
+    ],
+    "loot": [
+      {
+        "name": "Incarnadine Breastplate",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Argent Defender",
+        "rarity": "Common"
+      },
+      {
+        "name": "Water Sprinkler of the Forgiven",
+        "rarity": "Common"
+      },
+      {
+        "name": "Note from Prince Selrach",
+        "rarity": "Common"
+      },
+      {
+        "name": "Singed Scroll",
+        "rarity": "Always"
+      },
+      {
+        "name": "Vibrating Gauntlets of Infuse",
+        "rarity": "Ultra-Rare"
+      },
+      {
+        "name": "Vibrating Hammer of Infuse"
+      },
+      {
+        "name": "Argent Protector",
+        "rarity": "Common"
+      },
+      {
+        "name": "Spell: Trucidation",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Spell: Form of the Hunter",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Spell: Greater Vocoration: Air",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Spell: Torpor",
+        "rarity": "Ultra-Rare"
+      },
+      {
+        "name": "Spell: Emissary of Thule",
+        "rarity": "Ultra-Rare"
+      }
+    ]
+  },
+  "queen-velazul": {
+    "id": "queen-velazul",
+    "name": "Queen Velazul Di`zok",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Sarnak",
+    "class": "Shaman",
+    "level": 62,
+    "ac": 527,
+    "hp": 30000,
+    "aggroRadius": 55,
+    "attacksPerRound": "3",
+    "attackSpeed": "80%",
+    "respawn": "2 hours",
+    "special": [
+      "Enrage",
+      "Summon",
+      "Immune to Flee",
+      "Uncharmable",
+      "Unfearable",
+      "Unsnareable",
+      "Unmezzable",
+      "Unstunable",
+      "Spell:Flame Song of Ro AoE"
+    ],
+    "zones": [
+      "Chardok"
+    ],
+    "spawns": [
+      "(-1081, 990)"
+    ],
+    "loot": [
+      {
+        "name": "Ancient Blade",
+        "rarity": "Always",
+        "rate": "100%"
+      },
+      {
+        "name": "Incarnadine Helm",
+        "rarity": "Common",
+        "rate": "25%"
+      },
+      {
+        "name": "Insignia Protector",
+        "rarity": "Rare",
+        "rate": "5%"
+      },
+      {
+        "name": "Shard of Night",
+        "rarity": "Common",
+        "rate": "25%"
+      }
+    ]
+  },
+  "trakanon": {
+    "id": "trakanon",
+    "name": "Trakanon",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Dragon",
+    "class": "Necromancer",
+    "level": 65,
+    "ac": 551,
+    "hp": 32000,
+    "aggroRadius": 70,
+    "attacksPerRound": "4",
+    "attackSpeed": "70%",
+    "respawn": "3 Days (+/- 8 hours)\n+ race_line         = At the zone in",
+    "special": [
+      "Blinding Fear (Unresistable 6-Second Stun + Blind) Deadly Lifetap (1500 HP Lifetap) Poison Breath (1200 DD + 150 HP/Tick DoT) Trakanon's Touch (Banish)"
+    ],
+    "zones": [
+      "Old Sebilis"
+    ],
+    "spawns": [
+      "(-2133, -679)"
+    ],
+    "loot": [
+      {
+        "name": "Mana Robe"
+      },
+      {
+        "name": "Poisoned Mantle"
+      },
+      {
+        "name": "Cloak of Piety"
+      },
+      {
+        "name": "Cobalt Breastplate"
+      },
+      {
+        "name": "Blood Ember Breastplate"
+      },
+      {
+        "name": "Jaundiced Bone Breastplate"
+      },
+      {
+        "name": "Tolan's Darkwood Breastplate"
+      },
+      {
+        "name": "Deepwater Breastplate"
+      },
+      {
+        "name": "Mrylokar's Breastplate"
+      },
+      {
+        "name": "Singing Steel Breastplate"
+      },
+      {
+        "name": "Donal's Chestplate of Mourning"
+      },
+      {
+        "name": "Elder Spiritist's Breastplate"
+      },
+      {
+        "name": "Trakanon's Tooth",
+        "rarity": "Always, if not spawned, 2 to 5"
+      },
+      {
+        "name": "Undead Dragongut Strings",
+        "rarity": "now drops off undead bard-spawned Trakanon"
+      },
+      {
+        "name": "Spell: Acumen"
+      },
+      {
+        "name": "Spell: Aegis of Ro"
+      },
+      {
+        "name": "Spell: Enforced Reverence"
+      },
+      {
+        "name": "Spell: Enlightenment"
+      },
+      {
+        "name": "Spell: Flaming Sword of Xuzl"
+      },
+      {
+        "name": "Spell: Mala"
+      },
+      {
+        "name": "Spell: Pox of Bertoxxulous"
+      },
+      {
+        "name": "Spell: Regrowth of the Grove"
+      },
+      {
+        "name": "Spell: Spirit of Oak"
+      },
+      {
+        "name": "Spell: Tigir's Insects"
+      },
+      {
+        "name": "Spell: Tunare's Request"
+      },
+      {
+        "name": "Spell: Wind of Tishanian"
+      },
+      {
+        "name": "Undead Dragon Sinew"
+      },
+      {
+        "name": "Ton Po's Bo Stick of Understanding",
+        "rarity": "No Longer Drops"
+      },
+      {
+        "name": "Tunic of Wrath"
+      }
+    ]
+  },
+  "myconid-spore-king": {
+    "id": "myconid-spore-king",
+    "name": "myconid spore king",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Fungusman",
+    "class": "Paladin",
+    "level": 56,
+    "ac": 478,
+    "hp": 17750,
+    "aggroRadius": 35,
+    "attacksPerRound": "2",
+    "attackSpeed": "83%",
+    "respawn": "22 minutes",
+    "special": [],
+    "zones": [
+      "Old Sebilis"
+    ],
+    "spawns": [
+      "(-910, 109)"
+    ],
+    "loot": [
+      {
+        "name": "Fungus Covered Scale Tunic",
+        "rarity": "Uncommon"
+      },
+      {
+        "name": "Robe of Living Fungus",
+        "rarity": "Common"
+      },
+      {
+        "name": "Fungi Covered Great Staff",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Chunk of Dense Fungal Padding"
+      },
+      {
+        "name": "Fungus Covered Great Staff"
+      }
+    ]
+  },
+  "crypt-caretaker": {
+    "id": "crypt-caretaker",
+    "name": "crypt caretaker",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Gelatinous Cube",
+    "class": "Warrior",
+    "level": 53,
+    "ac": 454,
+    "hp": 11750,
+    "aggroRadius": 35,
+    "attacksPerRound": "2",
+    "attackSpeed": "84%",
+    "special": [
+      "Summons",
+      "See Invis"
+    ],
+    "zones": [
+      "Old Sebilis"
+    ],
+    "spawns": [
+      "50% @ (-1045, 158), 50% @ (-1248, 135)"
+    ],
+    "loot": [
+      {
+        "name": "Obulus Mantle",
+        "rarity": "Common"
+      },
+      {
+        "name": "Deepwater Helm",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Rod of Annihilation"
+      },
+      {
+        "name": "Spell: Infusion"
+      }
+    ]
+  },
+  "sebilite-guardian": {
+    "id": "sebilite-guardian",
+    "name": "sebilite guardian",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Iksar Golem",
+    "class": "Warrior",
+    "level": 53,
+    "ac": 454,
+    "hp": 11750,
+    "aggroRadius": 35,
+    "attacksPerRound": "2",
+    "attackSpeed": "84%",
+    "respawn": "27 minutes",
+    "special": [],
+    "zones": [
+      "Old Sebilis"
+    ],
+    "spawns": [
+      "(-888, 133)"
+    ],
+    "loot": [
+      {
+        "name": "Larrikan's Mask",
+        "rarity": "Common",
+        "rate": "25%"
+      },
+      {
+        "name": "Lamentation",
+        "rarity": "Uncommon",
+        "rate": "25%"
+      },
+      {
+        "name": "Wind Saber",
+        "rarity": "Uncommon",
+        "rate": "25%"
+      }
+    ]
+  },
+  "sebilite-protector": {
+    "id": "sebilite-protector",
+    "name": "sebilite protector",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Iksar Golem",
+    "class": "Warrior",
+    "level": 60,
+    "ac": 511,
+    "hp": 19000,
+    "aggroRadius": 35,
+    "attacksPerRound": "2",
+    "attackSpeed": "81%",
+    "respawn": "2 hours 45 minutes",
+    "special": [
+      "Uncharmable",
+      "Unfearable",
+      "Unmezzable",
+      "Unstunable"
+    ],
+    "zones": [
+      "Old Sebilis"
+    ],
+    "spawns": [
+      "33% @ (-2085, -624)"
+    ],
+    "loot": [
+      {
+        "name": "Hardened Clay Bracelet",
+        "rarity": "Common"
+      },
+      {
+        "name": "Poison Wind Censer",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Staff of Battle",
+        "rarity": "Ultra-Rare"
+      },
+      {
+        "name": "Spell: Greater Vocaration: Air",
+        "rarity": "Ultra Rare"
+      },
+      {
+        "name": "Spell: Legacy of Thorn",
+        "rarity": "Ultra Rare"
+      },
+      {
+        "name": "Spell: Mala",
+        "rarity": "Ultra Rare"
+      },
+      {
+        "name": "Spell: Sunstrike",
+        "rarity": "Ultra Rare"
+      },
+      {
+        "name": "Spell: Torpor",
+        "rarity": "Ultra Rare"
+      },
+      {
+        "name": "Spell: Emissary of Thule",
+        "rarity": "Ultra Rare"
+      }
+    ]
+  },
+  "venril-sathir": {
+    "id": "venril-sathir",
+    "name": "Venril Sathir",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Doppleganger",
+    "class": "Warrior / Necromancer",
+    "level": 65,
+    "ac": 414,
+    "hp": 45000,
+    "aggroRadius": 55,
+    "attacksPerRound": "2",
+    "attackSpeed": "83%",
+    "respawn": "N/A",
+    "special": [
+      "Deadly Lifetap",
+      "Summon",
+      "Immune to Flee",
+      "Uncharmable",
+      "Unfearable",
+      "Unsnareable",
+      "Unmezzable",
+      "See Invisible Casts: Greater Immobilize Insidious Retrogression Plague Soul Orb (Spell) Night Fire Deadly Lifetap"
+    ],
+    "zones": [
+      "Veeshan's Peak"
+    ],
+    "spawns": [
+      "(320, -682, 470)"
+    ],
+    "loot": [
+      {
+        "name": "Cobalt Greaves",
+        "rarity": "Rare",
+        "rate": "8%"
+      },
+      {
+        "name": "Blood Ember Greaves",
+        "rarity": "Rare",
+        "rate": "8%"
+      },
+      {
+        "name": "Jaundiced Bone Greaves",
+        "rarity": "Rare",
+        "rate": "8%"
+      },
+      {
+        "name": "Tolan's Darkwood Greaves",
+        "rarity": "Rare",
+        "rate": "8%"
+      },
+      {
+        "name": "Deepwater Greaves",
+        "rarity": "Rare",
+        "rate": "8%"
+      },
+      {
+        "name": "Mrylokar's Greaves",
+        "rarity": "Rare",
+        "rate": "8%"
+      },
+      {
+        "name": "Singing Steel Greaves",
+        "rarity": "Rare",
+        "rate": "8%"
+      },
+      {
+        "name": "Donal's Leggings of Mourning",
+        "rarity": "Rare",
+        "rate": "8%"
+      },
+      {
+        "name": "Elder Spiritist's Greaves",
+        "rarity": "Rare",
+        "rate": "9%"
+      },
+      {
+        "name": "Ancient Shissar Gauntlet",
+        "rarity": "Rare",
+        "rate": "9%"
+      },
+      {
+        "name": "Diamond Encrusted Staff",
+        "rarity": "Rare",
+        "rate": "14%"
+      },
+      {
+        "name": "Nightshade Scented Staff",
+        "rarity": "Rare",
+        "rate": "14%"
+      },
+      {
+        "name": "Shissar Nullifier Staff",
+        "rarity": "Rare",
+        "rate": "14%"
+      },
+      {
+        "name": "Shissar Guardian Staff",
+        "rarity": "Rare",
+        "rate": "14%"
+      },
+      {
+        "name": "Waters of Impenetrable Aura",
+        "rarity": "Rare",
+        "rate": "14%"
+      },
+      {
+        "name": "Lycanthropic Staff",
+        "rarity": "Rare",
+        "rate": "14%"
+      },
+      {
+        "name": "Gnarled Staff",
+        "rarity": "Rare",
+        "rate": "16%"
+      },
+      {
+        "name": "Pulsing Green Stone",
+        "rarity": "Always, x2"
+      },
+      {
+        "name": "A Failed Phylactery"
+      }
+    ]
+  },
+  "venrils-left-hand": {
+    "id": "venrils-left-hand",
+    "name": "Venril`s Left Hand",
+    "era": [
+      "Kunark"
+    ],
+    "level": 65,
+    "zones": [
+      "Veeshan's Peak"
+    ],
+    "spawns": [
+      "(233, 179)"
+    ],
+    "loot": [
+      {
+        "name": "Greater Vocaration: Air"
+      },
+      {
+        "name": "Mask of the Hunter"
+      },
+      {
+        "name": "Pox of Bertoxxulous"
+      },
+      {
+        "name": "Wind of Tashanian"
+      },
+      {
+        "name": "Staff of Cancellation"
+      },
+      {
+        "name": "Staff of Null"
+      },
+      {
+        "name": "Envenomed Runeblade"
+      },
+      {
+        "name": "Left Eye of Xygoz"
+      },
+      {
+        "name": "Malevolent Runeblade"
+      },
+      {
+        "name": "Razor Fang of Xygoz"
+      },
+      {
+        "name": "Razor Sharp Short Sword"
+      }
+    ]
+  },
+  "phara-dar": {
+    "id": "phara-dar",
+    "name": "Phara Dar",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Lava Dragon",
+    "class": "Cleric",
+    "level": 65,
+    "ac": 559,
+    "hp": 59000,
+    "aggroRadius": 55,
+    "attacksPerRound": "4",
+    "attackSpeed": "57%",
+    "respawn": "N/A",
+    "special": [
+      "Summon",
+      "Uncharmable",
+      "Unfearable",
+      "Unmezzable",
+      "See Invisible Casts: Greater Immobilize Stun Breath Judgment"
+    ],
+    "zones": [
+      "Veeshan's Peak"
+    ],
+    "spawns": [
+      "(1207, 1236)"
+    ],
+    "loot": [
+      {
+        "name": "Shroud of Veeshan",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Claw of Phara Dar",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Robe of the Azure Sky",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Shield of Elders",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Katana of Flowing Water",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Yunnb's Earring",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Crown of Rile",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Sword of Rile",
+        "rarity": "Rare"
+      }
+    ]
+  },
+  "hoshkar": {
+    "id": "hoshkar",
+    "name": "Hoshkar",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Dragon",
+    "class": "Shaman",
+    "level": 65,
+    "ac": 559,
+    "hp": 70000,
+    "aggroRadius": 50,
+    "attacksPerRound": "3-4",
+    "attackSpeed": "83% (?)",
+    "respawn": "N/A",
+    "special": [
+      "Summon",
+      "Uncharmable",
+      "Unfearable",
+      "Unmezzable",
+      "See Invisible Casts: Pox of Bertoxxulous Diseased Cloud Sebilite Pox Gate MR 80 CR 80 DR 80 FR 80 PR 80"
+    ],
+    "zones": [
+      "Veeshan's Peak"
+    ],
+    "spawns": [
+      "(1432, -196, 444)"
+    ],
+    "loot": [
+      {
+        "name": "Blade of Falling Stars",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Fatesealer",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Grey Suede Boots",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Shissar Apothic Staff",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Shissar Elementalist's Staff",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Shissar Elementalist`s Cane",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Shissar Protection Staff",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Sword of the Shissar",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Veldrak's Shortblade",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Veridix's Shortsword",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Feverblade - Bane of the Shissar",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Green Dragon Scales",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Robe of Burning Rage",
+        "rarity": "Rare"
+      }
+    ]
+  },
+  "nexona": {
+    "id": "nexona",
+    "name": "Nexona",
+    "era": [
+      "Kunark"
+    ],
+    "race": "Dragon",
+    "class": "Shadow Knight",
+    "level": 65,
+    "ac": 551,
+    "hp": 53000,
+    "aggroRadius": 55,
+    "attacksPerRound": "2",
+    "attackSpeed": "(83%?)",
+    "respawn": "N/A",
+    "special": [
+      "Summon",
+      "Uncharmable",
+      "Unfearable",
+      "Unmezzable",
+      "See Invisible Casts: Stream of Acid Blood of Hate Ignite Blood Shrieking Howl Shadow Vortex Life Leech Bond of Death"
+    ],
+    "zones": [
+      "Veeshan's Peak"
+    ],
+    "spawns": [
+      "(1170, -561)"
+    ],
+    "loot": [
+      {
+        "name": "Bo Staff of Trorsmang",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Howling Cutlass",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Nightfall",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Pulsating Gem",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Robe of Adversity",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Sprinkler of Suffering",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Star of the Guardian",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Ykeshan Broad Axe",
+        "rarity": "Rare"
+      },
+      {
+        "name": "Blackstone Maul",
+        "rarity": "Rare"
+      }
+    ]
+  },
+  "corrupted-kedgespawn": {
+    "id": "corrupted-kedgespawn",
+    "name": "Corrupted Kedgespawn",
+    "era": [
+      "Classic"
+    ],
+    "level": 55,
+    "respawn": "12 minutes",
+    "zones": [
+      "Lake Nerius"
+    ],
+    "spawns": [
+      "2640, 1226, -120"
+    ],
+    "loot": [
+      {
+        "name": "Ancient Signet Ring of House Everling"
+      },
+      {
+        "name": "Angler's Finery"
+      }
+    ]
+  },
+  "the-head-librarian": {
+    "id": "the-head-librarian",
+    "name": "The Head Librarian",
+    "era": [
+      "Classic"
+    ],
+    "race": "Ghost",
+    "class": "Warrior",
+    "level": 55,
+    "zones": [
+      "Nektropos Castle"
+    ],
+    "spawns": [
+      "(-83, -201, 17)"
+    ],
+    "loot": [
+      {
+        "name": "Unbroken Golem Core"
+      },
+      {
+        "name": "Dark Ironbound Tome"
+      },
+      {
+        "name": "The Unbreakable Word"
+      }
+    ]
+  },
+  "the-juggernaught": {
+    "id": "the-juggernaught",
+    "name": "The_Juggernaught",
+    "era": [
+      "Classic"
+    ],
+    "race": "Golem",
+    "class": "Warrior",
+    "level": 62,
+    "zones": [
+      "Nektropos Castle"
+    ],
+    "spawns": [
+      "(-331, 310, -112)"
+    ],
+    "loot": [
+      {
+        "name": "Scars of the Indominable"
+      },
+      {
+        "name": "Unstoppable Girdle"
+      }
+    ]
+  },
+  "lord-rikantus-everling": {
+    "id": "lord-rikantus-everling",
+    "name": "Lord_Rikantus_Everling",
+    "era": [
+      "Classic"
+    ],
+    "race": "Dark Elf",
+    "class": "Necromancer",
+    "level": 65,
+    "respawn": "~15 minutes",
+    "special": [
+      "Casts: Greater Immobilize Insidious Retrogression Torbas' Venom Blast Pyrocruor Plague Soul Orb (Spell) Devouring Darkness Shadow Vortex Gangrenous Touch of Zum`uul Funeral Pyre of Kelador Night Fire Shield of the Magi Manaskin"
+    ],
+    "zones": [
+      "Nektropos Castle"
+    ],
+    "spawns": [
+      "(-382, 181, -112)"
+    ],
+    "loot": [
+      {
+        "name": "Signet Ring of Lord Everling"
+      },
+      {
+        "name": "Idol of Forsaken Ideals"
+      },
+      {
+        "name": "Blood's Unity"
+      },
+      {
+        "name": "Warstaff of Hope's Demise"
+      },
+      {
+        "name": "Robe of the Betrayed"
       }
     ]
   }

@@ -80,6 +80,25 @@ export const RACES: Race[] = [
     ]
   },
   {
+    id: 'half-dark-elf',
+    name: 'Half Dark Elf',
+    alignment: 'neutral',
+    startingCity: 'Nektropos Undercrofts',
+    startingZoneId: 'nektropos-undercrofts',
+    traits: [
+      'Hide & Sneak',
+      'Ultravision',
+      'Cursed Heritage: +10% lifetaps & runes, -20% base regen outdoors by day',
+      'Life Tracking (about double NPC map-sense radius)'
+    ],
+    description:
+      'The Ayr’Haeth, a hidden people of human and Teir’Dal blood, living in the old wine cellar under Nektropos Castle off Lake Nerius. The worst wisdom of any race but strong intelligence, and Cursed Heritage rewards lifetaps and runes. Locked until you finish the Lake Nerius unlock chain (Something Fishy through Unfortunate News).',
+    allowedPrimaryClasses: [
+      'bard', 'berserker', 'enchanter', 'necromancer',
+      'ranger', 'rogue', 'shadow-knight'
+    ]
+  },
+  {
     id: 'half-elf',
     name: 'Half Elf',
     alignment: 'neutral',

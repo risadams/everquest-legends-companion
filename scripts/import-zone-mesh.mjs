@@ -3,7 +3,8 @@
 // the wireframe atlas map. Each zone's <file>.s3d is a PFS archive containing a WLD with
 // the zone mesh in 0x36 (Mesh) fragments; we combine them into one indexed triangle mesh.
 //
-//   node scripts/import-zone-mesh.mjs <path-to-EverQuest-Legends-dir>
+//   node scripts/import-zone-mesh.mjs [<path-to-EverQuest-Legends-dir>] [--only id1,id2]
+//   Zones whose geometry ships only as .eqg (e.g. the Nektropos zones) are skipped.
 //
 // Output per zone: { variants: [{ label, b:[minx,miny,minz,maxx,maxy,maxz], pos:[...], idx:[...] }] }
 // Coordinates are EQ world units (x,y,z with z up). Not precached (public/, .json glob-excluded).
@@ -13,9 +14,11 @@ import { inflateSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MAPPING } from './zone-mapping.mjs';
+import { MAPPING, onlyZones, positionalArgs } from './zone-mapping.mjs';
 
-const GAME = process.argv[2] || 'D:/EverQuest Legends';
+const ARGV = process.argv.slice(2);
+const GAME = positionalArgs(ARGV)[0] || 'C:/EverQuest Legends';
+const ONLY = onlyZones(ARGV);
 if (!existsSync(GAME)) {
   console.error(`Game dir not found: ${GAME}`);
   process.exit(1);
@@ -277,6 +280,7 @@ function buildVariant(files, wldName) {
 let written = 0, totalBytes = 0;
 const missing = [];
 for (const [zoneId, variants] of Object.entries(MAPPING)) {
+  if (ONLY && !ONLY.has(zoneId)) continue;
   const out = [];
   for (const v of variants) {
     const s3d = join(GAME, `${v.file}.s3d`);

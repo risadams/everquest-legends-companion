@@ -1,4 +1,5 @@
 import type { Zone } from '../types';
+import { MAX_LEVEL } from '../meta';
 
 export const ANTONICA_ZONES: Zone[] = [
   // ── Cities ─────────────────────────────────────────────────
@@ -423,7 +424,7 @@ export const ANTONICA_ZONES: Zone[] = [
     type: 'outdoor',
     levelMin: 1,
     levelMax: 10,
-    connections: ['neriak', 'east-commonlands', 'lavastorm'],
+    connections: ['neriak', 'east-commonlands', 'lavastorm', 'lake-nerius'],
     hotspots: [
       { name: 'Newbie riverbanks', levels: '1-6' },
       { name: 'Shadow men & guards path', levels: '6-12' }
@@ -439,13 +440,13 @@ export const ANTONICA_ZONES: Zone[] = [
     type: 'outdoor',
     levelMin: 15,
     levelMax: 25,
-    connections: ['nektulos', 'soluseks-eye', 'nagafens-lair', 'najena'],
+    connections: ['nektulos', 'soluseks-eye', 'nagafens-lair', 'najena', 'temple-of-solusek-ro'],
     hotspots: [
       { name: 'Lava basilisk fields', levels: '15-22' },
       { name: 'Fire goblin slopes', levels: '18-25' }
     ],
     dangers: ['Lava is instantly lethal — watch your footing'],
-    notes: 'Volcanic wastes hiding the entrances to Najena and the Solusek dungeons.',
+    notes: 'Volcanic wastes hiding the entrances to Najena, the Solusek dungeons and the Temple of Solusek Ro.',
     mapX: 62, mapY: 20
   },
   {
@@ -469,7 +470,7 @@ export const ANTONICA_ZONES: Zone[] = [
     name: 'Solusek’s Eye (Sol A)',
     continent: 'antonica',
     type: 'dungeon',
-    levelMin: 20,
+    levelMin: 19,
     levelMax: 35,
     connections: ['lavastorm', 'nagafens-lair'],
     hotspots: [
@@ -477,7 +478,8 @@ export const ANTONICA_ZONES: Zone[] = [
       { name: 'Gnome works & deep halls', levels: '25-35' }
     ],
     dangers: ['Lava channels throughout', 'Long, mazelike — easy to get lost'],
-    notes: 'Sprawling volcanic tunnels of fire goblins above Nagafen’s domain.',
+    notes:
+      'Sprawling volcanic tunnels of fire goblins above Nagafen’s domain. EQL (Aug 25 revamp): rare creatures are guaranteed spawns with no placeholders, and more of the familiar named count as rares for mote drops.',
     mapX: 66, mapY: 15
   },
   {
@@ -496,6 +498,88 @@ export const ANTONICA_ZONES: Zone[] = [
     dangers: ['Lord Nagafen — the definitive classic raid dragon', 'Fire giants patrol wide loops'],
     notes: 'The deep halls beneath Solusek’s Eye, ruled by the great red dragon.',
     mapX: 71, mapY: 19
+  },
+  {
+    id: 'temple-of-solusek-ro',
+    name: 'Temple of Solusek Ro',
+    continent: 'antonica',
+    type: 'city',
+    levelMin: 1,
+    levelMax: MAX_LEVEL,
+    connections: ['lavastorm'],
+    hotspots: [
+      { name: 'Class armor quest-givers', levels: 'any', note: 'Armor of the Priest, Lambent, Armor of Ro, Darkforge, Incandescent, Shadowbound' },
+      { name: 'Caster item quests', levels: 'any', note: 'Robe of the Elements, Darkwood Staff, Harvester and more' },
+      { name: 'Ostorm', levels: 'any', note: 'Resets your spell specialization' }
+    ],
+    dangers: ['Hailing Tazgar the efreeti costs faction with the whole temple'],
+    notes:
+      'Solusek Ro’s temple off the Lavastorm Mountains — no hunting, just questgivers of every class and race. Its residents are around level 35-55.',
+    mapX: 56, mapY: 14
+  },
+  // ── Lake Nerius & House Everling ──────────────────────────
+  {
+    // Legends-original area, opened with the Nektropos Castle update (2026-10-22)
+    id: 'lake-nerius',
+    name: 'Lake Nerius',
+    continent: 'antonica',
+    type: 'outdoor',
+    levelMin: 1,
+    levelMax: 10,
+    connections: ['nektulos', 'nektropos-castle', 'nektropos-undercrofts'],
+    hotspots: [
+      { name: 'Lakeshore spiders, snakes & skeletons', levels: '1-10', note: 'Half Dark Elf starting grounds' },
+      { name: 'Greater skeletons, ghost gills & the Direbear', levels: '7-20' },
+      { name: 'Trading Center & central huts', levels: 'any', note: 'Retainer Ozval starts Hate, Betrayal, and Trust; Vlad Sterovich wants potion ingredients' },
+      { name: 'Corrupted Kedgespawn (northwest lake)', levels: '55', note: 'Drops the Ancient Signet Ring of House Everling' }
+    ],
+    dangers: ['The Kedgespawn in the deep northwest water is a level 55 monster in a newbie zone'],
+    notes:
+      'Overgrown lakeland west of Nektulos Forest, below Nektropos Castle. The Half Dark Elf unlock quests (Something Fishy, Alchemical Solution, What’s going on here, Call for Aid, Unfortunate News) run through here.',
+    mapX: 67, mapY: 39
+  },
+  {
+    id: 'nektropos-castle',
+    name: 'Nektropos Castle',
+    continent: 'antonica',
+    type: 'dungeon',
+    levelMin: 45,
+    levelMax: 55,
+    connections: ['lake-nerius', 'nektropos-undercrofts'],
+    hotspots: [
+      { name: 'Ground floor: reanimated servants & scholars', levels: '45-50' },
+      { name: 'Upper floors & towers', levels: '50-55', note: 'Opened by The Tragic Tale of House Everling' },
+      { name: 'The Head Librarian · The Juggernaught', levels: '55-62' },
+      { name: 'Lord Rikantus Everling', levels: '65', note: 'Final boss of The Betrayer' }
+    ],
+    dangers: [
+      'The gates stay locked until you finish Hate, Betrayal, and Trust (it sends you to the Plane of Hate)',
+      'Undead see normal invisibility; living residents see invisibility vs undead; some rares see both',
+      'Locked doors throughout — keys come from the castle quest line'
+    ],
+    notes:
+      'Lord Rikantus Everling’s estate, about 500 years before its EverQuest II ruin, as the house slides into madness and necromancy. A quest-driven dungeon crawl: Hate, Betrayal, and Trust opens the gates, then The Tragic Tale of House Everling and The Betrayer open the rest.',
+    mapX: 71, mapY: 34
+  },
+  {
+    id: 'nektropos-undercrofts',
+    name: 'Nektropos Undercrofts',
+    continent: 'antonica',
+    type: 'city',
+    levelMin: 1,
+    levelMax: 5,
+    cityAlignment: 'neutral',
+    connections: ['lake-nerius', 'nektropos-castle'],
+    hotspots: [
+      {
+        name: 'Ayr’Haeth guild halls',
+        levels: '1-5',
+        note: 'Bard, berserker, enchanter, necromancer, ranger, rogue and shadow knight guildmasters'
+      }
+    ],
+    notes:
+      'The hidden Half Dark Elf community of the Ayr’Haeth, living in the vaults beneath Nektropos Castle. Half Dark Elves start here; the way out climbs to Lake Nerius.',
+    mapX: 71, mapY: 43
   },
   // ── The Ro deserts ────────────────────────────────────────
   {
@@ -547,13 +631,14 @@ export const ANTONICA_ZONES: Zone[] = [
     type: 'outdoor',
     levelMin: 8,
     levelMax: 18,
-    connections: ['north-ro', 'south-ro'],
+    connections: ['north-ro', 'south-ro', 'timorous-deep'],
     hotspots: [
       { name: 'Crocodile shores', levels: '8-14', note: 'The classic mid-teens camp' },
       { name: 'Deepwater goblins & specters', levels: '12-18' }
     ],
     dangers: ['Sand giants patrol the dunes', 'Specter isle is deadlier than it looks'],
-    notes: 'Lush wetland in the desert’s heart — perpetual hunting party central.',
+    notes:
+      'Lush wetland in the desert’s heart — perpetual hunting party central. EQL: a translocator on the docks sends you to Timorous Deep, the way to Kunark.',
     mapX: 57, mapY: 69
   },
   {
@@ -695,7 +780,7 @@ export const ANTONICA_ZONES: Zone[] = [
     continent: 'antonica',
     type: 'outdoor',
     levelMin: 1,
-    levelMax: 50,
+    levelMax: MAX_LEVEL,
     connections: ['lake-rathetear'],
     excludeFromAdvisor: true,
     hotspots: [{ name: 'Dueling grounds', levels: 'any', note: 'Consensual PvP arena' }],

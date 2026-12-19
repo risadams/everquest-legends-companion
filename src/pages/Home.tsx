@@ -4,6 +4,7 @@ import { RACE_BY_ID } from '../data/races';
 import { CLASS_BY_ID } from '../data/classes';
 import { recommendZones, nextMilestones } from '../lib/advisor';
 import { bandForLevel } from '../data/progression';
+import { MAX_LEVEL } from '../data/meta';
 import { FitBadge } from '../components/ZoneCard';
 import { ClassPortrait } from '../components/ClassPortrait';
 import BrandMark from '../components/BrandMark';
@@ -27,7 +28,7 @@ const SECTIONS: { label: string; cards: NavCard[] }[] = [
         icon: '🗺',
         title: 'Atlas',
         blurb:
-          'Every launch zone across Antonica, Faydwer, Odus, and the Planes — level ranges, hunting camps, dangers, and connection maps.'
+          'Every zone across Antonica, Faydwer, Odus, Kunark, and the Planes — level ranges, hunting camps, dangers, and connection maps.'
       },
       {
         to: '/bestiary',
@@ -67,7 +68,7 @@ const SECTIONS: { label: string; cards: NavCard[] }[] = [
         icon: '⚔',
         title: 'Races & Classes',
         blurb:
-          '15 races, 16 classes, and the 3-class system — with a combo explorer to pressure-test your trio before you commit.'
+          '16 races, 16 classes, and the 3-class system — with a combo explorer to pressure-test your trio before you commit.'
       },
       {
         to: '/spells',
@@ -100,7 +101,7 @@ const SECTIONS: { label: string; cards: NavCard[] }[] = [
         icon: '📜',
         title: 'Progression Guide',
         blurb:
-          'A band-by-band roadmap from level 1 to the planar endgame at 50 — milestones, role tips, and where to hunt at every stage.'
+          `A band-by-band roadmap from level 1 through the Planes to the Kunark endgame at ${MAX_LEVEL} — milestones, role tips, and where to hunt at every stage.`
       },
       {
         to: '/tradeskills',
@@ -114,7 +115,7 @@ const SECTIONS: { label: string; cards: NavCard[] }[] = [
         icon: '📖',
         title: 'Systems Handbook',
         blurb:
-          'AAs from level 1, Exaltation gear customization, deities, and loadouts — the systems the manual never shipped for.'
+          'AAs, Exaltations, Reincarnation, the Auction House, +11 merging, Collections, Dungeon Crawls, and more — the systems the manual never shipped for.'
       },
       {
         to: '/lore',

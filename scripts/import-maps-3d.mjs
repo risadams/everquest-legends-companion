@@ -3,7 +3,13 @@
 // discards. Rendered by src/components/ZoneMap3D.tsx as an orbitable WebGL wireframe,
 // in sync with the flat map (same zones, variants, colors, and labeled points).
 //
-//   node scripts/import-maps-3d.mjs <path-to-extracted-brewall-folder>
+//   node scripts/import-maps-3d.mjs <maps-folder> [--only id1,id2]
+//
+// <maps-folder> is either a Brewall pack (e.g. the client's maps/brewall — compact, the
+// source of the original 67 zones) or the client's own maps/ (denser but EQL-accurate;
+// used where Brewall describes Live/classic content EQL doesn't have, and for
+// Legends-only zones Brewall never drew). Brewall labels for travel that only exists on
+// Live (Plane of Knowledge books, soulbinders, Live translocator NPCs) are dropped.
 //
 // Output per zone: { variants: [{ b:[minX,minY,minZ,maxX,maxY,maxZ], colors:[[r,g,b]],
 //   paths:[{c, pts:[x,y,z,...]}], points:[{x,y,z,c:[r,g,b],s,t}] }] }
@@ -13,11 +19,15 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MAPPING } from './zone-mapping.mjs';
+import { MAPPING, onlyZones, positionalArgs } from './zone-mapping.mjs';
 
-const SRC = process.argv[2];
+const ARGV = process.argv.slice(2);
+const SRC = positionalArgs(ARGV)[0];
+const ONLY = onlyZones(ARGV);
+const IS_BREWALL = /brewall/i.test(SRC ?? '');
+const LIVE_ONLY = /plane of knowledge|soulbinder|translocator/i;
 if (!SRC || !existsSync(SRC)) {
-  console.error('Usage: node scripts/import-maps-3d.mjs <brewall-folder>');
+  console.error('Usage: node scripts/import-maps-3d.mjs <maps-folder> [--only id1,id2]');
   process.exit(1);
 }
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'maps3d');
@@ -154,6 +164,7 @@ let written = 0;
 let total = 0;
 const missing = [];
 for (const [zoneId, variants] of Object.entries(MAPPING)) {
+  if (ONLY && !ONLY.has(zoneId)) continue;
   const outVariants = [];
   for (const v of variants) {
     if (!existsSync(join(SRC, `${v.file}.txt`))) {
@@ -183,6 +194,7 @@ for (const [zoneId, variants] of Object.entries(MAPPING)) {
     const seen = new Set();
     const points = [];
     for (const p of keptRawPoints) {
+      if (IS_BREWALL && LIVE_ONLY.test(p.label.replace(/_/g, ' '))) continue;
       const key = `${R(p.x)},${R(p.y)},${R(p.z)},${p.label}`;
       if (seen.has(key)) continue;
       seen.add(key);

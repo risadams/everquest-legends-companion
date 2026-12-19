@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { CLASSES, CLASS_BY_ID, ARCHETYPE_LABELS } from '../data/classes';
 import { useCharacters } from '../context/CharacterContext';
 import type { Archetype } from '../data/types';
+import { MAX_LEVEL } from '../data/meta';
 
 const ARCHETYPES: Archetype[] = ['melee', 'priest', 'caster', 'hybrid'];
 
@@ -29,7 +30,7 @@ export default function ClassIndex() {
               <Link to={`/classes/${id}`}>{CLASS_BY_ID[id]?.name ?? id}</Link>
             </span>
           ))}{' '}
-          — spell lists open pre-filtered to level {Math.min(50, active.level + 4)}.
+          — spell lists open pre-filtered to level {Math.min(MAX_LEVEL, active.level + 4)}.
         </div>
       )}
 

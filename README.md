@@ -1,6 +1,6 @@
 # EQL Companion
 
-An unofficial fan-made companion app for **[EverQuest Legends](https://everquestlegends.com/)** — the reimagined classic Norrath from Daybreak and Game Jawn, live since July 28, 2026.
+An unofficial fan-made companion app for **[EverQuest Legends](https://everquestlegends.com/)** — the reimagined classic Norrath from Daybreak and Game Jawn, live since July 28, 2026, with the Rulers of Kunark expansion since December 8, 2026.
 
 Set up your character (race, class trio, level) once, and every page personalizes itself: where to hunt, what to kill, which quests pay, and the exact hotbuttons to build before you pull.
 
@@ -10,19 +10,19 @@ Set up your character (race, class trio, level) once, and every page personalize
 
 ## Features
 
-- **🗺 Atlas** — all 68 launch zones across Antonica, Faydwer, Odus, and the Planes with level ranges, hunting camps, dangers, and connection graphs. Zone maps render real geometry straight from the EverQuest Legends client's own map files as **aged parchment charts** — sepia ink, paper grain, compass rose, and title cartouche in the spirit of the classic [EQ Atlas](https://eqatlas.ca/atlas.html) — with pan/zoom, POI label filtering, multi-district city maps, and clickable zone-line exits.
-- **⚔ Races & Classes** — 15 races, 16 classes, and a combo explorer that grades any trio of EQL's 3-class system for role coverage (tank / healer / CC / pull / pets). Every class links to a **detail page with its full spell/song list** (~1,500 spells harvested from the EQL Wiki — auto-granted vs. vendor vs. drop/quest sources), **skill tables** (trained vs. auto, caps through and past 50), and **complete AA tables** (class, archetype, general, and special).
-- **🐉 Bestiary** — 117 curated named monsters, raid targets, and famous camps with levels, locations, and the loot that made them legends.
-- **✉ Quest Guide** — repeatable XP turn-ins and iconic item quests, gated by level, race alignment (trolls need not apply to Qeynos), and class.
+- **🗺 Atlas** — all 97 zones across Antonica, Faydwer, Odus, Kunark, and the Planes (the launch world, Nektropos, and Rulers of Kunark) with level ranges, hunting camps, dangers, and connection graphs. Zone maps render real geometry straight from the EverQuest Legends client's own map files as **aged parchment charts** — sepia ink, paper grain, compass rose, and title cartouche in the spirit of the classic [EQ Atlas](https://eqatlas.ca/atlas.html) — with pan/zoom, POI label filtering, multi-district city maps, and clickable zone-line exits.
+- **⚔ Races & Classes** — 16 races, 16 classes, and a combo explorer that grades any trio of EQL's 3-class system for role coverage (tank / healer / CC / pull / pets). Every class links to a **detail page with its full spell/song list** (~1,900 spells through the Kunark era harvested from the EQL Wiki — auto-granted vs. vendor vs. drop/quest sources), **skill tables** (trained vs. auto, caps through 50 and to the level-55 cap), and **complete AA tables** (class, archetype, general, and special).
+- **🐉 Bestiary** — 174 curated named monsters (Kunark and Nektropos included), raid targets, and famous camps with levels, locations, and the loot that made them legends.
+- **✉ Quest Guide** — repeatable XP turn-ins, iconic item quests, all 16 Kunark class epics, and the Half Dark Elf unlock chain, gated by level, race alignment (trolls need not apply to Qeynos), and class.
 - **⌨ Macro Guide** — 41 classic social macros, including one-button cross-class rotations only possible with multiclassing (shaman slow → shadow knight lifetap, one hotkey).
-- **🛡 Stances & Invocations** — all 9 melee stances and 9 magic invocations (EQL's replacement for disciplines), filtered to your trio with the multiclass scaling formulas computed for your combo.
-- **🌀 Travel Guide** — the complete port network (druid rings/circles, wizard gates/portals, evacs, planar ports) plus the new Rituals system, color-coded by what your combo can cast at its current level.
-- **📖 Systems Handbook** — AAs from level 1, Exaltation gear customization, tradeskill rules and formulas, instances & picks, deities, and loadout gear sets.
-- **⚖ Faction Guide** — 20 significant classic-era factions with home zones, raise methods, rivalries, and banker gotchas, personalized to your race (home turf vs. KOS risk) — plus EQL's faction-achievement and race-unlock changes.
-- **🕯 Lore & History** — the five ages of Norrath as a timeline, all 16 gods with domains and followers (linked to their visitable planes), 13 figures of note behind the zones, and a personalized "your place in the world" origin for your race.
-- **📜 Progression Guide** — a band-by-band roadmap from the newbie yard to the planar endgame at 50.
+- **🛡 Stances & Invocations** — all 10 melee stances, 11 magic invocations, and the new Kunark Artes (EQL's replacement for disciplines), filtered to your trio with the multiclass scaling formulas computed for your combo.
+- **🌀 Travel Guide** — the complete port network (druid rings/circles, wizard gates/portals, evacs, planar ports), the translocators into Kunark, plus the new Rituals system, color-coded by what your combo can cast at its current level.
+- **📖 Systems Handbook** — AAs from level 1, Exaltation gear customization, tradeskill rules and formulas, instances & picks, deities, loadout gear sets, and the Kunark systems (Reincarnation, Auction House, +11, Collections, Aliases, Artes, Dungeon Crawls).
+- **⚖ Faction Guide** — 31 significant factions (classic, Kunark, and Nektropos) with home zones, raise methods, rivalries, and banker gotchas, personalized to your race (home turf vs. KOS risk) — plus EQL's faction-achievement and race-unlock changes.
+- **🕯 Lore & History** — the five ages of Norrath as a timeline, all 16 gods with domains and followers (linked to their visitable planes), 24 figures of note behind the zones, and a personalized "your place in the world" origin for your race.
+- **📜 Progression Guide** — a band-by-band roadmap from the newbie yard through the planar endgame and on to Kunark's cap at 55.
 - **🧭 Personal Advisor** — ranked hunting zones (level fit + walking distance from your home city + build durability + faction warnings), build analysis, quests worth doing now, named mobs in reach, and next milestones.
-- **Installable PWA** — works offline, full map data included (~5.5 MB), multiple characters stored locally in your browser.
+- **Installable PWA** — works offline, full map data included (~9 MB), multiple characters stored locally in your browser.
 
 ![Personalized advisor](docs/screenshot-advisor.png)
 
@@ -31,7 +31,7 @@ Set up your character (race, class trio, level) once, and every page personalize
 ```bash
 npm install
 npm run dev        # dev server with hot reload
-npm test           # vitest — data integrity + advisor logic (118 tests)
+npm test           # vitest — data integrity + advisor logic (134 tests)
 npm run build      # type-check + production build to dist/
 npm run preview    # serve the production build
 ```

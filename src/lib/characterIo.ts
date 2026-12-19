@@ -5,6 +5,7 @@ import { DEITY_BY_ID } from '../data/lore';
 import { TRADESKILL_BY_ID } from '../data/tradeskills';
 import { SLOT_LABELS } from '../data/gear';
 import { newCharacterId } from './storage';
+import { MAX_LEVEL } from '../data/meta';
 
 /** Envelope written by "Export" so imports can be recognized and versioned. */
 export interface CharacterExportFile {
@@ -96,7 +97,7 @@ function parseOne(raw: unknown, index: number): { ok: CharacterProfile } | { err
     };
   }
 
-  const level = Math.max(1, Math.min(50, Math.floor(Number(r.level)) || 1));
+  const level = Math.max(1, Math.min(MAX_LEVEL, Math.floor(Number(r.level)) || 1));
   const aaPoints = Math.max(0, Math.min(999, Math.floor(Number(r.aaPoints)) || 0));
   const backstory =
     typeof r.backstory === 'string' && r.backstory.trim() ? r.backstory.trim() : undefined;

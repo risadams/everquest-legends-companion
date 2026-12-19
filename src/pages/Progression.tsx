@@ -3,6 +3,7 @@ import { useCharacters } from '../context/CharacterContext';
 import { CLASS_BY_ID } from '../data/classes';
 import { Link } from 'react-router-dom';
 import { ZONES } from '../data/zones';
+import { MAX_LEVEL } from '../data/meta';
 
 function zonesForBand(min: number, max: number) {
   return ZONES.filter(
@@ -18,9 +19,9 @@ export default function Progression() {
 
   return (
     <div>
-      <h1>Progression Guide: 1 to 50</h1>
+      <h1>Progression Guide: 1 to {MAX_LEVEL}</h1>
       <p className="muted">
-        A level-by-level roadmap from your first newbie yard to the Planes.
+        A level-by-level roadmap from your first newbie yard through the Planes to the Kunark endgame.
         {active
           ? ` ${active.name}'s current band is highlighted.`
           : ' Create a character on the My Character page to personalize this guide.'}
@@ -55,10 +56,14 @@ export default function Progression() {
                           ? '10-19'
                           : band.levelMin <= 34
                             ? '20-34'
-                            : '35-50';
+                            : band.levelMin <= 50
+                              ? '35-50'
+                              : '51-55';
+                    // classes without a 51-55 note yet fall back to their 35-50 note
+                    const note = cls.levelNotes[key] ?? cls.levelNotes['35-50'];
                     return (
                       <li key={cid}>
-                        <strong>{cls.name}:</strong> {cls.levelNotes[key]}
+                        <strong>{cls.name}:</strong> {note}
                       </li>
                     );
                   })}

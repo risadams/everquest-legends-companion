@@ -1,7 +1,7 @@
 // Downloads NPC portrait images for the lore figures in src/data/lore.ts and packs them
 // as small webp thumbnails into public/npcs/<id>.webp.
 //
-//   node scripts/import-npc-images.mjs
+//   node scripts/import-npc-images.mjs [--only id1,id2] [api-base]
 //
 // Two sources, tried in order per figure:
 //   1. EQL Wiki (eqlwiki.com) — the game's own fan wiki. We only accept genuine `npc_*`
@@ -21,7 +21,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = join(ROOT, 'public', 'npcs');
 const TMP = join(ROOT, 'node_modules', '.cache', 'npc-images');
-const API = process.argv[2] ?? 'https://eqlwiki.com/api.php';
+const argv = process.argv.slice(2);
+const onlyIdx = argv.indexOf('--only');
+const ONLY = onlyIdx === -1 ? null : new Set(argv.splice(onlyIdx, 2)[1].split(','));
+const API = argv[0] ?? 'https://eqlwiki.com/api.php';
 const ALLA = 'https://everquest.allakhazam.com';
 const UA = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) eql-companion-importer' };
 
@@ -29,6 +32,8 @@ const UA = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) eql-compan
 //   wiki   : EQL Wiki page to look for an `npc_` render on (omit if the wiki has none)
 //   alla   : Allakhazam search term (omit to skip Allakhazam)
 //   allaId : pin a specific Allakhazam NPC id (skips search — use for the classic entry)
+//   file   : pin an exact EQL Wiki File: title (for genuine in-game shots not named npc_*)
+//   crop   : ImageMagick crop geometry applied first (e.g. to cut off a burned-in nameplate)
 const FIGURES = {
   // EQL Wiki has genuine renders for these
   'lord-nagafen': { wiki: 'Lord Nagafen', alla: 'Lord Nagafen' },
@@ -53,7 +58,13 @@ const FIGURES = {
   'kazon-stormhammer': { alla: 'King Kazon Stormhammer' },
   // thex-monarchs deliberately omitted: Allakhazam only has modern *undead* forms of
   // Cristanos Thex (a skeleton), which misrepresents the classic dark-elf queen — kept text-only.
-  'ak-anon-xv': { alla: "King Ak'Anon" }
+  'ak-anon-xv': { alla: "King Ak'Anon" },
+  // Rulers of Kunark / Nektropos (2026-12)
+  // wide in-game scenes: crop 4:3 around the figure (lore plates are 4:3 landscape)
+  'trakanon': { file: 'File:Npc trakanon.png', crop: '1965x1474+640+0' },
+  'venril-sathir': { file: 'File:Npc venril sathir.png', crop: '614x460+271+186' },
+  // in-game screenshot uploaded to his wiki page; crop drops the red nameplate above him
+  'lord-rikantus-everling': { file: 'File:Lord Rikantus Everling.png', crop: '460x620+170+170' }
 };
 
 function magick(args) { return execFileSync('magick', args, { stdio: ['ignore', 'pipe', 'pipe'] }); }
@@ -100,6 +111,12 @@ async function wikiPortrait(page, id) {
   return cands[0] ? { url: cands[0].url, source: 'EQL Wiki' } : null;
 }
 
+async function wikiFile(title) {
+  const info = await json(`${API}?action=query&titles=${encodeURIComponent(title)}&prop=imageinfo&iiprop=url&format=json`);
+  const ii = Object.values(info.query?.pages ?? {})[0]?.imageinfo?.[0];
+  return ii ? { url: ii.url, source: 'EQL Wiki' } : null;
+}
+
 // ── Allakhazam: classic bestiary entry → primary render ──────
 
 const VARIANT = /fabled|shade of|jade statue|lives of|phased|illusion|hardcore|- sod|- hh|drachnid|test|gm |a spectre|corpse|\bpet\b|overseer|dethroning|- undead/i;
@@ -141,15 +158,18 @@ const skipped = [];
 let bytes = 0;
 
 for (const [id, cfg] of Object.entries(FIGURES)) {
+  if (ONLY && !ONLY.has(id)) continue;
   try {
-    let hit = cfg.wiki ? await wikiPortrait(cfg.wiki, id) : null;
+    let hit = cfg.file ? await wikiFile(cfg.file) : null;
+    if (!hit && cfg.wiki) hit = await wikiPortrait(cfg.wiki, id);
     if (!hit && cfg.alla) hit = await allaPortrait(cfg.alla, cfg.allaId);
     if (!hit?.url) { skipped.push(`${id} (no portrait found)`); continue; }
     const raw = await buf(hit.url);
     const src = join(TMP, `${id}.img`);
     writeFileSync(src, raw);
+    if (cfg.crop) magick([src, '-crop', cfg.crop, '+repage', src + '.png']);
     const out = join(OUT_DIR, `${id}.webp`);
-    toWebp(src, out);
+    toWebp(cfg.crop ? src + '.png' : src, out);
     const size = statSync(out).size; bytes += size;
     done.push({ id, source: hit.source, allaId: hit.allaId, kb: (size / 1024).toFixed(1) });
   } catch (e) {

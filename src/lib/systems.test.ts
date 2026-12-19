@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { ABILITIES, STANCES, INVOCATIONS, CASTER_GROUPS } from '../data/abilities';
-import { TRAVEL_SPELLS } from '../data/travel';
+import { ABILITIES, STANCES, INVOCATIONS, ARTES, CASTER_GROUPS } from '../data/abilities';
+import { TRAVEL_SPELLS, TRANSLOCATORS } from '../data/travel';
+import { MAX_LEVEL } from '../data/meta';
 import { FACTIONS, FACTION_BY_ID } from '../data/factions';
 import { RACES } from '../data/races';
 import { LORE_ERAS, LORE_DEITIES, LORE_FIGURES, RACE_LORE } from '../data/lore';
@@ -10,9 +11,16 @@ import { abilityUnlocked, scalingCount, scalingNote } from './abilities';
 import { castability, portsByDestination, unlockLevel } from './travel';
 
 describe('stance & invocation data integrity', () => {
-  it('has the full wiki set: 9 stances and 9 invocations', () => {
-    expect(STANCES.length).toBe(9);
-    expect(INVOCATIONS.length).toBe(9);
+  it('has the full wiki set: 10 stances, 11 invocations and 3 Artes (Kunark)', () => {
+    expect(STANCES.length).toBe(10);
+    expect(INVOCATIONS.length).toBe(11);
+    expect(ARTES.map((a) => a.name)).toEqual(['Summoner', 'Triumvirate', 'Unyielding (Arte)']);
+  });
+
+  it('Ranged stance reflects the 2026-09-22 revamp (parallels Offensive)', () => {
+    const ranged = STANCES.find((s) => s.id === 'stance-ranged')!;
+    expect(ranged.effect).toMatch(/\+100%/);
+    expect(ranged.effect).not.toMatch(/minimum distance/);
   });
 
   it('every ability references real classes and has no duplicate ids', () => {
@@ -89,8 +97,30 @@ describe('travel data integrity', () => {
       for (const cl of s.classes) {
         expect(CLASS_BY_ID[cl.classId], `${s.id} class ${cl.classId}`).toBeDefined();
         expect(cl.level).toBeGreaterThan(0);
-        expect(cl.level).toBeLessThanOrEqual(50);
+        expect(cl.level).toBeLessThanOrEqual(MAX_LEVEL);
       }
+    }
+  });
+
+  it('every translocator route links real zones, including the Kunark crossing', () => {
+    const ids = new Set<string>();
+    for (const t of TRANSLOCATORS) {
+      expect(ids.has(t.id), `duplicate translocator id ${t.id}`).toBe(false);
+      ids.add(t.id);
+      expect(ZONE_BY_ID[t.fromZoneId], `${t.id} from ${t.fromZoneId}`).toBeDefined();
+      expect(t.toZoneIds.length).toBeGreaterThan(0);
+      for (const z of t.toZoneIds) {
+        expect(ZONE_BY_ID[z], `${t.id} to ${z}`).toBeDefined();
+      }
+    }
+    expect(TRANSLOCATORS.some((t) => t.toZoneIds.includes('timorous-deep'))).toBe(true);
+    expect(TRANSLOCATORS.some((t) => t.toZoneIds.includes('field-of-bone'))).toBe(true);
+  });
+
+  it('the Kunark port network reaches the Dreadlands, Emerald Jungle, and Skyfire', () => {
+    const dests = portsByDestination();
+    for (const z of ['dreadlands', 'emerald-jungle', 'skyfire-mountains']) {
+      expect(dests.has(z), z).toBe(true);
     }
   });
 

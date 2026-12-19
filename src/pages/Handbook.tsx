@@ -1,8 +1,14 @@
 import { Link } from 'react-router-dom';
+import { MAX_LEVEL } from '../data/meta';
 
 // Static game-systems reference harvested from eqlwiki.com, with the launch
 // systems taken from the official patch notes of 2026-07-28 and 2026-07-29:
 // Tradeskills, Alternate Advancement, Exaltations, difficulty tiers, and deities.
+// The Rulers of Kunark systems (Reincarnation, Auction House, +11, Collections,
+// Aliases, Artes, Dungeon Crawls) come from the patch notes of 2026-09-09
+// through 2026-12-10 and the wiki pages for Reincarnation, Dungeon Crawl,
+// Artes, and the Mote Guide. Several of these have no wiki page yet, so the
+// patch notes are the only source and some details are thin.
 
 const TRADESKILLS: { name: string; makes: string; note?: string }[] = [
   { name: 'Alchemy', makes: 'Potions: haste, regen, illusions, stat buffs', note: 'Shaman-flavored; big money-maker.' },
@@ -40,7 +46,81 @@ const EXALTATION_SLOTS: { slot: string; itemLevel: string; does: string }[] = [
   { slot: 'Focus', itemLevel: '+1', does: 'Transfers a focus effect (e.g. Burning Affliction) from another item.' },
   { slot: 'Click', itemLevel: '+2', does: 'Transfers a click effect from another item.' },
   { slot: 'Worn', itemLevel: '+3', does: 'Transfers a passive worn effect from another item.' },
-  { slot: 'Proc', itemLevel: '+4', does: 'Transfers a weapon proc — e.g. move a lifetap proc onto your best weapon.' }
+  { slot: 'Proc', itemLevel: '+4', does: 'Transfers a weapon proc — e.g. move a lifetap proc onto your best weapon.' },
+  { slot: 'Amplification', itemLevel: '+11', does: 'Generated automatically on +11 gear; adds heroic stats (Rulers of Kunark).' }
+];
+
+/** Rulers of Kunark systems, one card each */
+const KUNARK_SYSTEMS: { name: string; body: string; thin?: boolean }[] = [
+  {
+    name: 'Reincarnation',
+    body:
+      'At max level (55 with Rulers of Kunark, 50 without) in a three-class loadout, spend a reincarnation token to reset all three classes and your race to level 1. Each reincarnation gives one rank of the matching class and race Reincarnation AAs (3 ranks each, free, permanent across loadouts; the third class rank adds an activated ability, and all of those share one cooldown). A Reincarnation Completionist AA adds 1/2/3% melee damage as you finish class reincarnations. The cost: each reincarnation adds 10% to the XP needed for levels you have already reincarnated at, capped at +300%; AAs are unaffected. Tokens come from the Marketplace (Token of Reincarnation), from completing 5 Dungeon Crawls (Dungeon Crawler’s Reincarnation Token), or from your third weekly Void-Touched Potential task (Void-Touched Reincarnation Token).'
+  },
+  {
+    name: 'Auction House',
+    body:
+      'Replaces bazaar trading. Use the Auction tab on auction merchants to list items for platinum with no time limit or for 3, 7, or 14 days, and change the price or cancel at any time. Search every listing on your server by item or seller. Purchases and returned listings arrive as parcels from “Auction House” (a Delivery Voucher sends them straight to your bags). Each sale pays a 5% commission. No Drop, No Trade, temporary, and No Storage items cannot be listed, and listings come back if the account goes 30 days without logging in. Extra listing slots are sold in the Marketplace, up to 200 per account.'
+  },
+  {
+    name: '+11 gear and spells',
+    body:
+      'Gear, spells, and disciplines can now pass +10. +11 gear gets upgraded stats plus an Amplification exaltation of heroic stats; rank 11 spells and disciplines get every normal rank-up improvement except a further mana or endurance cost cut. Completing Kunark raids provides the ingredient that crosses the +10 barrier. Per the 2026-12-10 hotfix, the Void Fragment of the Beyond works like a Void-Touched Potential and can break the Tier 11 barrier.'
+  },
+  {
+    name: 'Fragments and discipline upgrades',
+    body:
+      'Since 2026-11-10, disciplines upgrade with motes the way spells do, and Fragments of Potential (rare mote drops) carry far more upgrade power than the matching mote. Fragments keep the same item tier limits as motes. Per the wiki’s Mote Guide, they can drop in place of motes from monsters above level 35, and raid bosses and Dungeon Crawl completions are the main sources. The Construct of Potential gained a fragment upgrade quest on 2026-11-17.'
+  },
+  {
+    name: 'Collections',
+    body:
+      'Collect items into a Collection Book: there is a Classic book and a Rulers of Kunark book, each bought once from the Marketplace (or bundled with the Premium and Deluxe editions) and unlocked for every character on the account. Finishing a page, chapter, or book grants an achievement, and the meta books reward reusable armor and weapon Ornamentation Tokens. Find Item searches your collections, and Advanced Loot can auto-collect items.',
+    thin: true
+  },
+  {
+    name: 'Aliases',
+    body:
+      'One character, several names. Each alias has its own surname, guild, logout location, and last-used loadout, but shares the character’s items, bank, progress, UI layouts, hot buttons, and loot filters. Pick the alias at Character Select. Slots are account-wide per server: none by default, one with the Deluxe Edition, up to 6 bought from the Marketplace. Switching aliases drops you from any expedition or shared task.'
+  },
+  {
+    name: 'Artes',
+    body:
+      'Combination fighting styles that replace your Stance and Invocation while active. Three are documented: Summoner (extra pets based on how many pet classes are in your loadout), Triumvirate (all classes), and Unyielding (melee). Each is unlocked by a quest chain of named kills across Kunark, started from books sold by a forbidden scribe in Cabilis. The same scribe sells the new Weapon Affinity Stance and the Anchored and Bifurcation Invocations. The wiki notes its Artes details predate launch.',
+    thin: true
+  },
+  {
+    name: 'Dungeon Crawls',
+    body:
+      'The old Non-Respawning Zones, renamed on 2026-09-09. Pick “Dungeon Crawl” instead of “Normal” in the instance selector. Nothing respawns. Kill every rare creature and enough of the zone’s population to finish, and the reward is motes, experience, a Bonus Chest built from what you killed, and your instance charge back. The payout shrinks when the zone is easy for you. Since Rulers of Kunark, each zone sets its own completion percentage, which the tracker’s tooltip shows. Crawls run solo or in groups, and you need to be present for most of the kills to qualify.'
+  }
+];
+
+/** smaller rule changes from the patches leading up to and including Kunark */
+const RULE_CHANGES: { what: string; detail: string }[] = [
+  {
+    what: 'Rank-ups lower the level requirement',
+    detail:
+      'Spell, combat ability, and discipline upgrades lower the required level by one for every two ranks, so rank 10 is usable 5 levels early. The spell display shows the reduced level in green (2026-12-08).'
+  },
+  {
+    what: 'Twincast',
+    detail: 'Only spells cast from spell gems can Twincast. Procs, clickies, and similar effects cannot (2026-12-08).'
+  },
+  {
+    what: 'Blood Rune',
+    detail:
+      'Berserker Blood Rune now triggers on finishing blows, deadly strikes, and double and triple bow-shot criticals (2026-12-08). Its cap is 5/8/10% of maximum HP (fixed 2026-09-09).'
+  },
+  {
+    what: 'Group XP bonus',
+    detail: 'Grouping gives a small experience bonus (2026-08-18). The size has not been published.'
+  },
+  {
+    what: 'Full Potential and Master of All',
+    detail:
+      'Full Potential is auto-granted at level 50 (2026-09-01). Master of All is a single rank costing 10 AAs that lifts all your specialization skills past the limit (2026-09-15).'
+  }
 ];
 
 export default function Handbook() {
@@ -49,10 +129,48 @@ export default function Handbook() {
       <h1>Systems Handbook</h1>
       <p className="muted">
         A field guide to EQL&rsquo;s new and returning systems beyond classes and zones:
-        alternate advancement, gear customization, crafting, and the gods of Norrath. For stances
+        alternate advancement, gear customization, crafting, the gods of Norrath, and the
+        systems that arrived with <strong>Rulers of Kunark</strong> (2026-12-08, level cap{' '}
+        {MAX_LEVEL}). For stances
         and invocations, see the <Link to="/abilities">dedicated guide</Link>; for ports and
         rituals, the <Link to="/travel">Travel Guide</Link>.
       </p>
+
+      <section>
+        <h2>New in Rulers of Kunark</h2>
+        <p className="small">
+          The expansion brought Kunark, a level cap of {MAX_LEVEL}, epic quests for every class,
+          and these account and character systems. Entries marked{' '}
+          <span className="badge warn">thin</span> have no wiki page yet and rest on the patch
+          notes alone.
+        </p>
+        <div className="card-grid">
+          {KUNARK_SYSTEMS.map((k) => (
+            <div className="card" key={k.name}>
+              <strong style={{ color: 'var(--gold)' }}>{k.name}</strong>{' '}
+              {k.thin && <span className="badge warn">thin</span>}
+              <p className="small" style={{ margin: '0.4rem 0 0' }}>{k.body}</p>
+            </div>
+          ))}
+        </div>
+        <h3 style={{ color: 'var(--gold-dim)' }}>Rule changes worth knowing</h3>
+        <ul className="small" style={{ paddingLeft: '1.1rem' }}>
+          {RULE_CHANGES.map((r) => (
+            <li key={r.what}>
+              <strong>{r.what}:</strong> {r.detail}
+            </li>
+          ))}
+        </ul>
+        <p className="small muted">
+          Sources: the{' '}
+          <a href="https://eqlwiki.com/Patch_Notes" target="_blank" rel="noreferrer">
+            wiki&rsquo;s patch notes archive
+          </a>{' '}
+          (2026-08-18 to 2026-12-10) and its Reincarnation System, Dungeon Crawl, Artes, and Mote
+          Guide pages. For stances, invocations, and Artes by class, see the{' '}
+          <Link to="/abilities">abilities guide</Link>.
+        </p>
+      </section>
 
       <section>
         <h2>Alternate Advancement (AA)</h2>
@@ -205,9 +323,9 @@ export default function Handbook() {
         <p className="small muted">
           Also live at launch: mounts are enabled (classic horse models with
           per-race riding animations), and point-blank AoE spells cap at 8 targets. Content
-          arrives in <strong>eras</strong> — Classic now, with Sky, Temple, Chardok, Epic Quests,
-          and eventually Kunark/Velious content gated behind future unlocks (the wiki tags pages
-          by era for this reason).
+          arrives in <strong>eras</strong>: Classic launched the game, and the Kunark era began with
+          Rulers of Kunark on 2026-12-08. Velious is still to come (the wiki tags pages by era for
+          this reason).
         </p>
       </section>
 

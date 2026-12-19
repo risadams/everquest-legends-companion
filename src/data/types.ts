@@ -1,5 +1,5 @@
 export type Alignment = 'good' | 'neutral' | 'evil';
-export type Continent = 'antonica' | 'faydwer' | 'odus' | 'planes';
+export type Continent = 'antonica' | 'faydwer' | 'odus' | 'kunark' | 'planes';
 export type ZoneType = 'city' | 'outdoor' | 'dungeon' | 'plane';
 export type Archetype = 'caster' | 'priest' | 'melee' | 'hybrid';
 
@@ -176,7 +176,8 @@ export interface MacroDef {
   tips?: string;
 }
 
-export type AbilityKind = 'stance' | 'invocation';
+/** an Arte (Rulers of Kunark) replaces both your stance and your invocation while active */
+export type AbilityKind = 'stance' | 'invocation' | 'arte';
 
 /** class groups referenced by stance/invocation scaling formulas */
 export type CasterGroup = 'int' | 'wis' | 'pure-caster';

@@ -74,6 +74,21 @@ describe('statsFor', () => {
     expect(troll.int).toBe(62); // 52 + 10
   });
 
+  it('knows the Half Dark Elf (EQL-original race)', () => {
+    const hde = RACE_BY_ID['half-dark-elf'];
+    expect(hde.alignment).toBe('neutral');
+    expect(hde.startingZoneId).toBe('nektropos-undercrofts');
+    expect([...hde.allowedPrimaryClasses].sort()).toEqual([
+      'bard', 'berserker', 'enchanter', 'necromancer', 'ranger', 'rogue', 'shadow-knight'
+    ]);
+    const s = statsFor('half-dark-elf', 'necromancer');
+    expect(s.int).toBe(105); // 95 + 10
+    expect(s.dex).toBe(90); // 80 + 10
+    expect(s.wis).toBe(55); // lowest wisdom of any race
+    const lowestWis = Math.min(...RACES.map((r) => RACE_BASE_STATS[r.id].wis));
+    expect(RACE_BASE_STATS['half-dark-elf'].wis).toBe(lowestWis);
+  });
+
   it('never throws on unknown ids', () => {
     const s = statsFor('martian', 'jedi');
     for (const k of STAT_KEYS) expect(s[k]).toBe(75);

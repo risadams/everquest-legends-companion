@@ -48,7 +48,7 @@ export const PROGRESSION_BANDS: ProgressionBand[] = [
     levelMax: 14,
     title: 'Third class unlocked',
     focus:
-      'At level 10 you unlock your third class — this defines your trio for the rest of the game. Round out your role coverage before doubling down on damage. Then take the new toolkit into a real dungeon: Blackburrow depths, Crushbone castle, Befallen, Upper Guk’s entrance, or the Warrens.',
+      'At level 10 you unlock your third class — this defines your trio for the rest of the game. Round out your role coverage before doubling down on damage. Then take the new toolkit into a real dungeon: Blackburrow depths, Crushbone castle, Befallen, Upper Guk’s entrance, or the Warrens — or, with Rulers of Kunark, Kurn’s Tower off the Field of Bone.',
     milestones: [
       'CHOOSE YOUR THIRD CLASS at level 10 — check the combo explorer for role gaps first',
       'First dungeon camps: fight at a fixed camp with an escape route planned',
@@ -88,7 +88,7 @@ export const PROGRESSION_BANDS: ProgressionBand[] = [
     levelMax: 24,
     title: 'Dungeon era begins',
     focus:
-      'This is the classic dungeon band: Unrest’s house, HighKeep goblins, Mistmoore’s yard, Sol A’s bridges, Upper Guk’s depths, Cazic-Thule’s outer maze, Splitpaw. Outdoor XP still works, but dungeons pay double in loot. Fight camped, pull single, and respect the train.',
+      'This is the classic dungeon band: Unrest’s house, HighKeep goblins, Mistmoore’s yard, Sol A’s bridges, Upper Guk’s depths, Cazic-Thule’s outer maze, Splitpaw — and on Kunark, Dalnir, Kaesora, and Trakanon’s Teeth. Outdoor XP still works, but dungeons pay double in loot. Fight camped, pull single, and respect the train.',
     milestones: [
       'Commit to a dungeon home for several levels — knowing a dungeon beats touring',
       'Your core class abilities mature (slow, feign death, evac, complete heal lines begin)',
@@ -128,7 +128,7 @@ export const PROGRESSION_BANDS: ProgressionBand[] = [
     levelMax: 34,
     title: 'The proving grounds',
     focus:
-      'Lower Guk’s live side, Mistmoore’s deep halls, Cazic-Thule’s temple, Permafrost’s giants, Kithicor at night (carefully), Stonebrunt heights. Groups become deliberate: you pick camps for specific drops now, not just XP. Your trio’s identity should be fully expressed — lean into what your combo does best.',
+      'Lower Guk’s live side, Mistmoore’s deep halls, Cazic-Thule’s temple, Permafrost’s giants, Kithicor at night (carefully), Stonebrunt heights. Kunark owners also get the City of Mist, the goblin warrens of Nurga and Droga, and the Emerald Jungle. Groups become deliberate: you pick camps for specific drops now, not just XP. Your trio’s identity should be fully expressed — lean into what your combo does best.',
     milestones: [
       'Enter Lower Guk for the first time — the classic endgame dungeon apprenticeship',
       'Key abilities crest (complete heal, defensive discs, charm mastery era)',
@@ -148,7 +148,7 @@ export const PROGRESSION_BANDS: ProgressionBand[] = [
     levelMax: 39,
     title: 'Elite camps',
     focus:
-      'Lower Guk dead side, Nagafen’s Lair’s outer halls, Kedge Keep (with breath gear), The Hole’s upper ruins for the brave. Hunting is now about specific named mobs with legendary drops. Resist gear and +7/+10 pushed weapons separate smooth camps from wipes.',
+      'Lower Guk dead side, Nagafen’s Lair’s outer halls, Kedge Keep (with breath gear), The Hole’s upper ruins for the brave. On Kunark the Dreadlands and the Burning Wood open up — big outdoor zones a druid or wizard can port straight into. Hunting is now about specific named mobs with legendary drops. Resist gear and +7/+10 pushed weapons separate smooth camps from wipes.',
     milestones: [
       'First fully underwater or fully see-invis dungeon — preparation becomes gameplay',
       'Push primary weapon and armor upgrades toward +10',
@@ -168,7 +168,7 @@ export const PROGRESSION_BANDS: ProgressionBand[] = [
     levelMax: 44,
     title: 'The gateway levels',
     focus:
-      'Nagafen’s Lair proper, Lower Guk’s royals, The Hole, Permafrost’s giant halls. XP slows and every level matters. Run your camps at higher difficulty tiers for rares, finish your resist sets, and start joining raid-sized groups (8 players in EQL) for dragon attempts.',
+      'Nagafen’s Lair proper, Lower Guk’s royals, The Hole, Permafrost’s giant halls, and Karnor’s Castle on Kunark. XP slows and every level matters. Run your camps at higher difficulty tiers for rares, finish your resist sets, and start joining raid-sized groups (8 players in EQL) for dragon attempts.',
     milestones: [
       'First raid experience: Lady Vox or Lord Nagafen with a full 8-player raid',
       'Complete your class-defining gear (epic-style quest lines, planar prep)',
@@ -186,19 +186,39 @@ export const PROGRESSION_BANDS: ProgressionBand[] = [
     label: '45-50',
     levelMin: 45,
     levelMax: 50,
-    title: 'Planar endgame',
+    title: 'The Planes and the castle',
     focus:
-      'At 46 the Planes open: Fear (via the Feerrott portal), Hate (via teleport), and Sky (via teleport, island by island). Break-ins are raid events — go with a full 8 and a plan. Between raids, The Hole, Sol B, and Lower Guk royals remain the best XP and loot to 50.',
+      'At 46 the Planes open: Fear (via the Feerrott portal), Hate (via teleport), and Sky (via teleport, island by island). Break-ins are raid events — go with a full 8 and a plan. Nektropos Castle, west of Nektulos past Lake Nerius, is the other big draw: a 45-60 undead keep behind the quest Hate, Betrayal, and Trust. The Hole, Sol B, Lower Guk royals, and Karnor’s Castle remain solid XP to 50.',
     milestones: [
       'Level 46: planar access — join a Fear break-in with a seasoned raid first',
-      'Level 50: the cap. Farm planar armor sets for all three of your classes',
-      'Endgame loop: planes raids, dragon kills, +10 everything, then help your alts'
+      'Unlock Nektropos Castle (Hate, Betrayal, and Trust) before you hit 50',
+      'Level 50 auto-grants the Full Potential AA — and is no longer the cap'
     ],
     roleTips: {
       tank: 'Planar tanking is about surviving the break-in — resist gear on, discs ready.',
       healer: 'Rez-and-recover is half of planar raiding; keep your cool mid-wipe.',
       dps: 'Assist trains matter more than parses during break-ins.',
       support: 'Resist songs/buffs decide Fear breaks. You are the difference-maker.'
+    }
+  },
+  {
+    id: 'band-51-55',
+    label: '51-55',
+    levelMin: 51,
+    levelMax: 55,
+    title: 'Rulers of Kunark',
+    focus:
+      'Rulers of Kunark raised the cap to 55. The 50s are lived on Kunark: Old Sebilis, Chardok, Howling Stones, and the Skyfire Mountains (all 45-55), with Nektropos Castle at home on Antonica. The new raids are in Veeshan’s Peak (a level-55 raid zone) and Karnor’s Castle, and completing Kunark raids is what supplies the ingredient that pushes gear and spells past +10 to +11.',
+    milestones: [
+      'Work your class epic quest — Rulers of Kunark added one for every class',
+      'Level 55: raid Veeshan’s Peak and Karnor’s Castle for the +11 ingredient',
+      'At the cap, consider Reincarnation: back to level 1 on your three classes for permanent bonuses'
+    ],
+    roleTips: {
+      tank: 'Chardok and Sebilis are pull-discipline zones; a bad pull is a train to the zone line.',
+      healer: 'Rank-ups now lower spell levels (one level per two ranks), so a +10 heal can be on your bar before its scribe level.',
+      dps: 'Twincast now fires only from spell gems, not procs or clickies; plan your burn around cast spells.',
+      support: 'Dragon raids are resist checks first. Bring the buffs that keep the raid standing.'
     }
   }
 ];

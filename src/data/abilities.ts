@@ -1,8 +1,18 @@
 import type { CasterGroup, CombatAbility } from './types';
 
-// Stances & Invocations as documented on eqlwiki.com/Invocations (June 2026 beta).
-// Every character gets all applicable ones at level 1; one stance + one
-// invocation active at a time, each on its own 6-second swap timer.
+// Stances, Invocations and Artes as documented on eqlwiki.com/Stances_&_Invocations
+// (refreshed 2026-12-19 for Rulers of Kunark). Every character gets all applicable
+// Classic-era stances and invocations at level 1; one stance + one invocation active
+// at a time, each on its own 6-second swap timer. The Kunark additions (Weapon
+// Affinity, Anchored, Bifurcation) and the three Artes are unlocked by quest — the
+// books come from a forbidden scribe in Cabilis. An Arte replaces both your stance
+// and your invocation while it is active. The wiki flags its Kunark rows as written
+// from pre-release information, so treat their numbers as provisional.
+
+const KUNARK_UNLOCK =
+  'Rulers of Kunark: unlocked by quest — buy the Teachings book from a forbidden scribe in Cabilis (uncheck "Show only items I can use" if it is missing from the list).';
+const ARTE_UNLOCK =
+  'Rulers of Kunark: a six-step quest chain started from a book sold by a forbidden scribe in Cabilis, with kills across Kunark (Field of Bone and Warsliks Woods through Karnor\'s Castle, Howling Stones and Old Sebilis).';
 
 /** class groups used by scaling formulas ("per additional intelligence class" etc.) */
 export const CASTER_GROUPS: Record<CasterGroup, string[]> = {
@@ -80,10 +90,10 @@ export const ABILITIES: CombatAbility[] = [
     kind: 'stance',
     forClasses: ['berserker'],
     effect:
-      'Attack speed and combat-skill recharge are doubled; chance to hit and combat-skill damage +25%.',
+      'Attack speed and combat-skill recharge are more than doubled; chance to hit and combat-skill damage +25%.',
     cost:
-      'Every point of damage dealt consumes half that amount in endurance (reduced by your Strategy skill), and you take 8.3% of your outgoing damage yourself. Critical-hit bonus damage is free.',
-    tips: 'Berserker exclusive. Pair with a healer class in the trio — you are burning your own health for throughput.'
+      'Every point of damage dealt consumes half that amount in endurance (reduced by your Strategy skill). The old self-damage and its avoidance/mitigation bonuses were removed in a later patch, and the swing-speed bonus was raised slightly.',
+    tips: 'Berserker exclusive. It no longer costs you health, so the only budget to watch is endurance.'
   },
   {
     id: 'stance-channeler',
@@ -93,7 +103,7 @@ export const ABILITIES: CombatAbility[] = [
     effect:
       'All incoming damage is reduced by 40% and your chance to successfully channel through hits is increased.',
     cost: 'Half of the mitigated damage is charged to both mana and endurance (reduced by Strategy skill).',
-    tips: 'The caster survival stance — lets a pure caster eat a beating that would interrupt or kill them.'
+    tips: 'The caster survival stance — lets a pure caster eat a beating that would interrupt or kill them. Pure casters can toggle it off when they would rather keep the mana.'
   },
   {
     id: 'stance-defensive',
@@ -138,10 +148,10 @@ export const ABILITIES: CombatAbility[] = [
     name: 'Ranged',
     kind: 'stance',
     forClasses: ['berserker', 'monk', 'ranger', 'rogue'],
-    effect:
-      'Your ranged attack has no minimum distance, gains +25% accuracy, and can double and triple attack.',
-    cost: 'Every point of damage consumes endurance (reduced by Strategy skill).',
-    tips: 'Makes bow rangers and throwing berserkers real builds — you can shoot point-blank.'
+    effect: 'Outgoing ranged damage +100% and chance to hit +25% — the ranged twin of Offensive.',
+    cost:
+      'Every point of bonus damage consumes an equal amount of endurance (reduced by Strategy skill). Below 25% endurance the hit bonus fades. Critical-hit bonus damage is free.',
+    tips: 'Revamped 2026-09-22. The point-blank shooting and ranged double/triple attack it used to grant now come from the auto-granted Point Blank Fire AA (Ranger, Monk, Rogue, Berserker), which also has a toggle to make auto-attack prefer your ranged weapon.'
   },
   {
     id: 'stance-striker',
@@ -154,8 +164,26 @@ export const ABILITIES: CombatAbility[] = [
       'Every point of damage dealt consumes an equal amount of endurance (reduced by Strategy skill). Below 25% endurance the hit bonus fades. Critical-hit bonus damage is free.',
     tips: 'The skill-spam stance: backstab, kick, and flying kick numbers get silly.'
   },
+  {
+    id: 'stance-weapon-affinity',
+    name: 'Weapon Affinity',
+    kind: 'stance',
+    forClasses: MELEE_9,
+    effect: 'Your weapon proc rate is doubled.',
+    cost: 'Not documented yet — like every stance except Balanced it draws endurance when its effect fires (reduced by Strategy skill).',
+    tips: KUNARK_UNLOCK
+  },
 
   // ── Invocations ────────────────────────────────────────────
+  {
+    id: 'inv-anchored',
+    name: 'Anchored',
+    kind: 'invocation',
+    forClasses: CASTER_7,
+    effect: 'While casting, your position cannot change and your casting cannot be interrupted.',
+    cost: 'Not documented yet.',
+    tips: 'For the pure casters, like Inviolable for bards and wizards, plus no knockback or push mid-cast. ' + KUNARK_UNLOCK
+  },
   {
     id: 'inv-arcane-mastery',
     name: 'Arcane Mastery',
@@ -183,6 +211,15 @@ export const ABILITIES: CombatAbility[] = [
       }
     ],
     tips: 'The default nuker invocation — stacking multiple INT classes in one trio turns this into a huge haste.'
+  },
+  {
+    id: 'inv-bifurcation',
+    name: 'Bifurcation',
+    kind: 'invocation',
+    forClasses: ['beastlord', 'enchanter', 'magician', 'necromancer'],
+    effect: 'You can keep two pets. Summoning a pet costs no mana and takes half the cast time.',
+    cost: 'Maximum mana is cut by one third, pets cannot be summoned in combat, and charm is unusable.',
+    tips: 'Summon both pets before the pull — you cannot resummon mid-fight. ' + KUNARK_UNLOCK
   },
   {
     id: 'inv-divine',
@@ -295,6 +332,39 @@ export const ABILITIES: CombatAbility[] = [
       'Health regen (excluding out-of-combat bonus) is doubled, with +25% resistance to fear, mez, and charm loss of control.',
     cost: 'Free — no mana cost to upkeep.',
     tips: 'The pure-melee default; the control resistance is why raid tanks live here.'
+  },
+
+  // ── Artes (Rulers of Kunark) ───────────────────────────────
+  {
+    id: 'arte-summoner',
+    name: 'Summoner',
+    kind: 'arte',
+    forClasses: ['beastlord', 'enchanter', 'magician', 'necromancer'],
+    effect: 'Allows multiple pets, based on the number of pet classes in your loadout.',
+    cost: 'Suppresses your stance and invocation while active.',
+    tips: 'The pet UI was reworked in December 2026 to manage several Summoner pets. ' + ARTE_UNLOCK
+  },
+  {
+    id: 'arte-triumvirate',
+    name: 'Triumvirate',
+    kind: 'arte',
+    forClasses: [
+      'bard', 'beastlord', 'berserker', 'cleric', 'druid', 'enchanter', 'magician', 'monk',
+      'necromancer', 'paladin', 'ranger', 'rogue', 'shadow-knight', 'shaman', 'warrior', 'wizard'
+    ],
+    effect:
+      'Accuracy +15%, incoming damage −15%, detrimental spell resists −35%, +25% resistance to loss-of-control effects, and doubled out-of-combat HP regen.',
+    cost: 'Suppresses your stance and invocation while active.',
+    tips: 'Open to every class — a generalist package for trios that keep swapping between stance and invocation. ' + ARTE_UNLOCK
+  },
+  {
+    id: 'arte-unyielding',
+    name: 'Unyielding (Arte)',
+    kind: 'arte',
+    forClasses: ['berserker', 'monk', 'paladin', 'rogue', 'shadow-knight', 'warrior'],
+    effect: 'Incoming damage −55% and immunity to loss-of-control effects, but movement speed −33%.',
+    cost: 'Endurance costs run 5% below Defensive stance. Suppresses your stance and invocation while active.',
+    tips: 'Not the same thing as the Unyielding invocation — this is the heavy tanking Arte. ' + ARTE_UNLOCK
   }
 ];
 
@@ -304,3 +374,4 @@ export const ABILITY_BY_ID: Record<string, CombatAbility> = Object.fromEntries(
 
 export const STANCES = ABILITIES.filter((a) => a.kind === 'stance');
 export const INVOCATIONS = ABILITIES.filter((a) => a.kind === 'invocation');
+export const ARTES = ABILITIES.filter((a) => a.kind === 'arte');

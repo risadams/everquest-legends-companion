@@ -67,7 +67,9 @@ export const LORE_ERAS: LoreEra[] = [
       'The dark elves’ great war ends at Bloody Kithicor — a forest so soaked in death that it belongs to the undead after sundown',
       'Lady Vox and Lord Nagafen, last great dragons of Antonica, stir beneath ice and fire',
       'Mortals breach the Planes of Fear and Hate, and eye the islands of Sky',
-      'EverQuest Legends begins here — later eras (Sky, the Temple of Solusek Ro, and beyond toward Kunark and Velious) unlock as the world advances'
+      'West of Nektulos, Lord Rikantus Everling’s grief for his murdered daughters turns to necromancy, while the Ayr`Haeth, a hidden people of half dark elves, shelter beneath his castle',
+      'Across the ocean lies Kunark, ruin of the Iksar empire: the undead dragon Trakanon holds its old capital of Sebilis, the Sarnak rule Chardok, and the Iksar who remain hold the city of Cabilis',
+      'EverQuest Legends began in the Classic era; Rulers of Kunark opened the Iksar homeland in December 2026, and Velious still waits beyond'
     ]
   }
 ];
@@ -522,6 +524,40 @@ export const LORE_FIGURES: LoreFigure[] = [
       'A rare named who prowls the sunken temple of Befallen — armed, unwelcoming, and a coveted find for anyone camping the crypt for coin.',
     lore:
       'Befallen is a temple that sank into the earth and was long ago given over to the undead, and Garanel Rucksif — "Fatty" to the campers who hunt him — is one of the rare names who stalk its halls. He surfaces only occasionally out of the crypt’s churn of placeholders, and the axe and shield he carries make him worth the wait for a group grinding the dungeon. He is a small legend of Befallen: not a story of great evil, just the reliable, elusive payday at the bottom of a very dangerous staircase.'
+  },
+  // ── Rulers of Kunark & Nektropos (added for the Kunark era) ──
+  {
+    id: 'lord-rikantus-everling',
+    name: 'Lord Rikantus Everling',
+    image: '/npcs/lord-rikantus-everling.webp',
+    title: 'Master of Nektropos Castle',
+    zoneId: 'nektropos-castle',
+    blurb:
+      'A great noble driven mad by grief, now raising the dead in his own halls. The final boss of Nektropos Castle.',
+    lore:
+      'The Everlings were one of Norrath’s great noble houses until a mistreated servant stole Lord Rikantus’s prized enchanted sword and murdered his seven daughters with it. Grief became obsession, and obsession became necromancy: the castle beyond Lake Nerius now fills with the dead its lord keeps calling back. His surviving son, Lord Ollix, quietly hires discreet adventurers to keep the family’s horror from the world. Legends sets the story roughly five hundred years before EverQuest II, which knew Nektropos only as a ruin haunted by the Everling daughters.'
+  },
+  {
+    id: 'trakanon',
+    name: 'Trakanon',
+    image: '/npcs/trakanon.webp',
+    title: 'The undead dragon of Sebilis',
+    zoneId: 'old-sebilis',
+    blurb:
+      'A rotting dragon who rules the sunken ruins of Sebilis, the old Iksar capital. His guards and the whole population of Old Sebilis answer to him.',
+    lore:
+      'Sebilis was once the heart of the Iksar empire; now it belongs to Trakanon, and every creature in its flooded halls is sworn to him. He is one of Kunark’s great dragons and one of its great raid targets, and nothing in the zone is friendly to adventurers. Iksar who come to loot their ancestors’ capital find themselves trespassing in a dragon’s lair.'
+  },
+  {
+    id: 'venril-sathir',
+    name: 'Venril Sathir',
+    image: '/npcs/venril-sathir.webp',
+    title: 'Iksar necromancer-king',
+    zoneId: 'karnors-castle',
+    blurb:
+      'An Iksar necromancer-king whose name still commands the dark elf outpost on the Overthere — and a raid encounter in both Karnor’s Castle and Veeshan’s Peak.',
+    lore:
+      'Venril Sathir belongs to the age when the Iksar ruled Kunark, and his reach did not end with that empire. The dark elves who rebuilt the Danak shipyards on the Overthere call themselves his loyalists, and they hunt the dragons of the Ring of Scale, who count Venril among their greatest enemies. Rulers of Kunark makes him an endgame foe: his former lair is in Karnor’s Castle, where a triggered level-55 Venril Sathir raid waits, and he appears again among the raid encounters of Veeshan’s Peak.'
   }
 ];
 
@@ -539,6 +575,8 @@ export const RACE_LORE: Record<string, string> = {
     'Your people lost Guk to the undead and never lost their faith. Mithaniel Marr himself honors froglok courage, and EQL begins your story at the camp in the Rathe Mountains — a people in exile, not in defeat.',
   gnome:
     'You tinkered your way out of Ak`Anon with grease on your hands and a design in your head that is definitely, probably, mostly safe. Brell made your people curious; the clockwork king made you ambitious.',
+  'half-dark-elf':
+    'You are Ayr`Haeth, child of human and Teir`Dal, and your people have hidden for generations in the old wine cellar beneath Nektropos Castle, crossing Lake Nerius behind hoods and glamours. Pure elves call you an abomination and Innoruuk’s faithful hate you outright. Since Lord Rikantus Everling went mad with grief the castle above has filled with the dead, and when your people begged for aid, Freeport, Neriak, and the Temple of Solusek Ro all said no.',
   'half-elf':
     'You belong to two worlds and are trusted by neither — human enough for Freeport, elven enough for Kelethin, at home mostly on the road between them. Adventuring is the one trade that never asks for a pedigree.',
   halfling:
