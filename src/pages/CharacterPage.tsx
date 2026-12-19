@@ -146,9 +146,15 @@ function SpellsComingUp({ character }: { character: CharacterProfile }) {
                   {multi && <td className="small">{className}</td>}
                   <td className="small">{castLabel(spell.castMs)}</td>
                   <td>
-                    <span className={`badge ${sourceBadge(spell)}`} title={spell.source}>
-                      {SPELL_SOURCE_LABELS[spellSource(spell)]}
-                    </span>
+                    {spell.source ? (
+                      <span className={`badge ${sourceBadge(spell)}`} title={spell.source}>
+                        {SPELL_SOURCE_LABELS[spellSource(spell)]}
+                      </span>
+                    ) : (
+                      <span className="muted small" title="The wiki does not list where this spell comes from yet">
+                        ?
+                      </span>
+                    )}
                   </td>
                 </tr>
                 );

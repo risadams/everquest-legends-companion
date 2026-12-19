@@ -13,6 +13,10 @@
 // Verified against this client build (2026-07-09): spells_us.txt has 173 caret-fields;
 // name = idx 1, mana = idx 14, and a 16-field per-class level run starts at idx 36 in
 // the order below (1..254 = level required, 255 = class cannot use).
+// Re-verified 2026-12-19 (client patched 2026-12-14, Rulers of Kunark): now 192
+// fields. range/cast/recast/mana/resist/level-run offsets unchanged (column-scored
+// against the curated values: 99%+ each); the spellbook icon moved 75 -> 76 (496/496
+// curated icons match at 76). The icon anchor below catches the next shift.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -22,7 +26,12 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const CD_DIR = join(ROOT, 'src', 'data', 'classdata');
 const REPORT = join(ROOT, 'docs', 'reports', 'spell-import.md');
-const LEGENDS_CAP = 50;
+// Level cap 55 (Rulers of Kunark, src/data/meta.ts MAX_LEVEL). Spell ranks lower the
+// required level by 1 per 2 ranks (rank 10 = -5), so wiki spells run to 60 and a
+// level-55 character can reach them; scan the client to the same ceiling.
+const LEGENDS_CAP = 55;
+const RANK_REACH = 5;
+const SCAN_CAP = LEGENDS_CAP + RANK_REACH;
 
 // ── args ─────────────────────────────────────────────────────
 const argv = process.argv.slice(2);
@@ -48,7 +57,7 @@ const IDX_CAST = 8;    // cast time (ms)
 const IDX_RECAST = 10; // recast/reuse timer (ms)
 const IDX_MANA = 14;
 const IDX_RESIST = 29; // resist type (1 Magic 2 Fire 3 Cold 4 Poison 5 Disease …); verified: Fire Bolt=2, Blast of Cold=3
-const IDX_ICON = 75;   // detailed spellbook icon (verified: Blast of Cold=56 = blue snowflake)
+const IDX_ICON = 76;   // detailed spellbook icon (verified: Blast of Cold=56 = blue snowflake; was 75 before the 2026-12 client)
 const RUN_START = 36;
 // per-class level run order (16 classes)
 const CLASS_ORDER = [
@@ -98,6 +107,16 @@ const byName = new Map();
 }
 
 // ── field-offset anchor assertions (fail loudly if a patch shifted columns) ──
+function iconAnchor(name, expectIcon) {
+  const recs = byName.get(name.toLowerCase()) ?? [];
+  if (!recs.some((r) => r.icon === expectIcon)) {
+    console.error(
+      `ANCHOR FAILED: ${name} expected icon ${expectIcon} at idx ${IDX_ICON}, got ` +
+        JSON.stringify(recs.map((r) => r.icon)) + '. The icon column has shifted.'
+    );
+    process.exit(2);
+  }
+}
 function anchor(name, classId, expectLevel, expectMana) {
   const recs = (byName.get(name.toLowerCase()) ?? []).filter((r) => r.levels[classId] != null);
   const ok = recs.some((r) => r.levels[classId] === expectLevel && r.mana === expectMana);
@@ -113,6 +132,8 @@ function anchor(name, classId, expectLevel, expectMana) {
 anchor('Blast of Cold', 'wizard', 1, 8);
 anchor('Frost Bolt', 'wizard', 1, 6);
 anchor('Minor Shielding', 'wizard', 1, 10);
+anchor('Lure of Frost', 'wizard', 52, 252); // Kunark-era row
+iconAnchor('Blast of Cold', 56);
 
 // ── class-aware match: the client row castable by THIS class ──
 function matchForClass(spellName, classId) {
@@ -200,7 +221,7 @@ for (const classId of CLASS_FILES) {
   for (const [, recs] of byName) {
     for (const r of recs) {
       const lvl = r.levels[classId];
-      if (lvl != null && lvl <= LEGENDS_CAP && !curatedNames.has(norm(r.name))) {
+      if (lvl != null && lvl <= SCAN_CAP && !curatedNames.has(norm(r.name))) {
         missing.push({ name: r.name, level: lvl, mana: r.mana });
         break;
       }
@@ -247,7 +268,7 @@ for (const classId of CLASS_FILES) {
     report.push(absent.map((n) => `\`${n}\``).join(', '), '');
   }
   if (missing.length) {
-    report.push(`**Client ${classId} rows ≤${LEGENDS_CAP} not in curated (${missing.length}) — Live superset, mostly NOT Legends content; do NOT bulk-add:**`);
+    report.push(`**Client ${classId} rows ≤${SCAN_CAP} not in curated (${missing.length}) — Live superset, mostly NOT Legends content; do NOT bulk-add:**`);
     report.push('_The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._', '');
     for (const m of missing) report.push(`- L${m.level} ${m.name}${m.mana != null ? ` (${m.mana} mana)` : ''}`);
     report.push('');

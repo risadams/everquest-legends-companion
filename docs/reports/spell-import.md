@@ -1,6 +1,6 @@
 # Spell import — client cross-check report
 
-Source: `D:\EverQuest Legends\spells_us.txt`  ·  generated 2026-07-09
+Source: `C:\EverQuest Legends\spells_us.txt`  ·  generated 2026-12-19
 
 The EQ Legends client is authoritative for the values it encodes (level, mana), so this validates the curated player-spell data against the game's own files. Note the client ships the full **Live EQ** spell table — Legends enables a subset, and the curated wiki data already captures exactly that subset. The client can therefore validate and enrich the spells Legends has, but cannot decide which spells Legends has: the curated roster stays authoritative for membership. Curated-only fields (kind/effect/duration/description/school/source/era) are never touched.
 
@@ -9,27 +9,27 @@ The EQ Legends client is authoritative for the values it encodes (level, mana), 
 
 | class | curated | icons | level fixes | mana fixes | absent-in-client | live-superset | collisions |
 |---|--:|--:|--:|--:|--:|--:|--:|
-| warrior | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
-| cleric | 165 | 165 | 0 | 0 | 0 | 21 | 6 |
-| paladin | 71 | 70/71 | 0 | 0 | 0 | 0 | 2 |
-| ranger | 66 | 66 | 0 | 0 | 0 | 0 | 4 |
-| shadow-knight | 68 | 68 | 0 | 0 | 0 | 0 | 2 |
-| druid | 192 | 192 | 0 | 0 | 0 | 56 | 8 |
-| monk | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
-| bard | 61 | 61 | 0 | 0 | 0 | 10 | 0 |
-| rogue | 0 | 0 | 0 | 0 | 0 | 26 | 0 |
-| shaman | 163 | 163 | 0 | 0 | 0 | 15 | 4 |
-| necromancer | 143 | 143 | 0 | 0 | 0 | 31 | 8 |
-| wizard | 142 | 142 | 0 | 0 | 0 | 63 | 8 |
-| magician | 157 | 157 | 0 | 0 | 0 | 23 | 3 |
-| enchanter | 191 | 191 | 0 | 0 | 0 | 204 | 5 |
-| beastlord | 75 | 75 | 0 | 0 | 0 | 1 | 1 |
-| berserker | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
-| **total** | | **1493/1494** | **0** | **0** | **0** | **488** | **51** |
+| warrior | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| cleric | 212 | 212 | 0 | 0 | 0 | 40 | 7 |
+| paladin | 86 | 85/86 | 0 | 0 | 0 | 21 | 2 |
+| ranger | 83 | 83 | 0 | 0 | 0 | 16 | 4 |
+| shadow-knight | 87 | 87 | 0 | 0 | 0 | 25 | 4 |
+| druid | 241 | 239 | 0 | 0 | 2 | 95 | 9 |
+| monk | 0 | 0 | 0 | 0 | 0 | 17 | 0 |
+| bard | 92 | 92 | 0 | 0 | 0 | 18 | 0 |
+| rogue | 0 | 0 | 0 | 0 | 0 | 34 | 0 |
+| shaman | 199 | 195 | 0 | 0 | 4 | 49 | 4 |
+| necromancer | 180 | 180 | 0 | 0 | 0 | 59 | 8 |
+| wizard | 196 | 194 | 0 | 0 | 2 | 96 | 8 |
+| magician | 204 | 204 | 0 | 0 | 0 | 50 | 4 |
+| enchanter | 236 | 236 | 0 | 0 | 0 | 232 | 5 |
+| beastlord | 112 | 112 | 0 | 0 | 0 | 6 | 2 |
+| berserker | 0 | 0 | 0 | 0 | 0 | 37 | 0 |
+| **total** | | **1919/1920** | **0** | **0** | **8** | **815** | **57** |
 
 ## warrior
 
-**Client warrior rows ≤50 not in curated (7) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+**Client warrior rows ≤60 not in curated (20) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
 _The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
 
 - L1 Mercenary Taunt (0 mana)
@@ -39,6 +39,19 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L20 Provoke (0 mana)
 - L30 Resistant Discipline (0 mana)
 - L40 Fearless Discipline (0 mana)
+- L52 Bellow (0 mana)
+- L52 Evasive Discipline (0 mana)
+- L53 Charge Discipline (0 mana)
+- L54 Mighty Strike Discipline (0 mana)
+- L55 Defensive Discipline (0 mana)
+- L55 Myrmidon's Aura (0 mana)
+- L56 Berate (0 mana)
+- L56 Furious Discipline (0 mana)
+- L57 Precision Discipline (0 mana)
+- L58 Fellstrike Discipline (0 mana)
+- L59 Fortitude Discipline (0 mana)
+- L59 Mercenary Area Taunt (0 mana)
+- L60 Aggressive Discipline (0 mana)
 
 ## cleric
 
@@ -49,8 +62,9 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - Invisibility versus Undead (client levels 11/254)
 - Promised Renewal (client levels 39/254)
 - Earthquake (client levels 44/254)
+- Judgment (client levels 56/254)
 
-**Client cleric rows ≤50 not in curated (21) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+**Client cleric rows ≤60 not in curated (40) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
 _The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
 
 - L10 Iony's Lesser Augury (70 mana)
@@ -62,6 +76,7 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L33 Iony's Greater Augury (240 mana)
 - L34 Iony's Greater Cleansing (240 mana)
 - L34 Iony's Greater Exorcism (240 mana)
+- L40 Temperance (550 mana)
 - L44 Greater Mass Imbue Amber (2400 mana)
 - L44 Greater Mass Imbue Black Pearl (2400 mana)
 - L44 Greater Mass Imbue Black Sapphire (2400 mana)
@@ -74,12 +89,55 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L44 Greater Mass Imbue Ruby (2400 mana)
 - L44 Greater Mass Imbue Sapphire (2400 mana)
 - L44 Greater Mass Imbue Topaz (2400 mana)
+- L45 Blessing of Temperance (1650 mana)
+- L51 BetaTestSpell01 Test Heal 20k Group 199990010 Subgroup 0 (1000 mana)
+- L51 BetaTestSpell02 Test Heal 3k Group 199990010 Subgroup 1 (1000 mana)
+- L51 BetaTestSpell03 Test Heal 10k Group 199990010 Subgroup 2 (1000 mana)
+- L51 BetaTestSpell03 Test Heal 8k Group 199990020 Subgroup 1 (1000 mana)
+- L51 Pure Blood (100 mana)
+- L52 Eradicate Poison (250 mana)
+- L54 Eradicate Curse (400 mana)
+- L54 Remove Greater Curse (100 mana)
+- L55 Aura of the Zealot (416 mana)
+- L55 Stun Command (150 mana)
+- L56 Cower the Dead (125 mana)
+- L57 Ward of Rebuke (383 mana)
+- L58 Eradicate Disease (250 mana)
+- L59 Deistic Voice (250 mana)
+- L59 Imbue Valor (1000 mana)
+- L60 Ancient: Gift of Aegolism (2000 mana)
+- L60 Ancient: High Priest's Bulwark (275 mana)
 
 ## paladin
 
 **Name collisions (multiple client rows for this class — picked lowest level):**
 - Soothe (client levels 25/106)
 - Stun (client levels 28/254)
+
+**Client paladin rows ≤60 not in curated (21) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+_The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
+
+- L51 Resistant Discipline (0 mana)
+- L52 Light of Life (215 mana)
+- L53 Divine Glory (60 mana)
+- L53 Force of Akera (90 mana)
+- L54 Fearless Discipline (0 mana)
+- L54 Quellious' Word of Tranquility (200 mana)
+- L55 Austerity (550 mana)
+- L55 Holy Aura (340 mana)
+- L55 Holyforge Discipline (0 mana)
+- L55 Wave of Healing (503 mana)
+- L56 Breath of Tunare (1 mana)
+- L56 Guard of Piety (0 mana)
+- L58 Blessing of Austerity (1650 mana)
+- L58 Healing Wave of Prexus (698 mana)
+- L59 Celestial Cleansing (225 mana)
+- L59 Deflection Discipline (0 mana)
+- L60 Brell's Mountainous Barrier (200 mana)
+- L60 Divine Strength (75 mana)
+- L60 Eradicate Curse (400 mana)
+- L60 Remove Greater Curse (100 mana)
+- L60 Sanctification Discipline (0 mana)
 
 ## ranger
 
@@ -89,11 +147,62 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - Spirit of Wolf (client levels 28/254)
 - Immolate (client levels 44/254)
 
+**Client ranger rows ≤60 not in curated (16) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+_The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
+
+- L20 Disrupting Shot (0 mana)
+- L51 Resistant Discipline (0 mana)
+- L51 Tangle (60 mana)
+- L52 Falcon Eye (375 mana)
+- L52 Icewind (186 mana)
+- L54 Fearless Discipline (0 mana)
+- L54 Jolting Blades (120 mana)
+- L55 Call of Fire (50 mana)
+- L55 Fire Swarm (203 mana)
+- L55 Trueshot Discipline (0 mana)
+- L56 Mark of the Predator (100 mana)
+- L58 Call of Ice (50 mana)
+- L58 Eagle Eye (500 mana)
+- L60 Call of the Predator (200 mana)
+- L60 Warder's Protection (350 mana)
+- L60 Weapon Shield Discipline (0 mana)
+
 ## shadow-knight
 
 **Name collisions (multiple client rows for this class — picked lowest level):**
 - Lifetap (client levels 1/254)
 - Bone Walk (client levels 14/254)
+- Vampiric Curse (client levels 57/254)
+- Drain Soul (client levels 60/254)
+
+**Client shadow-knight rows ≤60 not in curated (25) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+_The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
+
+- L51 Resistant Discipline (0 mana)
+- L52 Abduction of Strength (5 mana)
+- L52 Comatose (80 mana)
+- L52 Mental Corruption (100 mana)
+- L53 Terror of Death (45 mana)
+- L54 Call of Darkness (200 mana)
+- L54 Fearless Discipline (0 mana)
+- L54 Scythe of Death (140 mana)
+- L54 Spear of Plague (172 mana)
+- L54 Torrent of Hate (60 mana)
+- L55 Shroud of Death (100 mana)
+- L55 Unholy Aura Discipline (0 mana)
+- L55 Voice of Death (150 mana)
+- L56 Ichor Guard (0 mana)
+- L56 Soulless Fear (75 mana)
+- L56 Torrent of Pain (75 mana)
+- L57 Shadow Voice (150 mana)
+- L58 Deathly Temptation (5 mana)
+- L58 Torrent of Fatigue (120 mana)
+- L59 Deflection Discipline (0 mana)
+- L59 Terror of Terris (51 mana)
+- L60 Cloak of the Akheva (250 mana)
+- L60 Death Peace (120 mana)
+- L60 Leechcurse Discipline (0 mana)
+- L60 Voice of Terris (200 mana)
 
 ## druid
 
@@ -106,8 +215,12 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - Earthquake (client levels 31/254)
 - Form of the Great Wolf (client levels 40/254)
 - Fire (client levels 48/254)
+- Banishment (client levels 60/254)
 
-**Client druid rows ≤50 not in curated (56) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+**Curated spells the client has no druid row for (2):**
+`Wind of the South`, `Wind of the North`
+
+**Client druid rows ≤60 not in curated (95) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
 _The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
 
 - L11 Reebo's Lesser Augury (70 mana)
@@ -124,7 +237,6 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L23 Ring of Twilight (300 mana)
 - L24 Reebo's Cleansing (145 mana)
 - L24 Reebo's Exorcism (145 mana)
-- L24 Ring of the Combines (150 mana)
 - L25 Ring of Knowledge (300 mana)
 - L26 Circle of the Nexus (300 mana)
 - L29 Circle of Grimling (600 mana)
@@ -133,7 +245,6 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L31 Ring of Iceclad (150 mana)
 - L32 Circle of Iceclad (300 mana)
 - L32 Zephyr: Nexus (225 mana)
-- L33 Circle of the Combines (300 mana)
 - L33 Circle of Twilight (600 mana)
 - L33 Ring of Great Divide (150 mana)
 - L33 Zephyr: Iceclad (225 mana)
@@ -144,17 +255,15 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L36 Ring of Wakening Lands (150 mana)
 - L36 Spirit of Ash (25 mana)
 - L37 Circle of Dawnshroud (600 mana)
-- L37 Ro's Fiery Sundering (50 mana)
-- L37 Wind of the South (300 mana)
+- L37 Circle of the Emerald Jungle (300 mana)
 - L38 Circle of Great Divide (300 mana)
 - L38 Circle of Knowledge (600 mana)
 - L38 Zephyr: Grimling (225 mana)
+- L39 Circle of Skyfire Mountains (300 mana)
 - L39 Ring of Cobalt Scar (150 mana)
-- L39 Wind of the North (300 mana)
 - L40 Circle of Wakening Lands (300 mana)
 - L40 Primary Anchor Push (150 mana)
 - L40 Secondary Anchor Push (150 mana)
-- L40 Zephyr: Combines (225 mana)
 - L40 Zephyr: Primary Anchor (225 mana)
 - L40 Zephyr: Secondary Anchor (225 mana)
 - L41 Zephyr: Twilight (225 mana)
@@ -166,10 +275,53 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L44 Zephyr: Cobalt Scar (225 mana)
 - L46 Zephyr: Knowledge (225 mana)
 - L50 Tangle (60 mana)
+- L51 Ring of Tranquility (300 mana)
+- L52 Circle of Arcstone (300 mana)
+- L52 Circle of Undershore (300 mana)
+- L52 Pure Blood (100 mana)
+- L52 Ring of Arcstone (150 mana)
+- L52 Ring of Barindu (300 mana)
+- L52 Ring of Natimbi (150 mana)
+- L52 Ring of Undershore (150 mana)
+- L52 Zephyr: Undershore (225 mana)
+- L53 Ring of Bloodfields (150 mana)
+- L54 Circle of Natimbi (300 mana)
+- L54 Circle of Tranquility (600 mana)
+- L54 Eradicate Curse (400 mana)
+- L54 Remove Greater Curse (100 mana)
+- L54 Ring of Buried Sea (150 mana)
+- L54 Spirit of Eagle (125 mana)
+- L55 Aura of the Grove (40 mana)
+- L55 Chloroblast (331 mana)
+- L55 Circle of Barindu (600 mana)
+- L55 Circle of Bloodfields (300 mana)
+- L55 Nature Walker's Behest (220 mana)
+- L56 Zephyr: Arcstone (225 mana)
+- L56 Zephyr: Natimbi (225 mana)
+- L57 Imbue Storm (1000 mana)
+- L57 Instinctual Fear (75 mana)
+- L57 Zephyr: Barindu (225 mana)
+- L57 Zephyr: Bloodfields (225 mana)
+- L57 Zephyr: Dawnshroud (225 mana)
+- L57 Zephyr: Tranquility (225 mana)
+- L58 Eradicate Disease (250 mana)
+- L58 Eradicate Poison (250 mana)
+- L59 Circle of Buried Sea (300 mana)
+- L59 Incarnate Anew (700 mana)
+- L59 Protection of the Cabbage (500 mana)
+- L60 Ancient: Legacy of Blades (350 mana)
+- L60 Ancient: Starfire of Ro (300 mana)
+- L60 Circle of The Steppes (300 mana)
+- L60 Mask of the Stalker (150 mana)
+- L60 Nature's Touch (457 mana)
+- L60 Protection of the Glades (1200 mana)
+- L60 Ring of The Steppes (150 mana)
+- L60 Teleport Guild Hall Anchor (750 mana)
+- L60 Zephyr: The Steppes (225 mana)
 
 ## monk
 
-**Client monk rows ≤50 not in curated (7) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+**Client monk rows ≤60 not in curated (17) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
 _The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
 
 - L1 Throw Stone (0 mana)
@@ -179,10 +331,20 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L35 Phantom Zephyr (0 mana)
 - L40 Fearless Discipline (0 mana)
 - L50 Phantom Wind (0 mana)
+- L51 Stonestance Discipline (0 mana)
+- L52 Thunderkick Discipline (0 mana)
+- L53 Whirlwind Discipline (0 mana)
+- L54 Voiddance Discipline (0 mana)
+- L55 Disciple's Aura (0 mana)
+- L56 Innerflame Discipline (0 mana)
+- L57 Hundred Fists Discipline (0 mana)
+- L57 Phantom Echo (0 mana)
+- L59 Silentfist Discipline (0 mana)
+- L60 Ashenhand Discipline (0 mana)
 
 ## bard
 
-**Client bard rows ≤50 not in curated (10) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+**Client bard rows ≤60 not in curated (18) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
 _The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
 
 - L1 Chant of Chaos (0 mana)
@@ -195,10 +357,18 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L1 Item Benefit: Niv's Melody of Preservation (0 mana)
 - L1 Item Benefit: Wind of Marr (0 mana)
 - L25 Selo's Rhythm of Speed (0 mana)
+- L51 Resistant Discipline (0 mana)
+- L54 Fearless Discipline (0 mana)
+- L55 Aura of Insight (0 mana)
+- L55 Deftdance Discipline (0 mana)
+- L57 Soothing Psalm of the Sunrise (0 mana)
+- L60 Ancient: Lcea's Lament (0 mana)
+- L60 Ancient: Lullaby of Shadow (0 mana)
+- L60 Puretone Discipline (0 mana)
 
 ## rogue
 
-**Client rogue rows ≤50 not in curated (26) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+**Client rogue rows ≤60 not in curated (34) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
 _The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
 
 - L1 Blood Siphon Venom (0 mana)
@@ -227,6 +397,14 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L42 Paralytic Poison (0 mana)
 - L46 Blood Draw Venom (0 mana)
 - L46 Cobra Venom (0 mana)
+- L52 Thief's Vengeance (0 mana)
+- L53 Counterattack Discipline (0 mana)
+- L54 Deadeye Discipline (0 mana)
+- L55 Nimble Discipline (0 mana)
+- L55 Poison Spurs Trap (0 mana)
+- L57 Kinesthetics Discipline (0 mana)
+- L58 Blinding Speed Discipline (0 mana)
+- L59 Duelist Discipline (0 mana)
 
 ## shaman
 
@@ -236,24 +414,61 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - Bind Affinity (client levels 14/254)
 - Ultravision (client levels 26/254)
 
-**Client shaman rows ≤50 not in curated (15) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+**Curated spells the client has no shaman row for (4):**
+`Snails Healing`, `Tortoises Healing`, `Slugs Healing`, `Sloths Healing`
+
+**Client shaman rows ≤60 not in curated (49) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
 _The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
 
 - L13 Reebo's Lesser Augury (70 mana)
 - L14 Reebo's Lesser Cleansing (70 mana)
 - L14 Reebo's Lesser Exorcism (70 mana)
+- L14 Snail's Healing (120 mana)
 - L23 Reebo's Augury (145 mana)
 - L24 Reebo's Cleansing (145 mana)
 - L24 Reebo's Exorcism (145 mana)
+- L28 Tortoise's Healing (155 mana)
 - L33 Reebo's Greater Augury (240 mana)
 - L34 Reebo's Greater Cleansing (240 mana)
 - L34 Reebo's Greater Exorcism (240 mana)
 - L38 Cannibalize II (0 mana)
+- L42 Slug's Healing (180 mana)
 - L44 Greater Mass Imbue Amber (2400 mana)
 - L44 Greater Mass Imbue Diamond (2400 mana)
 - L44 Greater Mass Imbue Ivory (2700 mana)
 - L44 Greater Mass Imbue Jade (2400 mana)
 - L44 Greater Mass Imbue Sapphire (2400 mana)
+- L51 Everlasting Breath (55 mana)
+- L51 Levitation (60 mana)
+- L52 Blood of Nadox (300 mana)
+- L52 Disinfecting Aura (100 mana)
+- L52 Eradicate Disease (250 mana)
+- L52 Primal Essence (100 mana)
+- L54 Anathema (659 mana)
+- L54 Blast of Venom (289 mana)
+- L54 Eradicate Curse (400 mana)
+- L54 Plague of Insects (250 mana)
+- L54 Remove Greater Curse (100 mana)
+- L55 Chloroblast (331 mana)
+- L55 Form of the Great Bear (135 mana)
+- L55 Idol of Malo (140 mana)
+- L56 Eradicate Poison (250 mana)
+- L56 Regrowth of Dar Khura (600 mana)
+- L57 Imbue Justice (1000 mana)
+- L57 Spirit of the Jaguar (291 mana)
+- L58 Acumen of Dar Khura (210 mana)
+- L58 Cannibalize IV (0 mana)
+- L58 Imbue Disease (1000 mana)
+- L58 Kragg's Mending (400 mana)
+- L58 Sloth's Healing (200 mana)
+- L58 Talisman of Epuration (400 mana)
+- L59 Imbue War (1000 mana)
+- L59 Incarnate Anew (700 mana)
+- L60 Ancient: Feral Avatar (325 mana)
+- L60 Ancient: Scourge of Nife (758 mana)
+- L60 Focus of Spirit (500 mana)
+- L60 Khura's Focusing (1250 mana)
+- L60 Primal Avatar (325 mana)
 
 ## necromancer
 
@@ -267,7 +482,7 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - Drain Soul (client levels 48/254)
 - Invoke Death (client levels 48/254)
 
-**Client necromancer rows ≤50 not in curated (31) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+**Client necromancer rows ≤60 not in curated (59) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
 _The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
 
 - L13 Reebo's Lesser Exorcism (70 mana)
@@ -301,6 +516,34 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L40 Focus Modest Spellcaster's Empowering Essence (250 mana)
 - L44 Focus Mass Modest Spellcaster's Empowering Essence (1000 mana)
 - L50 Focus Simple Spellcaster's Empowering Essence (300 mana)
+- L52 Comatose (80 mana)
+- L52 Degeneration (300 mana)
+- L54 Focus Mass Simple Spellcaster's Empowering Essence (1200 mana)
+- L54 Imprecation (290 mana)
+- L54 Succussion of Shadows (350 mana)
+- L54 Torbas' Venom Blast (251 mana)
+- L55 Augmentation of Death (250 mana)
+- L55 Conglaciation of Bone (210 mana)
+- L55 Dark Rune (200 mana)
+- L55 Focus Spellcaster's Empowering Essence (350 mana)
+- L56 Crippling Claudication (300 mana)
+- L56 Eidolon Voice (125 mana)
+- L56 Form of Mottled Bone (70 mana)
+- L57 Imbue Nightmare (1000 mana)
+- L57 Unholy Voice (250 mana)
+- L58 Guard of Calliav (350 mana)
+- L58 Imbue Disease (1000 mana)
+- L58 Imbue Torment (1000 mana)
+- L58 Mind Wrack (600 mana)
+- L58 Reflect (150 mana)
+- L59 Focus Mass Spellcaster's Empowering Essence (1400 mana)
+- L60 Ancient: Lifebane (340 mana)
+- L60 Ancient: Master of Death (1 mana)
+- L60 Arch Lich (1 mana)
+- L60 Death Peace (120 mana)
+- L60 Focus Refined Spellcaster's Empowering Essence (400 mana)
+- L60 Funeral Pyre of Kelador (470 mana)
+- L60 Zevfeer's Theft of Vitae (650 mana)
 
 ## wizard
 
@@ -314,7 +557,10 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - West Karana Portal (client levels 37/95)
 - Translocate: West Karana (client levels 42/95)
 
-**Client wizard rows ≤50 not in curated (63) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+**Curated spells the client has no wizard row for (2):**
+`Tishan's Relocation`, `Markar's Relocation`
+
+**Client wizard rows ≤60 not in curated (96) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
 _The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
 
 - L13 Xalirilan's Lesser Appraisal (70 mana)
@@ -336,7 +582,6 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L20 Translocate: Blightfire Moors (225 mana)
 - L22 Twilight Gate (300 mana)
 - L23 Xalirilan's Appraisal (145 mana)
-- L24 Combine Gate (150 mana)
 - L24 Focus Mass Makeshift Spellcaster's Empowering Essence (600 mana)
 - L24 Xalirilan's Discombobulation (145 mana)
 - L24 Xalirilan's Extrication (145 mana)
@@ -349,7 +594,6 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L33 Iceclad Portal (300 mana)
 - L33 Twilight Portal (600 mana)
 - L33 Xalirilan's Greater Appraisal (240 mana)
-- L34 Combine Portal (300 mana)
 - L34 Focus Mass Elementary Spellcaster's Empowering Essence (800 mana)
 - L34 Great Divide Gate (150 mana)
 - L34 Xalirilan's Greater Discombobulation (240 mana)
@@ -357,9 +601,10 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L35 Primary Anchor Portal (600 mana)
 - L35 Secondary Anchor Portal (600 mana)
 - L36 Great Divide Portal (300 mana)
+- L36 Skyfire Mountains Portal (300 mana)
 - L36 Translocate: Nexus (225 mana)
+- L37 Emerald Jungle Portal (300 mana)
 - L38 Knowledge Portal (600 mana)
-- L38 Translocate: Combine (225 mana)
 - L38 Wakening Lands Gate (150 mana)
 - L39 Cobalt Scar Gate (150 mana)
 - L39 Dawnshroud Portal (600 mana)
@@ -380,6 +625,40 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L48 Translocate: Cobalt Scar (225 mana)
 - L49 Translocate: Dawnshroud (450 mana)
 - L50 Focus Simple Spellcaster's Empowering Essence (300 mana)
+- L51 Arcstone Gate (150 mana)
+- L51 Arcstone Portal (300 mana)
+- L51 Tranquility Gate (300 mana)
+- L51 Undershore Gate (150 mana)
+- L51 Undershore Portal (300 mana)
+- L52 Barindu Gate (300 mana)
+- L52 Natimbi Gate (150 mana)
+- L53 Bloodfields Gate (150 mana)
+- L54 Focus Mass Simple Spellcaster's Empowering Essence (1200 mana)
+- L54 Natimbi Portal (300 mana)
+- L54 Tranquility Portal (600 mana)
+- L55 Barindu Portal (600 mana)
+- L55 Bloodfields Portal (300 mana)
+- L55 Fire Mark (125 mana)
+- L55 Focus Spellcaster's Empowering Essence (350 mana)
+- L55 Improved Invisibility (75 mana)
+- L55 Translocate: Arcstone (225 mana)
+- L55 Translocate: Undershore (225 mana)
+- L57 Guard of Calrena (250 mana)
+- L57 Translocate: Natimbi (225 mana)
+- L57 Translocate: Tranquility (450 mana)
+- L58 Reflect (150 mana)
+- L58 Translocate: Bloodfields (225 mana)
+- L59 Focus Mass Spellcaster's Empowering Essence (1400 mana)
+- L60 Ancient: Destruction of Ice (200 mana)
+- L60 Ancient: Greater Concussion (25 mana)
+- L60 Focus Refined Spellcaster's Empowering Essence (400 mana)
+- L60 Sunderock Springs Gate (150 mana)
+- L60 Sunderock Springs Portal (300 mana)
+- L60 Teleport Guild Hall Anchor (750 mana)
+- L60 Teleport Primary Anchor (750 mana)
+- L60 Teleport Secondary Anchor (750 mana)
+- L60 Translocate: Barindu (500 mana)
+- L60 Translocate: Sunderock Springs (225 mana)
 
 ## magician
 
@@ -387,11 +666,11 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - Gate (client levels 4/254)
 - Bind Affinity (client levels 12/254)
 - Lava Bolt (client levels 47/254)
+- Banishment (client levels 60/254)
 
-**Client magician rows ≤50 not in curated (23) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+**Client magician rows ≤60 not in curated (50) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
 _The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
 
-- L6 Dimensional Pocket (40 mana)
 - L13 Wuggan's Lesser Appraisal (70 mana)
 - L14 Wuggan's Lesser Discombobulation (70 mana)
 - L14 Wuggan's Lesser Extrication (70 mana)
@@ -413,7 +692,35 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L34 Wuggan's Greater Extrication (240 mana)
 - L40 Focus Modest Spellcaster's Empowering Essence (250 mana)
 - L44 Focus Mass Modest Spellcaster's Empowering Essence (1000 mana)
+- L45 Summon Orb (500 mana)
 - L50 Focus Simple Spellcaster's Empowering Essence (300 mana)
+- L50 Manifest Elements (500 mana)
+- L51 Summon Silken Mantle (160 mana)
+- L52 Transon's Elemental Infusion (172 mana)
+- L53 Summon Studded Ring (160 mana)
+- L54 Elemental Draw (0 mana)
+- L54 Focus Mass Simple Spellcaster's Empowering Essence (1200 mana)
+- L54 Kindle (90 mana)
+- L54 Phantasmal Armor (225 mana)
+- L55 Burnout IV (150 mana)
+- L55 Earthen Strength (250 mana)
+- L55 Focus Spellcaster's Empowering Essence (350 mana)
+- L55 Wrath of the Elements (145 mana)
+- L57 Imbue Earth (1000 mana)
+- L58 Guard of Calliav (350 mana)
+- L58 Reflect (150 mana)
+- L58 Transon's Phantasmal Protection (325 mana)
+- L59 Focus Mass Spellcaster's Empowering Essence (1400 mana)
+- L59 Imbue Air (1000 mana)
+- L59 Valiant Companion (200 mana)
+- L60 Ancient: Burnout Blaze (150 mana)
+- L60 Ancient: Shock of Sun (285 mana)
+- L60 Focus Refined Spellcaster's Empowering Essence (400 mana)
+- L60 Imbue Fire (1000 mana)
+- L60 Imbue Water (1000 mana)
+- L60 Maelstrom of Electricity (475 mana)
+- L60 Monster Summoning III (400 mana)
+- L60 Transon's Elemental Renewal (237 mana)
 
 ## enchanter
 
@@ -424,7 +731,7 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - Ultravision (client levels 27/254)
 - Rampage (client levels 38/254)
 
-**Client enchanter rows ≤50 not in curated (204) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+**Client enchanter rows ≤60 not in curated (232) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
 _The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
 
 - L1 Illusion: Akheva (20 mana)
@@ -582,6 +889,7 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L1 Spell: Illusion: Owlbear (0 mana)
 - L1 Visage of the Daft Trickster (25 mana)
 - L10 Illusion: Burning Nekhon (25 mana)
+- L10 Illusion: Half Dark Elf (30 mana)
 - L10 Illusion: Kedge (25 mana)
 - L10 Illusion: Simple Gnoll (20 mana)
 - L10 Illusion: Steam Suit (20 mana)
@@ -631,32 +939,65 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L49 Mass Enchant Mithril (975 mana)
 - L49 Mass Enchant Steel (975 mana)
 - L50 Focus Spellcaster's Empowering Essence (350 mana)
+- L51 Everlasting Breath (55 mana)
+- L51 Levitation (60 mana)
+- L54 Focus Mass Spellcaster's Empowering Essence (1400 mana)
+- L55 Beguiler's Aura (415 mana)
+- L55 Focus Refined Spellcaster's Empowering Essence (400 mana)
+- L55 Gift of Insight (300 mana)
+- L56 Imbue Disease (1000 mana)
+- L56 Imbue Justice (1000 mana)
+- L57 Imbue Earth (1000 mana)
+- L57 Imbue Nightmare (1000 mana)
+- L57 Imbue Storm (1000 mana)
+- L57 Imbue Torment (1000 mana)
+- L57 Phobia (250 mana)
+- L58 Imbue Valor (1000 mana)
+- L58 Imbue War (1000 mana)
+- L58 Reflect (150 mana)
+- L59 Asphyxiate (334 mana)
+- L59 Focus Mass Refined Spellcaster's Empowering Essence (1600 mana)
+- L59 Imbue Air (1000 mana)
+- L60 Ancient: Chaotic Visions (220 mana)
+- L60 Ancient: Eternal Rapture (200 mana)
+- L60 Focus Intricate Spellcaster's Empowering Essence (450 mana)
+- L60 Gift of Brilliance (450 mana)
+- L60 Imbue Fire (1000 mana)
+- L60 Imbue Water (1000 mana)
+- L60 Koadic's Endless Intellect (900 mana)
+- L60 Speed of the Brood (560 mana)
 
 ## beastlord
 
 **Name collisions (multiple client rows for this class — picked lowest level):**
 - Spirit of Wolf (client levels 24/254)
+- Ultravision (client levels 51/254)
 
-**Client beastlord rows ≤50 not in curated (1) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+**Client beastlord rows ≤60 not in curated (6) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
 _The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
 
-- L35 Languid Pace (50 mana)
+- L51 Resistant Discipline (0 mana)
+- L54 Fearless Discipline (0 mana)
+- L55 Protective Spirit Discipline (0 mana)
+- L58 Guard of Calliav (350 mana)
+- L59 Chloroblast (331 mana)
+- L60 Bestial Fury Discipline (0 mana)
 
 ## berserker
 
-**Client berserker rows ≤50 not in curated (24) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
+**Client berserker rows ≤60 not in curated (37) — Live superset, mostly NOT Legends content; do NOT bulk-add:**
 _The client ships the full Live EQ spell table. A class-level field here does not mean Legends grants the spell (these are dominated by disciplines, post-classic illusions, modern focus/research spells, and gates to post-classic zones). The curated roster is authoritative for membership; only add after confirming on the EQL Wiki._
 
 - L1 Corroded Axe (0 mana)
 - L1 Throw Stone (0 mana)
 - L5 Blunt Axe (0 mana)
 - L5 Elbow Strike (0 mana)
-- L8 Leg Strike (0 mana)
 - L10 Focused Will Discipline (0 mana)
 - L10 Steel Axe (0 mana)
+- L14 Tendon Slice (0 mana)
 - L15 Bearded Axe (0 mana)
-- L16 Head Strike (0 mana)
 - L20 Mithril Axe (0 mana)
+- L20 Skull Bash (0 mana)
 - L24 Divertive Strike (0 mana)
 - L25 Balanced War Axe (0 mana)
 - L30 Battle Cry (0 mana)
@@ -671,3 +1012,16 @@ _The client ships the full Live EQ spell table. A class-level field here does no
 - L48 Distracting Strike (0 mana)
 - L50 Rage Axe (0 mana)
 - L50 War Cry (0 mana)
+- L53 Inspired Anger Discipline (0 mana)
+- L54 Cleaving Rage Discipline (0 mana)
+- L54 Leg Slice (0 mana)
+- L55 Aura of Rage (0 mana)
+- L55 Bloodseeker's Axe (0 mana)
+- L56 Reckless Discipline (0 mana)
+- L57 Battle Cry of Dravel (0 mana)
+- L57 Focused Fury Discipline (0 mana)
+- L58 Blind Rage Discipline (0 mana)
+- L59 Battle Focus Discipline (0 mana)
+- L60 Battlerage Axe (0 mana)
+- L60 Burning Rage Discipline (0 mana)
+- L60 Head Crush (0 mana)

@@ -96,3 +96,40 @@ describe('autogranted Unbound class AAs', () => {
     expect(out.length).toBeGreaterThan(0);
   });
 });
+
+describe('Rulers of Kunark harvest (2026-12)', () => {
+  const read = (file: string) => JSON.parse(readFileSync(join(DATA_DIR, file), 'utf8'));
+
+  it('every spellcasting class has spells in the new 51-55 band', () => {
+    for (const c of CLASSES) {
+      if (PURE_MELEE.has(c.id)) continue;
+      const kunark = read(`${c.id}.json`).spells.filter(
+        (s: { level: number }) => s.level > 50 && s.level <= 55
+      );
+      expect(kunark.length, `${c.id} 51-55 spells`).toBeGreaterThan(0);
+    }
+  });
+
+  it('drops the AAs the patches removed and flags the ones they auto-grant', () => {
+    const paladin = read('paladin.json');
+    const sk = read('shadow-knight.json');
+    const names = [...paladin.aas, ...sk.aas].map((a: { name: string }) => a.name);
+    expect(names).not.toContain('Valiant Steed');
+    expect(names).not.toContain('Abyssal Steed');
+    const shared = read('shared-aa.json');
+    const find = (n: string) =>
+      [...shared.general, ...shared.archetype].find((a: { name: string }) => a.name === n);
+    expect(find('Full Potential')?.autogranted).toBe(true);
+    expect(find('Point Blank Fire')?.autogranted).toBe(true);
+    expect(find('Master of All')?.ranks).toBe('1');
+    // reincarnation AAs are earned, never bought
+    expect(shared.special.some((a: { name: string }) => a.name.startsWith('Class Reincarnation'))).toBe(true);
+    for (const a of shared.special) expect(a.autogranted, a.name).toBe(true);
+  });
+
+  it('every class has a 51-55 level note', () => {
+    for (const c of CLASSES) {
+      expect(c.levelNotes['51-55'], `${c.id} 51-55 note`).toBeTruthy();
+    }
+  });
+});

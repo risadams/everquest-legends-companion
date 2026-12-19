@@ -4,7 +4,7 @@
 `scripts/import-spell-icons.mjs`, `src/components/SpellIcon.tsx`, icon column in
 `ClassDetail`, "Spells coming up" panel in `CharacterPage`). Outcome: the client
 cross-check found **0 level and 0 mana corrections** across all 16 classes — curated data
-was already 100% accurate — so the client's contribution was **spell icons** (field 75,
+was already 100% accurate — so the client's contribution was **spell icons** (field 75 until the 2026-12-14 client patch, field 76 since,
 verified: Blast of Cold=56=blue snowflake; 144 unique icons packed into a 67 KB
 `public/icons/spells.webp`, 1493/1494 spells covered). The 488 "missing" client rows are
 confirmed Live-superset noise (post-classic illusions, modern focus/research spells) — NOT

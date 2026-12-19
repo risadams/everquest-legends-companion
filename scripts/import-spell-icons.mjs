@@ -6,7 +6,7 @@
 //
 // The client stores 40x40 spell icons in uifiles/default/Spells01..NN.tga, each a
 // 256x256 sheet holding a 6x6 grid (36 icons). A spell's global icon index N
-// (field 75 of spells_us.txt) maps to sheet floor(N/36)+1, cell N%36 (row-major).
+// (field 76 of spells_us.txt since the 2026-12 client; 75 before) maps to sheet floor(N/36)+1, cell N%36 (row-major).
 // Requires ImageMagick (`magick`) — build-time only.
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync } from 'node:fs';
@@ -65,7 +65,7 @@ list.forEach((n, pos) => {
   const src = join(SHEETS, `Spells${String(sheet).padStart(2, '0')}.tga`);
   if (!existsSync(src)) { missingSheets.add(sheet); return; }
   const out = join(TMP, `${String(pos).padStart(4, '0')}.png`);
-  magick([src, '-crop', `${ICON}x${ICON}+${x}+${y}`, '+repage', out]);
+  magick([src, '+repage', '-crop', `${ICON}x${ICON}+${x}+${y}`, '+repage', out]);
   cropFiles.push(out);
   map[n] = pos;
 });

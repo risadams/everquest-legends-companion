@@ -24,6 +24,14 @@ import { MAX_LEVEL } from '../data/meta';
 
 type Tab = 'spells' | 'skills' | 'aas';
 
+/**
+ * Spell ranks lower a spell's required level by one per two ranks (rank 10 = five
+ * levels lower; patch notes 2026-12-08), so the wiki lists spells up to five levels
+ * past the cap and a capped character can work toward them.
+ */
+const RANK_REACH = 5;
+const SPELL_CEILING = MAX_LEVEL + RANK_REACH;
+
 function sourceBadgeClass(s: SpellRow): string {
   const kind = spellSource(s);
   return kind === 'auto' ? 'gold' : kind === 'vendor' ? '' : kind === 'drop' ? 'warn' : 'blue';
@@ -120,7 +128,7 @@ export default function ClassDetail() {
   const [shared, setShared] = useState<SharedAa | null>(null);
   const [tab, setTab] = useState<Tab>('spells');
   const [search, setSearch] = useState('');
-  const [maxLevel, setMaxLevel] = useState<number>(MAX_LEVEL);
+  const [maxLevel, setMaxLevel] = useState<number>(SPELL_CEILING);
 
   const mine = active?.classIds.includes(classId ?? '') ?? false;
   const charLevel = active?.level ?? 0;
@@ -146,7 +154,7 @@ export default function ClassDetail() {
   }, [classId]);
 
   useEffect(() => {
-    if (mine && active) setMaxLevel(Math.min(MAX_LEVEL, active.level + 4));
+    if (mine && active) setMaxLevel(Math.min(SPELL_CEILING, active.level + 4));
   }, [mine, active]);
 
   useEffect(() => {
@@ -234,9 +242,9 @@ export default function ClassDetail() {
               <input
                 type="number"
                 min={1}
-                max={MAX_LEVEL}
+                max={SPELL_CEILING}
                 value={maxLevel}
-                onChange={(e) => setMaxLevel(Number(e.target.value) || MAX_LEVEL)}
+                onChange={(e) => setMaxLevel(Number(e.target.value) || SPELL_CEILING)}
                 style={{ width: '4rem' }}
               />
             </label>
@@ -258,7 +266,10 @@ export default function ClassDetail() {
             <span className="badge blue">Quest/Research</span> scrolls you hunt down.{' '}
             A <span className="badge blue">Ritual</span> tag marks portal-type spells that become
             castable from the Actions window even when this class is off your loadout (see the{' '}
-            <Link to="/travel">Travel Guide</Link>).
+            <Link to="/travel">Travel Guide</Link>). Levels marked{' '}
+            <span className="badge warn">{MAX_LEVEL + 1}+</span> sit above the level-{MAX_LEVEL} cap:
+            each two spell ranks lower a spell's required level by one (rank 10 = five levels), which
+            is how they come into reach.
           </p>
           <div style={{ overflowX: 'auto' }}>
             <table className="data">
@@ -296,7 +307,18 @@ export default function ClassDetail() {
                       </td>
                     )}
                     <td><SpellIcon index={s.icon} title={s.name} size={28} /></td>
-                    <td>{s.level}</td>
+                    <td>
+                      {s.level > MAX_LEVEL ? (
+                        <span
+                          className="badge warn"
+                          title={`Above the level-${MAX_LEVEL} cap — needs spell ranks to lower its ${s.level} requirement (−1 level per 2 ranks)`}
+                        >
+                          {s.level}
+                        </span>
+                      ) : (
+                        s.level
+                      )}
+                    </td>
                     <td style={{ color: 'var(--gold)' }} title={s.school}>
                       {s.name}
                       {RITUAL_SPELL_NAMES.has(s.name.toLowerCase()) && (
@@ -326,9 +348,15 @@ export default function ClassDetail() {
                     </td>
                     <td className="small">{s.duration}</td>
                     <td>
-                      <span className={`badge ${sourceBadgeClass(s)}`} title={s.source}>
-                        {SPELL_SOURCE_LABELS[spellSource(s)]}
-                      </span>
+                      {s.source ? (
+                        <span className={`badge ${sourceBadgeClass(s)}`} title={s.source}>
+                          {SPELL_SOURCE_LABELS[spellSource(s)]}
+                        </span>
+                      ) : (
+                        <span className="muted small" title="The wiki does not list where this spell comes from yet">
+                          ?
+                        </span>
+                      )}
                     </td>
                   </tr>
                   );
@@ -344,7 +372,8 @@ export default function ClassDetail() {
           <p className="small muted" style={{ marginTop: '0.6rem' }}>
             <span className="badge gold">Auto</span> skills appear on their own at the listed
             level; <span className="badge">Trained</span> skills must be bought from your guild
-            trainer (bring practice points and coin). Caps shown through 50 / beyond 50.
+            trainer (bring practice points and coin). Caps are the wiki's two columns: levels 1–50,
+            and above 50 (51–{MAX_LEVEL} now that the cap is {MAX_LEVEL}).
           </p>
           {data.skills.length === 0 && (
             <p className="muted small">The wiki has no skill table for this class yet — re-run{' '}
@@ -357,8 +386,8 @@ export default function ClassDetail() {
                   <th>Lv</th>
                   <th>Skill</th>
                   <th>How you get it</th>
-                  <th>Cap ≤50</th>
-                  <th>Cap 50+</th>
+                  <th>Cap 1–50</th>
+                  <th>Cap 51–{MAX_LEVEL}</th>
                   <th>Category</th>
                 </tr>
               </thead>

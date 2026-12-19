@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CLASSES, CLASS_BY_ID } from '../data/classes';
-import { STANCES, INVOCATIONS } from '../data/abilities';
+import { STANCES, INVOCATIONS, ARTES } from '../data/abilities';
 import { abilityUnlocked, scalingNote } from '../lib/abilities';
 import { useCharacters } from '../context/CharacterContext';
 import type { CombatAbility } from '../data/types';
@@ -129,6 +129,19 @@ export default function Abilities() {
         <h3 style={{ color: 'var(--gold-dim)' }}>Invocations</h3>
         <div className="card-grid">
           {INVOCATIONS.map((a) => (
+            <AbilityCard key={a.id} ability={a} combo={selected} />
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h3 style={{ color: 'var(--gold-dim)' }}>Artes (Rulers of Kunark)</h3>
+        <p className="muted small">
+          Artes combine your classes into one package and suppress your stance and invocation while
+          active. The wiki's Arte text predates the expansion's launch, so treat the numbers as provisional.
+        </p>
+        <div className="card-grid">
+          {ARTES.map((a) => (
             <AbilityCard key={a.id} ability={a} combo={selected} />
           ))}
         </div>
